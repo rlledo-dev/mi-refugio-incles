@@ -562,7 +562,13 @@ function openRefugeRoatTest(){
   const b=document.createElement('button');b.type='button';b.textContent='Huésped '+slot+' · Registrar datos ficticios';b.style.cssText='display:block;width:100%;margin:8px 0;padding:12px';d.append(b);
   b.onclick=async()=>{
    if(refugeToken()!==token||refugeGuest?.bookingCode!=='CODETEST'){d.close();return}
-   const buttons=[...d.querySelectorAll('button')];buttons.forEach(x=>x.disabled=true);
+   if(slot!==activeSlot){status.textContent='Selecciona primero el huésped '+slot+' y revisa sus datos.';return}
+   const birth=fields.birth.value, arrival=String(refugeGuest.checkin||'').slice(0,10);
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(birth)||!/^\d{4}-\d{2}-\d{2}$/.test(arrival)||birth>arrival){status.textContent='Comprueba la fecha de nacimiento y la fecha de llegada.';return}
+   const age=Number(arrival.slice(0,4))-Number(birth.slice(0,4))-(arrival.slice(5)<birth.slice(5)?1:0);
+   if(age>120||!['givenNames','surname','nationality'].every(k=>fields[k].value.trim())||(age>=16&&!['birthplace','residence'].every(k=>fields[k].value.trim()))){status.textContent='Completa los campos obligatorios del huésped.';return}
+   saveDraft();
+   const buttons=[...d.querySelectorAll('button')];buttons.forEach(x=>x.disabled=true);selector.disabled=true;Object.values(fields).forEach(f=>f.disabled=true);
    try{
     const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestSave',slot,fixture:true})});
     const result=await response.json();
@@ -570,7 +576,7 @@ function openRefugeRoatTest(){
     refugeGuest.roatCheckin=result.roatCheckin;renderRefugeCheckin();
     status.textContent='Registrados: '+result.roatCheckin.completed+'/'+count;
    }catch(_){status.textContent='No se ha podido confirmar el registro. Reintenta.'}
-   finally{buttons.forEach(x=>x.disabled=false)}
+   finally{buttons.forEach(x=>x.disabled=false);selector.disabled=false;Object.values(fields).forEach(f=>f.disabled=false)}
   };
  }
  const close=document.createElement('button');close.type='button';close.textContent='Cerrar';close.onclick=()=>d.close();d.append(close);
