@@ -575,7 +575,7 @@ function openRefugeRoatTest(){
    saveDraft();
    const buttons=[...d.querySelectorAll('button')];buttons.forEach(x=>x.disabled=true);selector.disabled=true;Object.values(fields).forEach(f=>f.disabled=true);
    try{
-    const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestSave',slot,fixture:true})});
+    const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestSave',slot,fixture:true,profile:age>=16?'adult':'minor'})});
     const result=await response.json();
     if(!response.ok||result.ok!==true||refugeToken()!==token||refugeGuest?.bookingCode!=='CODETEST')throw Error('Registro no disponible');
     refugeGuest.roatCheckin=result.roatCheckin;renderRefugeCheckin();refreshSlots();
