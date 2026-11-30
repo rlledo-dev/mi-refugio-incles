@@ -479,6 +479,27 @@ function renderRefugeExtras(){
   if(typeof x.notes==='string'&&x.notes.trim()){const p=document.createElement('p');p.className='note';p.style.margin='8px 0';p.textContent=x.notes.slice(0,600);row.append(p)}
   box.append(row);
  }
+ // Payment link is attached to one guest-specific quotation in the reservation data.
+ // Never infer a payment link or display one on unrelated bookings.
+ const payable=visible.filter(x=>x.paymentUrl&&String(x.status).toLowerCase()!=='confirmado');
+ if(payable.length===1){
+  const offer=payable[0];
+  const url=String(offer.paymentUrl);
+  const total=visible.reduce((sum,x)=>sum+(typeof x.price==='number'&&Number.isFinite(x.price)?x.price:0),0);
+  if(/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(url)&&
+     Number.isFinite(offer.paymentTotal)&&Math.abs(total-offer.paymentTotal)<0.001){
+   const english=RefugeI18n.language==='en';
+   const wrap=document.createElement('div');wrap.style.cssText='padding:16px 0 4px';
+   const label=document.createElement('p');label.style.cssText='font-size:18px;font-weight:700;margin:0 0 12px';
+   label.textContent=(english?'Total to pay: ':'Total a pagar: ')+total.toLocaleString(RefugeI18n.locale(),{style:'currency',currency:'EUR'});
+   const button=document.createElement('a');button.className='link';button.href=url;button.target='_blank';button.rel='noopener noreferrer';
+   button.style.cssText='display:inline-block;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700';
+   button.textContent=(english?'Pay now · ':'Pagar ahora · ')+total.toLocaleString(RefugeI18n.locale(),{style:'currency',currency:'EUR'});
+   const note=document.createElement('p');note.className='note';note.style.margin='10px 0 0';
+   note.textContent=english?'Payment does not confirm availability or booking until we send you confirmation.':'El pago no confirma la disponibilidad ni la contratación hasta recibir nuestra confirmación.';
+   wrap.append(label,button,note);box.append(wrap);
+  }
+ }
 }
 function renderRefugeStay(){
  const arrival=document.getElementById('refugeArrival'),parking=document.getElementById('refugeParking'),departure=document.getElementById('refugeDeparture'),card=document.getElementById('departureCard');
