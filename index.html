@@ -538,7 +538,7 @@ function openRefugeRoatTest(){
   const input=RefugeRoatScanner.cameraInput();
   input.onchange=async()=>{
    if(!input.files?.[0]||!d.open||refugeToken()!==token)return;
-   scanButton.disabled=true;
+   scanButton.disabled=true;selector.disabled=true;
    try{
     const result=await RefugeRoatScanner.scan(input.files[0],RefugeRoatOCR.recognize);
     if(d.open&&refugeToken()===token){
@@ -546,11 +546,18 @@ function openRefugeRoatTest(){
      status.textContent=result?'MRZ válida. Revisa los campos; no se han guardado datos.':'No se ha podido validar la MRZ. Puedes rellenar los campos manualmente.';
     }
    }catch(_){if(d.open)status.textContent='Lectura no disponible. Reintenta con una imagen ficticia.'}
-   finally{input.value='';scanButton.disabled=false}
+   finally{input.value='';scanButton.disabled=false;selector.disabled=false}
   };
   input.click();
  };
  const count=refugeGuest.people;
+ const selector=document.createElement('select');selector.setAttribute('aria-label','Huésped a revisar');
+ for(let i=1;i<=count;i++){const option=document.createElement('option');option.value=String(i);option.textContent='Huésped '+i+' de '+count;selector.append(option)}
+ const drafts=new Map();let activeSlot=1;
+ function saveDraft(){drafts.set(activeSlot,Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f.value])))}
+ selector.onchange=()=>{saveDraft();activeSlot=Number(selector.value);const draft=drafts.get(activeSlot)||{};for(const [k,f] of Object.entries(fields))f.value=draft[k]||'';hint.textContent='Revisa los datos de este huésped.';};
+ d.insertBefore(selector,form);
+ d.addEventListener('close',()=>drafts.clear(),{once:true});
  for(let slot=1;slot<=count;slot++){
   const b=document.createElement('button');b.type='button';b.textContent='Huésped '+slot+' · Registrar datos ficticios';b.style.cssText='display:block;width:100%;margin:8px 0;padding:12px';d.append(b);
   b.onclick=async()=>{
