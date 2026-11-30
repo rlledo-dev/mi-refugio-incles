@@ -1,8 +1,20 @@
 /* Requires audited Tesseract.js v6 assets hosted under vendor/roat/. */
 (function(root){
 'use strict';
+let loading;
+function load(){
+ if(root.Tesseract?.createWorker)return Promise.resolve();
+ if(!loading)loading=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src=new URL('./vendor/roat/tesseract.min.js',location.href).href;
+  script.onload=()=>root.Tesseract?.createWorker?resolve():reject(Error('Invalid OCR engine'));
+  script.onerror=()=>{script.remove();reject(Error('Local OCR unavailable'))};
+  document.head.append(script);
+ }).catch(error=>{loading=null;throw error});
+ return loading;
+}
 async function recognize(canvas){
- if(!root.Tesseract?.createWorker)throw Error('Local OCR engine unavailable');
+ await load();
  const base=new URL('./vendor/roat/',location.href);
  if(base.origin!==location.origin)throw Error('Invalid OCR origin');
  let worker;
