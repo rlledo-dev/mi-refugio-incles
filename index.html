@@ -523,6 +523,15 @@ function openRefugeRoatTest(){
  const title=document.createElement('h2');title.textContent='Check-in digital Govern d’Andorra';d.append(title);
  const note=document.createElement('p');note.textContent='CODETEST · Solo datos ficticios. No introduzcas documentos reales.';d.append(note);
  const status=document.createElement('p');status.setAttribute('role','status');d.append(status);
+ const fields={};
+ const form=document.createElement('fieldset');
+ const legend=document.createElement('legend');legend.textContent='Revisión de datos ficticios';form.append(legend);
+ for(const [key,label,type] of [['givenNames','Nombre','text'],['surname','Apellidos','text'],['nationality','Nacionalidad','text'],['birth','Fecha de nacimiento','date'],['birthplace','Lugar de nacimiento','text'],['residence','País de residencia','text']]){
+  const row=document.createElement('label');row.style.cssText='display:block;margin:8px 0';row.textContent=label;
+  const field=document.createElement('input');field.type=type;field.autocomplete='off';field.maxLength=100;field.style.cssText='display:block;width:100%;box-sizing:border-box';row.append(field);form.append(row);fields[key]=field;
+ }
+ const hint=document.createElement('p');hint.textContent='Los campos son editables. Confirma el año de nacimiento completo; el documento no siempre identifica el siglo.';form.append(hint);d.append(form);
+ d.addEventListener('close',()=>Object.values(fields).forEach(f=>f.value=''),{once:true});
  const scanButton=document.createElement('button');scanButton.type='button';scanButton.textContent='Probar escáner (documento ficticio)';d.append(scanButton);
  scanButton.onclick=async()=>{
   if(!window.RefugeRoatScanner||!window.RefugeRoatOCR ){status.textContent='Motor OCR todavía no instalado';return}
@@ -532,7 +541,10 @@ function openRefugeRoatTest(){
    scanButton.disabled=true;
    try{
     const result=await RefugeRoatScanner.scan(input.files[0],RefugeRoatOCR.recognize);
-    if(d.open&&refugeToken()===token)status.textContent=result?'MRZ válida. Lectura de prueba correcta; no se han guardado datos.':'No se ha podido validar la MRZ.';
+    if(d.open&&refugeToken()===token){
+     if(result){fields.givenNames.value=result.givenNames;fields.surname.value=result.surname;fields.nationality.value=result.nationality;fields.birth.value='';fields.birthplace.value='';fields.residence.value='';hint.textContent='Fecha leída (AAMMDD): '+result.birthYYMMDD+'. Introduce la fecha completa y revisa los demás campos.';}
+     status.textContent=result?'MRZ válida. Revisa los campos; no se han guardado datos.':'No se ha podido validar la MRZ. Puedes rellenar los campos manualmente.';
+    }
    }catch(_){if(d.open)status.textContent='Lectura no disponible. Reintenta con una imagen ficticia.'}
    finally{input.value='';scanButton.disabled=false}
   };
