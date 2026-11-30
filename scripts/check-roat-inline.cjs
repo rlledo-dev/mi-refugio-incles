@@ -6,6 +6,6 @@ assert.ok(start>=0&&end>start);
 const source=html.slice(start,end);
 new vm.Script(source);
 assert.ok(source.includes("bookingCode!=='CODETEST'"));
-assert.ok(source.includes("fixture:true"));
+assert.ok(source.includes("action:\'roatTestSave\',slot,data"));
 assert.ok(source.includes("profile:age>=16?'adult':'minor'"));
 console.log('ROAT inline syntax and test-only guards checked');
