@@ -1,0 +1,11 @@
+const fs=require('node:fs');const vm=require('node:vm');const assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+const start=html.indexOf('function openRefugeRoatTest()');
+const end=html.indexOf('function renderRefugeStay()',start);
+assert.ok(start>=0&&end>start);
+const source=html.slice(start,end);
+new vm.Script(source);
+assert.ok(source.includes("bookingCode!=='CODETEST'"));
+assert.ok(source.includes("fixture:true"));
+assert.ok(source.includes("profile:age>=16?'adult':'minor'"));
+console.log('ROAT inline syntax and test-only guards checked');
