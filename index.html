@@ -513,7 +513,34 @@ function renderRefugeCheckin(){
  button.style.background=complete?'#167443':'#b42318';
  button.textContent='Check-in digital Govern d’Andorra · '+label+' · '+state.completed+'/'+refugeGuest.people;
  // No habilitar la recogida de documentos hasta disponer de un endpoint privado validado.
- button.disabled=true;
+ button.disabled=refugeGuest.bookingCode!=='CODETEST';
+ button.onclick=()=>openRefugeRoatTest();
+}
+function openRefugeRoatTest(){
+ if(refugeGuest?.bookingCode!=='CODETEST'||refugeGuest.roatCheckin?.enabled!==true)return;
+ const token=refugeToken();
+ const d=document.createElement('dialog');d.style.cssText='width:min(90vw,440px);border:0;border-radius:16px;padding:20px;max-height:85vh;overflow:auto';
+ const title=document.createElement('h2');title.textContent='Check-in digital Govern d’Andorra';d.append(title);
+ const note=document.createElement('p');note.textContent='CODETEST · Solo datos ficticios. No introduzcas documentos reales.';d.append(note);
+ const status=document.createElement('p');status.setAttribute('role','status');d.append(status);
+ const count=refugeGuest.people;
+ for(let slot=1;slot<=count;slot++){
+  const b=document.createElement('button');b.type='button';b.textContent='Huésped '+slot+' · Registrar datos ficticios';b.style.cssText='display:block;width:100%;margin:8px 0;padding:12px';d.append(b);
+  b.onclick=async()=>{
+   if(refugeToken()!==token||refugeGuest?.bookingCode!=='CODETEST'){d.close();return}
+   const buttons=[...d.querySelectorAll('button')];buttons.forEach(x=>x.disabled=true);
+   try{
+    const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestSave',slot,fixture:true})});
+    const result=await response.json();
+    if(!response.ok||result.ok!==true||refugeToken()!==token||refugeGuest?.bookingCode!=='CODETEST')throw Error('Registro no disponible');
+    refugeGuest.roatCheckin=result.roatCheckin;renderRefugeCheckin();
+    status.textContent='Registrados: '+result.roatCheckin.completed+'/'+count;
+   }catch(_){status.textContent='No se ha podido confirmar el registro. Reintenta.'}
+   finally{buttons.forEach(x=>x.disabled=false)}
+  };
+ }
+ const close=document.createElement('button');close.type='button';close.textContent='Cerrar';close.onclick=()=>d.close();d.append(close);
+ d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);d.showModal();
 }
 function renderRefugeStay(){
  renderRefugeCheckin();
