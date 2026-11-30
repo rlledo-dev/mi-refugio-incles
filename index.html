@@ -525,7 +525,7 @@ function openRefugeRoatTest(){
  const status=document.createElement('p');status.setAttribute('role','status');d.append(status);
  const scanButton=document.createElement('button');scanButton.type='button';scanButton.textContent='Probar escáner (documento ficticio)';d.append(scanButton);
  scanButton.onclick=async()=>{
-  if(!window.RefugeRoatScanner||!window.RefugeRoatOCR||!window.Tesseract){status.textContent='Motor OCR todavía no instalado';return}
+  if(!window.RefugeRoatScanner||!window.RefugeRoatOCR ){status.textContent='Motor OCR todavía no instalado';return}
   const input=RefugeRoatScanner.cameraInput();
   input.onchange=async()=>{
    if(!input.files?.[0]||!d.open||refugeToken()!==token)return;
