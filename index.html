@@ -558,8 +558,13 @@ function openRefugeRoatTest(){
  selector.onchange=()=>{saveDraft();activeSlot=Number(selector.value);const draft=drafts.get(activeSlot)||{};for(const [k,f] of Object.entries(fields))f.value=draft[k]||'';hint.textContent='Revisa los datos de este huésped.';};
  d.insertBefore(selector,form);
  d.addEventListener('close',()=>drafts.clear(),{once:true});
+ const slotButtons=new Map();
+ function refreshSlots(){
+  const done=new Set(refugeGuest?.roatCheckin?.completedSlots||[]);
+  for(const [slot,b] of slotButtons){b.textContent='Huésped '+slot+' · '+(done.has(slot)?'Completado · Revisar':'Pendiente · Registrar');b.style.background=done.has(slot)?'#167443':'#b42318';b.style.color='#fff'}
+ }
  for(let slot=1;slot<=count;slot++){
-  const b=document.createElement('button');b.type='button';b.textContent='Huésped '+slot+' · Registrar datos ficticios';b.style.cssText='display:block;width:100%;margin:8px 0;padding:12px';d.append(b);
+  const b=document.createElement('button');b.type='button';b.textContent='Huésped '+slot+' · Registrar datos ficticios';b.style.cssText='display:block;width:100%;margin:8px 0;padding:12px';d.append(b);slotButtons.set(slot,b);
   b.onclick=async()=>{
    if(refugeToken()!==token||refugeGuest?.bookingCode!=='CODETEST'){d.close();return}
    if(slot!==activeSlot){status.textContent='Selecciona primero el huésped '+slot+' y revisa sus datos.';return}
@@ -573,12 +578,13 @@ function openRefugeRoatTest(){
     const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestSave',slot,fixture:true})});
     const result=await response.json();
     if(!response.ok||result.ok!==true||refugeToken()!==token||refugeGuest?.bookingCode!=='CODETEST')throw Error('Registro no disponible');
-    refugeGuest.roatCheckin=result.roatCheckin;renderRefugeCheckin();
+    refugeGuest.roatCheckin=result.roatCheckin;renderRefugeCheckin();refreshSlots();
     status.textContent='Registrados: '+result.roatCheckin.completed+'/'+count;
    }catch(_){status.textContent='No se ha podido confirmar el registro. Reintenta.'}
    finally{buttons.forEach(x=>x.disabled=false);selector.disabled=false;Object.values(fields).forEach(f=>f.disabled=false)}
   };
  }
+ refreshSlots();
  const close=document.createElement('button');close.type='button';close.textContent='Cerrar';close.onclick=()=>d.close();d.append(close);
  d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);d.showModal();
 }
