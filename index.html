@@ -501,7 +501,22 @@ function renderRefugeExtras(){
   }
  }
 }
+function renderRefugeCheckin(){
+ const root=document.querySelector('#stay>.content');if(!root)return;
+ let button=document.getElementById('refugeCheckinButton');
+ const state=refugeGuest?.roatCheckin;
+ if(!state||state.enabled!==true||!Number.isInteger(state.completed)||state.completed<0||state.completed>refugeGuest.people){button?.remove();return}
+ if(!button){button=document.createElement('button');button.id='refugeCheckinButton';button.type='button';button.setAttribute('data-i18n-fixed','');button.style.cssText='display:block;width:100%;padding:16px;margin:0 0 14px;border:0;border-radius:12px;color:white;font-size:16px;font-weight:700;text-align:left';root.prepend(button)}
+ const complete=state.completed===refugeGuest.people;
+ const lang=['es','en','fr','ca'].indexOf(RefugeI18n.language);
+ const label=(complete?['Completado','Completed','Terminé','Completat']:['Pendiente','Pending','En attente','Pendent'])[lang]|| (complete?'Completado':'Pendiente');
+ button.style.background=complete?'#167443':'#b42318';
+ button.textContent='Check-in digital Govern d’Andorra · '+label+' · '+state.completed+'/'+refugeGuest.people;
+ // No habilitar la recogida de documentos hasta disponer de un endpoint privado validado.
+ button.disabled=true;
+}
 function renderRefugeStay(){
+ renderRefugeCheckin();
  const arrival=document.getElementById('refugeArrival'),parking=document.getElementById('refugeParking'),departure=document.getElementById('refugeDeparture'),card=document.getElementById('departureCard');
  if(!arrival||!parking||!departure||!card)return;
  const key=refugeGuest?'active:'+String(refugeGuest.departureReady===true)+':'+String(refugeGuest.arrivalType||'presencial'):'general';
