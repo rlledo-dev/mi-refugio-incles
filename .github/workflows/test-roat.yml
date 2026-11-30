@@ -5,6 +5,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      staging_api_url:
+        description: 'Temporary CODETEST Apps Script endpoint (optional)'
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
@@ -32,10 +37,13 @@ jobs:
           path: vendor/roat/
           retention-days: 7
       - name: Assemble isolated preview
+        env:
+          ROAT_STAGING_API_URL: ${{ inputs.staging_api_url }}
         run: |
           mkdir -p /tmp/roat-preview/vendor
           git archive HEAD | tar -x -C /tmp/roat-preview
           cp -a vendor/roat /tmp/roat-preview/vendor/
+          node scripts/prepare-roat-preview.cjs /tmp/roat-preview/index.html
           test -s /tmp/roat-preview/index.html
           test -s /tmp/roat-preview/vendor/roat/worker.min.js
       - uses: actions/upload-artifact@v4
