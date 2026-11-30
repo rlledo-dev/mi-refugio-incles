@@ -16,6 +16,7 @@ jobs:
         with:
           node-version: '22'
       - run: node --test tests/roat-mrz.test.cjs
+      - run: node scripts/check-roat-inline.cjs
   ocr-assets:
     runs-on: ubuntu-latest
     steps:
@@ -29,4 +30,16 @@ jobs:
         with:
           name: roat-ocr-assets
           path: vendor/roat/
+          retention-days: 7
+      - name: Assemble isolated preview
+        run: |
+          mkdir -p /tmp/roat-preview/vendor
+          git archive HEAD | tar -x -C /tmp/roat-preview
+          cp -a vendor/roat /tmp/roat-preview/vendor/
+          test -s /tmp/roat-preview/index.html
+          test -s /tmp/roat-preview/vendor/roat/worker.min.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roat-preview
+          path: /tmp/roat-preview/
           retention-days: 7
