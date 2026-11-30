@@ -518,21 +518,23 @@ function renderRefugeCheckin(){
 }
 function openRefugeRoatTest(){
  if(refugeGuest?.bookingCode!=='CODETEST'||refugeGuest.roatCheckin?.enabled!==true)return;
+ const dictionary={"Nombre":["Name","Prénom","Nom"],"Apellidos":["Surname","Nom de famille","Cognoms"],"Nacionalidad":["Nationality","Nationalité","Nacionalitat"],"Fecha de nacimiento":["Date of birth","Date de naissance","Data de naixement"],"Lugar de nacimiento":["Place of birth","Lieu de naissance","Lloc de naixement"],"País de residencia":["Country of residence","Pays de résidence","País de residència"],"Cerrar":["Close","Fermer","Tancar"],"Revisión de datos ficticios":["Review fictional data","Vérification des données fictives","Revisió de dades fictícies"],"Probar escáner (documento ficticio)":["Test scanner (fictional document)","Tester le scanner (document fictif)","Provar escàner (document fictici)"],"CODETEST · Solo datos ficticios. No introduzcas documentos reales.":["CODETEST · Fictional data only. Do not enter real documents.","CODETEST · Données fictives uniquement. Ne saisissez pas de documents réels.","CODETEST · Només dades fictícies. No introduïu documents reals."],"Huésped a revisar":["Guest to review","Voyageur à vérifier","Hoste a revisar"],"Pendiente · Registrar":["Pending · Register","En attente · Enregistrer","Pendent · Registrar"],"Completado · Revisar":["Completed · Review","Terminé · Vérifier","Completat · Revisar"],"Huésped ":["Guest ","Voyageur ","Hoste "]};
+ const tr=x=>dictionary[x]?.[['en','fr','ca'].indexOf(RefugeI18n.language)]||x;
  const token=refugeToken();
  const d=document.createElement('dialog');d.style.cssText='width:min(90vw,440px);border:0;border-radius:16px;padding:20px;max-height:85vh;overflow:auto';
  const title=document.createElement('h2');title.textContent='Check-in digital Govern d’Andorra';d.append(title);
- const note=document.createElement('p');note.textContent='CODETEST · Solo datos ficticios. No introduzcas documentos reales.';d.append(note);
+ const note=document.createElement('p');note.textContent=tr("CODETEST · Solo datos ficticios. No introduzcas documentos reales.");d.append(note);
  const status=document.createElement('p');status.setAttribute('role','status');d.append(status);
  const fields={};
  const form=document.createElement('fieldset');
- const legend=document.createElement('legend');legend.textContent='Revisión de datos ficticios';form.append(legend);
+ const legend=document.createElement('legend');legend.textContent=tr("Revisión de datos ficticios");form.append(legend);
  for(const [key,label,type] of [['givenNames','Nombre','text'],['surname','Apellidos','text'],['nationality','Nacionalidad','text'],['birth','Fecha de nacimiento','date'],['birthplace','Lugar de nacimiento','text'],['residence','País de residencia','text']]){
-  const row=document.createElement('label');row.style.cssText='display:block;margin:8px 0';row.textContent=label;
+  const row=document.createElement('label');row.style.cssText='display:block;margin:8px 0';row.textContent=tr(label);
   const field=document.createElement('input');field.type=type;field.autocomplete='off';field.maxLength=100;field.style.cssText='display:block;width:100%;box-sizing:border-box';row.append(field);form.append(row);fields[key]=field;
  }
  const hint=document.createElement('p');hint.textContent='Los campos son editables. Confirma el año de nacimiento completo; el documento no siempre identifica el siglo.';form.append(hint);d.append(form);
  d.addEventListener('close',()=>Object.values(fields).forEach(f=>f.value=''),{once:true});
- const scanButton=document.createElement('button');scanButton.type='button';scanButton.textContent='Probar escáner (documento ficticio)';d.append(scanButton);
+ const scanButton=document.createElement('button');scanButton.type='button';scanButton.textContent=tr("Probar escáner (documento ficticio)");d.append(scanButton);
  scanButton.onclick=async()=>{
   if(!window.RefugeRoatScanner||!window.RefugeRoatOCR ){status.textContent='Motor OCR todavía no instalado';return}
   const input=RefugeRoatScanner.cameraInput();
@@ -551,8 +553,8 @@ function openRefugeRoatTest(){
   input.click();
  };
  const count=refugeGuest.people;
- const selector=document.createElement('select');selector.setAttribute('aria-label','Huésped a revisar');
- for(let i=1;i<=count;i++){const option=document.createElement('option');option.value=String(i);option.textContent='Huésped '+i+' de '+count;selector.append(option)}
+ const selector=document.createElement('select');selector.setAttribute('aria-label',tr("Huésped a revisar"));
+ for(let i=1;i<=count;i++){const option=document.createElement('option');option.value=String(i);option.textContent=tr("Huésped ")+i+' de '+count;selector.append(option)}
  const drafts=new Map();let activeSlot=1;
  function saveDraft(){drafts.set(activeSlot,Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f.value])))}
  selector.onchange=()=>{saveDraft();activeSlot=Number(selector.value);const draft=drafts.get(activeSlot)||{};for(const [k,f] of Object.entries(fields))f.value=draft[k]||'';hint.textContent='Revisa los datos de este huésped.';};
@@ -561,10 +563,10 @@ function openRefugeRoatTest(){
  const slotButtons=new Map();
  function refreshSlots(){
   const done=new Set(refugeGuest?.roatCheckin?.completedSlots||[]);
-  for(const [slot,b] of slotButtons){b.textContent='Huésped '+slot+' · '+(done.has(slot)?'Completado · Revisar':'Pendiente · Registrar');b.style.background=done.has(slot)?'#167443':'#b42318';b.style.color='#fff'}
+  for(const [slot,b] of slotButtons){b.textContent=tr("Huésped ")+slot+' · '+(done.has(slot)?tr("Completado · Revisar"):tr("Pendiente · Registrar"));b.style.background=done.has(slot)?'#167443':'#b42318';b.style.color='#fff'}
  }
  for(let slot=1;slot<=count;slot++){
-  const b=document.createElement('button');b.type='button';b.textContent='Huésped '+slot+' · Registrar datos ficticios';b.style.cssText='display:block;width:100%;margin:8px 0;padding:12px';d.append(b);slotButtons.set(slot,b);
+  const b=document.createElement('button');b.type='button';b.textContent=tr("Huésped ")+slot+' · Registrar datos ficticios';b.style.cssText='display:block;width:100%;margin:8px 0;padding:12px';d.append(b);slotButtons.set(slot,b);
   b.onclick=async()=>{
    if(refugeToken()!==token||refugeGuest?.bookingCode!=='CODETEST'){d.close();return}
    if(slot!==activeSlot){status.textContent='Selecciona primero el huésped '+slot+' y revisa sus datos.';return}
@@ -585,7 +587,7 @@ function openRefugeRoatTest(){
   };
  }
  refreshSlots();
- const close=document.createElement('button');close.type='button';close.textContent='Cerrar';close.onclick=()=>d.close();d.append(close);
+ const close=document.createElement('button');close.type='button';close.textContent=tr("Cerrar");close.onclick=()=>d.close();d.append(close);
  d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);d.showModal();
 }
 function renderRefugeStay(){
