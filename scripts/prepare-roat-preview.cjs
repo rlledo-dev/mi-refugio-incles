@@ -1,0 +1,11 @@
+const fs=require('node:fs');
+const file=process.argv[2];
+if(!file)throw Error('Missing preview HTML');
+const url=process.env.ROAT_STAGING_API_URL||'';
+if(url && !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(url))throw Error('Invalid staging API URL');
+let html=fs.readFileSync(file,'utf8');
+const pattern=/const REFUGE_RESERVATION_API='https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec';/;
+if(!pattern.test(html))throw Error('Reservation API marker missing');
+html=html.replace(pattern,"const REFUGE_RESERVATION_API='"+url+"';");
+fs.writeFileSync(file,html);
+console.log(url?'Isolated staging API configured':'Preview API disabled until staging is configured');
