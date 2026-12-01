@@ -531,47 +531,28 @@ function openRefugeRoatTest(){
  const legend=document.createElement('legend');legend.textContent=tr("Revisión de datos ficticios");form.append(legend);
  for(const [key,label,type] of [['givenNames','Nombre','text'],['surname','Apellidos','text'],['nationality','Nacionalidad','text'],['birth','Fecha de nacimiento','date'],['birthplace','Lugar de nacimiento','text'],['residence','País de residencia','text']]){
   const row=document.createElement('label');row.style.cssText='display:block;margin:8px 0';row.textContent=tr(label);
-  const field=document.createElement('input');field.type=type;field.autocomplete='off';field.maxLength=100;field.style.cssText='display:block;width:100%;box-sizing:border-box';row.append(field);form.append(row);fields[key]=field;
+  const field=document.createElement('input');field.type=type;field.autocomplete='off';field.maxLength=100;field.style.cssText='display:block;width:100%;box-sizing:border-box;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px';row.append(field);form.append(row);fields[key]=field;
  }
  fields.nationality.maxLength=3;
  const hint=document.createElement('p');hint.textContent=tr("Los campos son editables. Confirma el año de nacimiento completo; el documento no siempre identifica el siglo.");form.append(hint);d.append(form);
  d.addEventListener('close',()=>Object.values(fields).forEach(f=>f.value=''),{once:true});
- const scanButton=document.createElement('button');scanButton.type='button';scanButton.textContent=tr("Probar escáner (documento ficticio)");d.append(scanButton);
- scanButton.onclick=async()=>{
-  if(!window.RefugeRoatScanner||!window.RefugeRoatOCR ){status.textContent=tr("Motor OCR todavía no instalado");return}
-  const input=RefugeRoatScanner.cameraInput();
-  input.onchange=async()=>{
-   if(!input.files?.[0]||!d.open||refugeToken()!==token)return;
-   scanButton.disabled=true;selector.disabled=true;
-   try{
-    status.textContent='OCR CODETEST: procesando…';
-    let rawTest='';
-    const result=await RefugeRoatScanner.scan(input.files[0],async canvas=>{rawTest=await RefugeRoatOCR.recognize(canvas);return rawTest;});
-    if(d.open&&refugeToken()===token){
-     if(result){fields.givenNames.value=result.givenNames;fields.surname.value=result.surname;fields.nationality.value=result.nationality;fields.birth.value='';fields.birthplace.value='';fields.residence.value='';hint.textContent=tr("Fecha leída (AAMMDD): ")+result.birthYYMMDD+tr(". Introduce la fecha completa y revisa los demás campos.");}
-     status.textContent=result?tr("MRZ válida. Revisa los campos; no se han guardado datos."):tr("No se ha podido validar la MRZ. Puedes rellenar los campos manualmente.")+"\nOCR CODETEST: "+(rawTest||"(sin texto)");status.style.whiteSpace="pre-wrap";status.style.overflowWrap="anywhere";
-    }
-   }catch(_){if(d.open)status.textContent=tr("Lectura no disponible. Reintenta con una imagen ficticia.")}
-   finally{input.value='';scanButton.disabled=false;selector.disabled=false}
-  };
-  input.click();
- };
  const count=refugeGuest.people;
- const selector=document.createElement('select');selector.setAttribute('aria-label',tr("Huésped a revisar"));
- for(let i=1;i<=count;i++){const option=document.createElement('option');option.value=String(i);option.textContent=tr("Huésped ")+i+tr(" de ")+count;selector.append(option)}
+ const selector=document.createElement('div');selector.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:12px 0';selector.setAttribute('aria-label',tr('Huésped a revisar'));
  const drafts=new Map();let activeSlot=1;
  function saveDraft(){drafts.set(activeSlot,Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f.value])))}
- selector.onchange=()=>{saveDraft();activeSlot=Number(selector.value);const draft=drafts.get(activeSlot)||{};for(const [k,f] of Object.entries(fields))f.value=draft[k]||'';hint.textContent=tr("Revisa los datos de este huésped.");};
+ function selectSlot(slot){saveDraft();activeSlot=slot;const draft=drafts.get(activeSlot)||{};for(const [k,f] of Object.entries(fields))f.value=draft[k]||'';hint.textContent=tr("Revisa los datos de este huésped.");refreshSlots();}
  d.insertBefore(selector,form);
  d.addEventListener('close',()=>drafts.clear(),{once:true});
  const slotButtons=new Map();
  function refreshSlots(){
   const done=new Set(refugeGuest?.roatCheckin?.completedSlots||[]);
-  for(const [slot,b] of slotButtons){b.textContent=tr("Huésped ")+slot+' · '+(done.has(slot)?tr("Completado · Revisar"):tr("Pendiente · Registrar"));b.style.background=done.has(slot)?'#167443':'#b42318';b.style.color='#fff'}
+  for(const [slot,b] of slotButtons){b.style.background=done.has(slot)?'#167443':'#e5e7eb';b.style.color=done.has(slot)?'#fff':'#374151';b.style.border=slot===activeSlot?'3px solid #2563eb':'3px solid transparent';b.setAttribute('aria-pressed',String(slot===activeSlot));}
  }
  for(let slot=1;slot<=count;slot++){
-  const b=document.createElement('button');b.type='button';b.textContent=tr("Huésped ")+slot+tr(" · Registrar datos ficticios");b.style.cssText='display:block;width:100%;margin:8px 0;padding:12px';d.append(b);slotButtons.set(slot,b);
-  b.onclick=async()=>{
+  const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',tr('Huésped ')+slot);b.style.cssText='min-width:54px;padding:8px;border-radius:12px;display:grid;justify-items:center;gap:4px';b.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="6" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3z"/></svg><span>'+slot+'</span>';selector.append(b);slotButtons.set(slot,b);b.onclick=()=>selectSlot(slot);
+ }
+ const save=document.createElement('button');save.type='button';save.textContent=({en:'Save guest data',fr:'Enregistrer le voyageur',ca:'Desar dades de l’hoste'})[RefugeI18n.language]||'Guardar datos del huésped';save.style.cssText='width:100%;padding:14px;background:#164e63;color:white;border:0;border-radius:10px;margin:12px 0';d.append(save);
+ save.onclick=async()=>{const slot=activeSlot;
    if(refugeToken()!==token||refugeGuest?.bookingCode!=='CODETEST'){d.close();return}
    if(slot!==activeSlot){status.textContent=tr("Selecciona primero el huésped ")+slot+tr(" y revisa sus datos.");return}
    const birth=fields.birth.value, arrival=String(refugeGuest.checkin||'').slice(0,10);
@@ -591,7 +572,6 @@ function openRefugeRoatTest(){
    }catch(_){status.textContent=tr("No se ha podido confirmar el registro. Reintenta.")}
    finally{buttons.forEach(x=>x.disabled=false);selector.disabled=false;Object.values(fields).forEach(f=>f.disabled=false)}
   };
- }
  refreshSlots();
  const close=document.createElement('button');close.type='button';close.textContent=tr("Cerrar");close.onclick=()=>d.close();d.append(close);
  d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);d.showModal();
