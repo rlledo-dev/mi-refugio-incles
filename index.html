@@ -544,10 +544,12 @@ function openRefugeRoatTest(){
    if(!input.files?.[0]||!d.open||refugeToken()!==token)return;
    scanButton.disabled=true;selector.disabled=true;
    try{
-    const result=await RefugeRoatScanner.scan(input.files[0],RefugeRoatOCR.recognize);
+    status.textContent='OCR CODETEST: procesando…';
+    let rawTest='';
+    const result=await RefugeRoatScanner.scan(input.files[0],async canvas=>{rawTest=await RefugeRoatOCR.recognize(canvas);return rawTest;});
     if(d.open&&refugeToken()===token){
      if(result){fields.givenNames.value=result.givenNames;fields.surname.value=result.surname;fields.nationality.value=result.nationality;fields.birth.value='';fields.birthplace.value='';fields.residence.value='';hint.textContent=tr("Fecha leída (AAMMDD): ")+result.birthYYMMDD+tr(". Introduce la fecha completa y revisa los demás campos.");}
-     status.textContent=result?tr("MRZ válida. Revisa los campos; no se han guardado datos."):tr("No se ha podido validar la MRZ. Puedes rellenar los campos manualmente.");
+     status.textContent=result?tr("MRZ válida. Revisa los campos; no se han guardado datos."):tr("No se ha podido validar la MRZ. Puedes rellenar los campos manualmente.")+"\nOCR CODETEST: "+(rawTest||"(sin texto)");status.style.whiteSpace="pre-wrap";status.style.overflowWrap="anywhere";
     }
    }catch(_){if(d.open)status.textContent=tr("Lectura no disponible. Reintenta con una imagen ficticia.")}
    finally{input.value='';scanButton.disabled=false;selector.disabled=false}
