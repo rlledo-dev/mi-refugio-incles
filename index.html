@@ -555,7 +555,7 @@ function openRefugeRoatTest(){
  fields.birth.addEventListener('change',updateTax);fields.residence.addEventListener('change',updateTax);
  updateTax();
  const confirm=document.createElement('input');confirm.type='checkbox';const confirmLabel=document.createElement('label');confirmLabel.style.cssText='display:flex;gap:8px;margin:12px 0';confirmLabel.append(confirm,document.createTextNode(tr('Confirmo que los datos son correctos')));form.append(confirmLabel);
- const stay=document.createElement('p');stay.textContent=refugeGuest.checkin+' → '+refugeGuest.checkout;d.insertBefore(stay,form.parentNode===d?form:null);
+ const stay=document.createElement('p');stay.textContent=refugeGuest.checkin+' → '+refugeGuest.checkout;const hut=document.createElement('p');hut.textContent='HUT: '+(refugeGuest.roatCheckin.hutNumber||({en:'Pending configuration',fr:'Configuration en attente',ca:'Pendent de configurar'})[RefugeI18n.language]||'Pendiente de configurar');d.append(hut);d.insertBefore(stay,form.parentNode===d?form:null);
 
  const hint=document.createElement('p');hint.textContent=tr("Los campos son editables. Confirma el año de nacimiento completo; el documento no siempre identifica el siglo.");form.append(hint);d.append(form);
  d.addEventListener('close',()=>Object.values(fields).forEach(f=>f.value=''),{once:true});
