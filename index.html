@@ -622,10 +622,10 @@ function openRefugeRoatTest(){
  try{
  bitmap=await createImageBitmap(file);canvas=document.createElement('canvas');const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
  const image=canvas.toDataURL('image/jpeg',0.75).split(',')[1];if(!image||image.length>1333336||!d.open||refugeToken()!==token)throw Error('Upload unavailable');
- const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestDocument',slot,image,fictional:true})});const result=await response.json();if(!response.ok||!result.ok)throw Error('Upload unavailable');
+ const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestDocument',slot,image,fictional:true})});const result=await response.json();if(!response.ok||!result.ok)throw Error(/^[A-Z_]{3,50}$/.test(result.diagnostic||'')?result.diagnostic:'API_REJECTED');
  refugeGuest.roatCheckin.documentSlots=[...new Set([...(refugeGuest.roatCheckin.documentSlots||[]),slot])];refreshSlots();
  photoStatus.textContent=({en:'Fictional photo received',fr:'Photo fictive reçue',ca:'Foto fictícia rebuda'})[RefugeI18n.language]||'Fotografía ficticia recibida ✓';
- }catch(_){photoStatus.textContent=tr('No se ha podido guardar la fotografía. Reintenta.');}finally{bitmap?.close();if(canvas){canvas.width=0;canvas.height=0;}input.value='';controls.forEach(c=>c.disabled=false);}
+ }catch(error){photoStatus.textContent=tr('No se ha podido guardar la fotografía. Reintenta.')+' ['+(/^[A-Z_]{3,50}$/.test(error.message||'')?error.message:'CLIENT_UPLOAD_ERROR')+']';}finally{bitmap?.close();if(canvas){canvas.width=0;canvas.height=0;}input.value='';controls.forEach(c=>c.disabled=false);}
  };input.click();
  };
  const close=document.createElement('button');close.type='button';close.textContent=tr("Cerrar");close.onclick=()=>d.close();d.append(close);
