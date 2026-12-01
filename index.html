@@ -610,13 +610,13 @@ function openRefugeRoatTest(){
    finally{buttons.forEach(x=>x.disabled=false);selector.disabled=false;Object.values(fields).forEach(f=>f.disabled=false)}
   };
  refreshSlots();
- const photo=document.createElement('button');photo.type='button';photo.textContent=({en:'Upload fictional document photo',fr:'Ajouter une photo de document fictif',ca:'Pujar foto de document fictici'})[RefugeI18n.language]||'Subir foto de documento ficticio';photo.style.cssText='width:100%;padding:12px;margin:8px 0';d.append(photo);
+ const photo=document.createElement('button');photo.type='button';photo.textContent=({en:'Upload fictional document photo',fr:'Ajouter une photo de document fictif',ca:'Pujar foto de document fictici'})[RefugeI18n.language]||'Subir foto de documento ficticio';photo.style.cssText='width:100%;padding:12px;margin:8px 0';d.append(photo);const photoStatus=document.createElement('p');photoStatus.setAttribute('role','status');photoStatus.style.cssText='padding:8px;font-weight:600;overflow-wrap:anywhere';d.append(photoStatus);
  photo.onclick=()=>{
  if(!(refugeGuest.roatCheckin.completedSlots||[]).includes(activeSlot)){status.textContent=tr('Completa los campos obligatorios del huésped.');return;}
- const slot=activeSlot,input=document.createElement('input');input.type='file';input.accept='image/jpeg,image/png,image/webp';input.setAttribute('capture','environment');
+ photoStatus.textContent='';const slot=activeSlot,input=document.createElement('input');input.type='file';input.accept='image/jpeg,image/png,image/webp';input.setAttribute('capture','environment');
  input.onchange=async()=>{
  const file=input.files?.[0];if(!file||!d.open||activeSlot!==slot||refugeToken()!==token)return;
- if(file.size>15000000||!['image/jpeg','image/png','image/webp'].includes(file.type))return;
+ if(file.size>15000000||!['image/jpeg','image/png','image/webp'].includes(file.type)){photoStatus.textContent=tr('Imagen no compatible o demasiado grande');return;}photoStatus.textContent=tr('Subiendo fotografía…');
  const controls=[...d.querySelectorAll('button,input,select')];controls.forEach(c=>c.disabled=true);
  let bitmap,canvas;
  try{
@@ -624,8 +624,8 @@ function openRefugeRoatTest(){
  const image=canvas.toDataURL('image/jpeg',0.75).split(',')[1];if(!image||image.length>1333336||!d.open||refugeToken()!==token)throw Error('Upload unavailable');
  const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestDocument',slot,image,fictional:true})});const result=await response.json();if(!response.ok||!result.ok)throw Error('Upload unavailable');
  refugeGuest.roatCheckin.documentSlots=[...new Set([...(refugeGuest.roatCheckin.documentSlots||[]),slot])];refreshSlots();
- status.textContent=({en:'Fictional photo received',fr:'Photo fictive reçue',ca:'Foto fictícia rebuda'})[RefugeI18n.language]||'Fotografía ficticia recibida';
- }catch(_){status.textContent=tr('Registro no disponible');}finally{bitmap?.close();if(canvas){canvas.width=0;canvas.height=0;}input.value='';controls.forEach(c=>c.disabled=false);}
+ photoStatus.textContent=({en:'Fictional photo received',fr:'Photo fictive reçue',ca:'Foto fictícia rebuda'})[RefugeI18n.language]||'Fotografía ficticia recibida ✓';
+ }catch(_){photoStatus.textContent=tr('No se ha podido guardar la fotografía. Reintenta.');}finally{bitmap?.close();if(canvas){canvas.width=0;canvas.height=0;}input.value='';controls.forEach(c=>c.disabled=false);}
  };input.click();
  };
  const close=document.createElement('button');close.type='button';close.textContent=tr("Cerrar");close.onclick=()=>d.close();d.append(close);
