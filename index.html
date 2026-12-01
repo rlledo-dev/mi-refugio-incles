@@ -582,7 +582,7 @@ function openRefugeRoatTest(){
  const slotButtons=new Map();
  function refreshSlots(){
   const done=new Set(refugeGuest?.roatCheckin?.completedSlots||[]);
-  for(const [slot,b] of slotButtons){b.style.background=done.has(slot)?'#167443':'#e5e7eb';b.style.color=done.has(slot)?'#fff':'#374151';b.style.border=slot===activeSlot?'3px solid #2563eb':'3px solid transparent';b.setAttribute('aria-pressed',String(slot===activeSlot));}
+  for(const [slot,b] of slotButtons){b.style.background=done.has(slot)?'#167443':'#e5e7eb';b.style.color=done.has(slot)?'#fff':'#374151';b.style.border=slot===activeSlot?'3px solid #2563eb':'3px solid transparent';b.setAttribute('aria-pressed',String(slot===activeSlot));const received=(refugeGuest.roatCheckin.documentSlots||[]).includes(slot);b.querySelector('span').textContent=String(slot)+(received?' ✓':'');}
  }
  for(let slot=1;slot<=count;slot++){
   const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',tr('Huésped ')+slot);b.style.cssText='min-width:54px;padding:8px;border-radius:12px;display:grid;justify-items:center;gap:4px';b.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="6" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3z"/></svg><span>'+slot+'</span>';selector.append(b);slotButtons.set(slot,b);b.onclick=()=>selectSlot(slot);
@@ -623,6 +623,7 @@ function openRefugeRoatTest(){
  bitmap=await createImageBitmap(file);canvas=document.createElement('canvas');const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
  const image=canvas.toDataURL('image/jpeg',0.75).split(',')[1];if(!image||image.length>1333336||!d.open||refugeToken()!==token)throw Error('Upload unavailable');
  const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestDocument',slot,image,fictional:true})});const result=await response.json();if(!response.ok||!result.ok)throw Error('Upload unavailable');
+ refugeGuest.roatCheckin.documentSlots=[...new Set([...(refugeGuest.roatCheckin.documentSlots||[]),slot])];refreshSlots();
  status.textContent=({en:'Fictional photo received',fr:'Photo fictive reçue',ca:'Foto fictícia rebuda'})[RefugeI18n.language]||'Fotografía ficticia recibida';
  }catch(_){status.textContent=tr('Registro no disponible');}finally{bitmap?.close();if(canvas){canvas.width=0;canvas.height=0;}input.value='';controls.forEach(c=>c.disabled=false);}
  };input.click();
