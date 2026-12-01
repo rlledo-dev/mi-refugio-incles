@@ -561,25 +561,26 @@ function openRefugeRoatTest(){
  d.addEventListener('close',()=>Object.values(fields).forEach(f=>f.value=''),{once:true});
  const count=refugeGuest.people;
  const selector=document.createElement('div');selector.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:12px 0';selector.setAttribute('aria-label',tr('Huésped a revisar'));
- const drafts=new Map();let activeSlot=1;
+ const drafts=new Map();let activeSlot=1,readFailed=false;let photo,photoStatus;
  function saveDraft(){drafts.set(activeSlot,Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f.value])))}
  async function selectSlot(slot,initial=false){
- if(!initial)saveDraft();activeSlot=slot;confirm.checked=false;status.textContent='';
+ if(!initial&&!readFailed)saveDraft();activeSlot=slot;readFailed=false;confirm.checked=false;status.textContent='';
  const draft=drafts.get(slot);for(const [k,f] of Object.entries(fields))f.value=draft?.[k]||'';
  updateTax();refreshSlots();
- if(draft||!(refugeGuest.roatCheckin.completedSlots||[]).includes(slot))return;
+ if(draft||!(refugeGuest.roatCheckin.completedSlots||[]).includes(slot)){refreshPhoto();return;}
  const controls=[...d.querySelectorAll('button,input,select')];controls.forEach(c=>c.disabled=true);
  try{
  const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestRead',slot})});
  const result=await response.json();if(!response.ok||!result.ok||!result.data||!d.open||refugeToken()!==token||activeSlot!==slot)throw Error('Read failed');
- for(const [k,f] of Object.entries(fields))f.value=result.data[k]||'';saveDraft();updateTax();
- }catch(_){status.textContent=tr('Registro no disponible');}
- finally{controls.forEach(c=>c.disabled=false);}
+ for(const [k,f] of Object.entries(fields))f.value=['nationality','residence'].includes(k)?String(result.data[k]||'').toUpperCase():result.data[k]||'';saveDraft();updateTax();
+ }catch(_){readFailed=true;status.textContent=tr('Registro no disponible');}
+ finally{controls.forEach(c=>c.disabled=false);refreshPhoto();}
  }
 
  d.insertBefore(selector,form);
  d.addEventListener('close',()=>drafts.clear(),{once:true});
  const slotButtons=new Map();
+ function refreshPhoto(){if(!photo)return;const done=(refugeGuest.roatCheckin.completedSlots||[]).includes(activeSlot),received=(refugeGuest.roatCheckin.documentSlots||[]).includes(activeSlot);const birth=fields.birth.value,arrival=String(refugeGuest.checkin||'');const age=Number(arrival.slice(0,4))-Number(birth.slice(0,4))-(arrival.slice(5,10)<birth.slice(5)?1:0);photo.disabled=readFailed||!done||received||!birth||age<16;photoStatus.textContent=received?tr('Fotografía recibida ✓'):!done?tr('Guarda primero los datos del huésped'):birth&&age<16?tr('Fotografía no exigida'):'';save.disabled=readFailed;}
  function refreshSlots(){
   const done=new Set(refugeGuest?.roatCheckin?.completedSlots||[]);
   for(const [slot,b] of slotButtons){b.style.background=done.has(slot)?'#167443':'#e5e7eb';b.style.color=done.has(slot)?'#fff':'#374151';b.style.border=slot===activeSlot?'3px solid #2563eb':'3px solid transparent';b.setAttribute('aria-pressed',String(slot===activeSlot));const received=(refugeGuest.roatCheckin.documentSlots||[]).includes(slot);b.querySelector('span').textContent=String(slot)+(received?' ✓':'');}
@@ -589,6 +590,7 @@ function openRefugeRoatTest(){
  }
  const save=document.createElement('button');save.type='button';save.textContent=({en:'Save guest data',fr:'Enregistrer le voyageur',ca:'Desar dades de l’hoste'})[RefugeI18n.language]||'Guardar datos del huésped';save.style.cssText='width:100%;padding:14px;background:#164e63;color:white;border:0;border-radius:10px;margin:12px 0';d.append(save);
  save.onclick=async()=>{const slot=activeSlot;
+   if(readFailed)return;
    if(refugeToken()!==token||refugeGuest?.bookingCode!=='CODETEST'){d.close();return}
    if(slot!==activeSlot){status.textContent=tr("Selecciona primero el huésped ")+slot+tr(" y revisa sus datos.");return}
    const birth=fields.birth.value, arrival=String(refugeGuest.checkin||'').slice(0,10);
@@ -607,12 +609,12 @@ function openRefugeRoatTest(){
     refugeGuest.roatCheckin=result.roatCheckin;renderRefugeCheckin();refreshSlots();
     status.textContent=tr("Registrados: ")+result.roatCheckin.completed+'/'+count;
    }catch(_){status.textContent=tr("No se ha podido confirmar el registro. Reintenta.")}
-   finally{buttons.forEach(x=>x.disabled=false);selector.disabled=false;Object.values(fields).forEach(f=>f.disabled=false)}
+   finally{buttons.forEach(x=>x.disabled=false);selector.disabled=false;Object.values(fields).forEach(f=>f.disabled=false);refreshPhoto()}
   };
  refreshSlots();
- const photo=document.createElement('button');photo.type='button';photo.textContent=({en:'Upload fictional document photo',fr:'Ajouter une photo de document fictif',ca:'Pujar foto de document fictici'})[RefugeI18n.language]||'Subir foto de documento ficticio';photo.style.cssText='width:100%;padding:12px;margin:8px 0';d.append(photo);const photoStatus=document.createElement('p');photoStatus.setAttribute('role','status');photoStatus.style.cssText='padding:8px;font-weight:600;overflow-wrap:anywhere';d.append(photoStatus);
+ photo=document.createElement('button');photo.type='button';photo.textContent=({en:'Upload fictional document photo',fr:'Ajouter une photo de document fictif',ca:'Pujar foto de document fictici'})[RefugeI18n.language]||'Subir foto de documento ficticio';photo.style.cssText='width:100%;padding:12px;margin:8px 0';d.append(photo);photoStatus=document.createElement('p');photoStatus.setAttribute('role','status');photoStatus.style.cssText='padding:8px;font-weight:600;overflow-wrap:anywhere';d.append(photoStatus);
  photo.onclick=()=>{
- if(!(refugeGuest.roatCheckin.completedSlots||[]).includes(activeSlot)){status.textContent=tr('Completa los campos obligatorios del huésped.');return;}
+ if(photo.disabled||!(refugeGuest.roatCheckin.completedSlots||[]).includes(activeSlot)){status.textContent=tr('Completa los campos obligatorios del huésped.');return;}
  photoStatus.textContent='';const slot=activeSlot,input=document.createElement('input');input.type='file';input.accept='image/jpeg,image/png,image/webp';input.setAttribute('capture','environment');
  input.onchange=async()=>{
  const file=input.files?.[0];if(!file||!d.open||activeSlot!==slot||refugeToken()!==token)return;
@@ -625,7 +627,7 @@ function openRefugeRoatTest(){
  const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestDocument',slot,image,fictional:true})});const result=await response.json();if(!response.ok||!result.ok)throw Error(/^[A-Z_]{3,50}$/.test(result.diagnostic||'')?result.diagnostic:'API_REJECTED');
  refugeGuest.roatCheckin.documentSlots=[...new Set([...(refugeGuest.roatCheckin.documentSlots||[]),slot])];refreshSlots();
  photoStatus.textContent=({en:'Fictional photo received',fr:'Photo fictive reçue',ca:'Foto fictícia rebuda'})[RefugeI18n.language]||'Fotografía ficticia recibida ✓';
- }catch(error){photoStatus.textContent=tr('No se ha podido guardar la fotografía. Reintenta.')+' ['+(/^[A-Z_]{3,50}$/.test(error.message||'')?error.message:'CLIENT_UPLOAD_ERROR')+']';}finally{bitmap?.close();if(canvas){canvas.width=0;canvas.height=0;}input.value='';controls.forEach(c=>c.disabled=false);}
+ }catch(error){photoStatus.textContent=tr('No se ha podido guardar la fotografía. Reintenta.')+' ['+(/^[A-Z_]{3,50}$/.test(error.message||'')?error.message:'CLIENT_UPLOAD_ERROR')+']';}finally{bitmap?.close();if(canvas){canvas.width=0;canvas.height=0;}input.value='';controls.forEach(c=>c.disabled=false);if((refugeGuest.roatCheckin.documentSlots||[]).includes(activeSlot))photo.disabled=true;}
  };input.click();
  };
  const close=document.createElement('button');close.type='button';close.textContent=tr("Cerrar");close.onclick=()=>d.close();d.append(close);
