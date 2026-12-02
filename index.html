@@ -560,7 +560,7 @@ function openRefugeRoatTest(){
  const hint=document.createElement('p');hint.textContent=tr("Los campos son editables. Confirma el año de nacimiento completo; el documento no siempre identifica el siglo.");form.append(hint);d.append(form);
  d.addEventListener('close',()=>Object.values(fields).forEach(f=>f.value=''),{once:true});
  const count=refugeGuest.people;
- const selector=document.createElement('div');selector.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:12px 0';selector.setAttribute('aria-label',tr('Huésped a revisar'));
+ const selector=document.createElement('div');selector.style.cssText='display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0';selector.setAttribute('aria-label',tr('Huésped a revisar'));
  const drafts=new Map(),reviews=new Map();const progress=document.createElement('p');progress.style.fontWeight='700';d.insertBefore(progress,form);const label=(es,en,fr,ca)=>({en,fr,ca})[RefugeI18n.language]||es;const isMinor=birth=>{const arrival=String(refugeGuest.checkin||'').slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(birth||'')&&Number(arrival.slice(0,4))-Number(birth.slice(0,4))-(arrival.slice(5)<birth.slice(5)?1:0)<16;};let activeSlot=1,readFailed=false;let photo,photoStatus;
  function saveDraft(){drafts.set(activeSlot,Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f.value])))}
  async function selectSlot(slot,initial=false){
@@ -587,7 +587,7 @@ function openRefugeRoatTest(){
  progress.textContent=label('Check-in completo: ','Check-in complete: ','Check-in complet : ','Check-in complet: ')+complete+'/'+count;
  }
  for(let slot=1;slot<=count;slot++){
-  const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',tr('Huésped ')+slot);b.style.cssText='min-width:54px;padding:8px;border-radius:12px;display:grid;justify-items:center;gap:4px';b.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="6" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3z"/></svg><span>'+slot+'</span><small></small><em style="font-size:11px;font-style:normal"></em>';selector.append(b);slotButtons.set(slot,b);b.onclick=()=>selectSlot(slot);
+  const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',tr('Huésped ')+slot);b.style.cssText='min-width:0;width:100%;padding:8px 3px;border-radius:12px;display:grid;justify-items:center;align-content:start;gap:4px;overflow-wrap:anywhere;font-size:12px';b.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="6" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3z"/></svg><span>'+slot+'</span><small></small><em style="font-size:11px;font-style:normal"></em>';selector.append(b);slotButtons.set(slot,b);b.onclick=()=>selectSlot(slot);
  }
  const save=document.createElement('button');save.type='button';save.textContent=({en:'Save guest data',fr:'Enregistrer le voyageur',ca:'Desar dades de l’hoste'})[RefugeI18n.language]||'Guardar datos del huésped';save.style.cssText='width:100%;padding:14px;background:#164e63;color:white;border:0;border-radius:10px;margin:12px 0';d.append(save);
  save.onclick=async()=>{const slot=activeSlot;
