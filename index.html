@@ -507,11 +507,11 @@ function renderRefugeCheckin(){
  const state=refugeGuest?.roatCheckin;
  if(!state||state.enabled!==true||!Number.isInteger(state.completed)||state.completed<0||state.completed>refugeGuest.people){button?.remove();return}
  if(!button){button=document.createElement('button');button.id='refugeCheckinButton';button.type='button';button.setAttribute('data-i18n-fixed','');button.style.cssText='display:block;width:100%;padding:16px;margin:0 0 14px;border:0;border-radius:12px;color:white;font-size:16px;font-weight:700;text-align:left';root.prepend(button)}
- const complete=state.completed===refugeGuest.people;
+ const docs=new Set([...(state.documentSlots||[]),...(state.exemptDocumentSlots||[])]);const full=(state.completedSlots||[]).filter(slot=>docs.has(slot)).length;const complete=full===refugeGuest.people;
  const lang=['es','en','fr','ca'].indexOf(RefugeI18n.language);
- const label=(complete?['Datos guardados','Data saved','Données enregistrées','Dades desades']:['Pendiente','Pending','En attente','Pendent'])[lang]|| (complete?'Completado':'Pendiente');
+ const label=(complete?['Check-in completo','Check-in complete','Check-in complet','Check-in complet']:['Pendiente','Pending','En attente','Pendent'])[lang]|| (complete?'Completado':'Pendiente');
  button.style.background=complete?'#167443':'#b42318';
- button.textContent=([`Prueba de registro de viajeros · CODETEST`,`Guest registration test · CODETEST`,`Test d’enregistrement des voyageurs · CODETEST`,`Prova de registre de viatgers · CODETEST`][lang]||'Prueba de registro de viajeros · CODETEST')+' · '+label+' · '+state.completed+'/'+refugeGuest.people;
+ button.textContent=([`Prueba de registro de viajeros · CODETEST`,`Guest registration test · CODETEST`,`Test d’enregistrement des voyageurs · CODETEST`,`Prova de registre de viatgers · CODETEST`][lang]||'Prueba de registro de viajeros · CODETEST')+' · '+label+' · '+full+'/'+refugeGuest.people;
  // No habilitar la recogida de documentos hasta disponer de un endpoint privado validado.
  button.disabled=refugeGuest.bookingCode!=='CODETEST';
  button.onclick=()=>openRefugeRoatTest();
@@ -626,7 +626,7 @@ function openRefugeRoatTest(){
  bitmap=await createImageBitmap(file);canvas=document.createElement('canvas');const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
  const image=canvas.toDataURL('image/jpeg',0.75).split(',')[1];if(!image||image.length>1333336||!d.open||refugeToken()!==token)throw Error('Upload unavailable');
  const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestDocument',slot,image,fictional:true})});const result=await response.json();if(!response.ok||!result.ok)throw Error(/^[A-Z_]{3,50}$/.test(result.diagnostic||'')?result.diagnostic:'API_REJECTED');
- refugeGuest.roatCheckin.documentSlots=[...new Set([...(refugeGuest.roatCheckin.documentSlots||[]),slot])];refreshSlots();
+ refugeGuest.roatCheckin.documentSlots=[...new Set([...(refugeGuest.roatCheckin.documentSlots||[]),slot])];refreshSlots();renderRefugeCheckin();
  photoStatus.textContent=({en:'Fictional photo received',fr:'Photo fictive reçue',ca:'Foto fictícia rebuda'})[RefugeI18n.language]||'Fotografía ficticia recibida ✓';
  }catch(error){photoStatus.textContent=tr('No se ha podido guardar la fotografía. Reintenta.')+' ['+(/^[A-Z_]{3,50}$/.test(error.message||'')?error.message:'CLIENT_UPLOAD_ERROR')+']';}finally{bitmap?.close();if(canvas){canvas.width=0;canvas.height=0;}input.value='';controls.forEach(c=>c.disabled=false);if((refugeGuest.roatCheckin.documentSlots||[]).includes(activeSlot)){photo.disabled=true;photo.hidden=true;}}
  };input.click();
