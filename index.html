@@ -561,7 +561,7 @@ function openRefugeRoatTest(){
  d.addEventListener('close',()=>Object.values(fields).forEach(f=>f.value=''),{once:true});
  const count=refugeGuest.people;
  const selector=document.createElement('div');selector.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:12px 0';selector.setAttribute('aria-label',tr('Huésped a revisar'));
- const drafts=new Map();let activeSlot=1,readFailed=false;let photo,photoStatus;
+ const drafts=new Map(),reviews=new Map();const progress=document.createElement('p');progress.style.fontWeight='700';d.insertBefore(progress,form);const label=(es,en,fr,ca)=>({en,fr,ca})[RefugeI18n.language]||es;const isMinor=birth=>{const arrival=String(refugeGuest.checkin||'').slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(birth||'')&&Number(arrival.slice(0,4))-Number(birth.slice(0,4))-(arrival.slice(5)<birth.slice(5)?1:0)<16;};let activeSlot=1,readFailed=false;let photo,photoStatus;
  function saveDraft(){drafts.set(activeSlot,Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f.value])))}
  async function selectSlot(slot,initial=false){
  if(!initial&&!readFailed)saveDraft();activeSlot=slot;readFailed=false;confirm.checked=false;status.textContent='';
@@ -572,7 +572,7 @@ function openRefugeRoatTest(){
  try{
  const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestRead',slot})});
  const result=await response.json();if(!response.ok||!result.ok||!result.data||!d.open||refugeToken()!==token||activeSlot!==slot)throw Error('Read failed');
- for(const [k,f] of Object.entries(fields))f.value=['nationality','residence'].includes(k)?String(result.data[k]||'').toUpperCase():result.data[k]||'';saveDraft();updateTax();
+ for(const [k,f] of Object.entries(fields))f.value=['nationality','residence'].includes(k)?String(result.data[k]||'').toUpperCase():result.data[k]||'';reviews.set(slot,isMinor(fields.birth.value)?'not_required':(refugeGuest.roatCheckin.documentSlots||[]).includes(slot)?'received':'pending');saveDraft();updateTax();refreshSlots();
  }catch(_){readFailed=true;status.textContent=tr('Registro no disponible');}
  finally{controls.forEach(c=>c.disabled=false);refreshPhoto();}
  }
@@ -580,13 +580,14 @@ function openRefugeRoatTest(){
  d.insertBefore(selector,form);
  d.addEventListener('close',()=>drafts.clear(),{once:true});
  const slotButtons=new Map();
- function refreshPhoto(){if(!photo)return;const done=(refugeGuest.roatCheckin.completedSlots||[]).includes(activeSlot),received=(refugeGuest.roatCheckin.documentSlots||[]).includes(activeSlot);const birth=fields.birth.value,arrival=String(refugeGuest.checkin||'');const age=Number(arrival.slice(0,4))-Number(birth.slice(0,4))-(arrival.slice(5,10)<birth.slice(5)?1:0);photo.disabled=readFailed||!done||received||!birth||age<16;photoStatus.textContent=received?tr('Fotografía recibida ✓'):!done?tr('Guarda primero los datos del huésped'):birth&&age<16?tr('Fotografía no exigida'):'';save.disabled=readFailed;}
+ function refreshPhoto(){if(!photo)return;const done=(refugeGuest.roatCheckin.completedSlots||[]).includes(activeSlot),received=(refugeGuest.roatCheckin.documentSlots||[]).includes(activeSlot),minor=isMinor(fields.birth.value);photo.hidden=minor||received;photo.disabled=readFailed||!done||received||minor||!fields.birth.value;photoStatus.textContent=minor?label('✓ No necesitas aportar fotografía del documento','✓ No document photo required','✓ Photo non requise','✓ No cal fotografia del document'):received?label('✓ Fotografía recibida','✓ Photo received','✓ Photo reçue','✓ Fotografia rebuda'):!done?label('Guarda primero los datos','Save guest data first','Enregistrez les données','Desa primer les dades'):label('Fotografía pendiente','Photo pending','Photo en attente','Fotografia pendent');save.disabled=readFailed;}
  function refreshSlots(){
-  const done=new Set(refugeGuest?.roatCheckin?.completedSlots||[]);
-  for(const [slot,b] of slotButtons){b.style.background=done.has(slot)?'#167443':'#e5e7eb';b.style.color=done.has(slot)?'#fff':'#374151';b.style.border=slot===activeSlot?'3px solid #2563eb':'3px solid transparent';b.setAttribute('aria-pressed',String(slot===activeSlot));const received=(refugeGuest.roatCheckin.documentSlots||[]).includes(slot);b.querySelector('span').textContent=String(slot)+(received?' ✓':'');}
+ const done=new Set(refugeGuest.roatCheckin.completedSlots||[]),received=new Set(refugeGuest.roatCheckin.documentSlots||[]);let complete=0;
+ for(const [slot,b] of slotButtons){const minor=reviews.get(slot)==='not_required',ok=done.has(slot)&&(minor||received.has(slot));if(ok)complete++;b.style.background=ok?'#167443':done.has(slot)?'#fff1d6':'#e5e7eb';b.style.color=ok?'#fff':'#374151';b.style.border=slot===activeSlot?'3px solid #2563eb':'3px solid transparent';b.setAttribute('aria-pressed',String(slot===activeSlot));b.querySelector('span').textContent=String(slot);b.querySelector('small').textContent=done.has(slot)?label('✓ Datos','✓ Data','✓ Données','✓ Dades'):label('Datos pendientes','Data pending','Données en attente','Dades pendents');b.querySelector('em').textContent=minor?label('✓ Sin foto','✓ No photo','✓ Sans photo','✓ Sense foto'):received.has(slot)?label('✓ Foto','✓ Photo','✓ Photo','✓ Foto'):label('Foto pendiente','Photo pending','Photo en attente','Foto pendent');}
+ progress.textContent=label('Check-in completo: ','Check-in complete: ','Check-in complet : ','Check-in complet: ')+complete+'/'+count;
  }
  for(let slot=1;slot<=count;slot++){
-  const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',tr('Huésped ')+slot);b.style.cssText='min-width:54px;padding:8px;border-radius:12px;display:grid;justify-items:center;gap:4px';b.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="6" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3z"/></svg><span>'+slot+'</span>';selector.append(b);slotButtons.set(slot,b);b.onclick=()=>selectSlot(slot);
+  const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',tr('Huésped ')+slot);b.style.cssText='min-width:54px;padding:8px;border-radius:12px;display:grid;justify-items:center;gap:4px';b.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="6" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3z"/></svg><span>'+slot+'</span><small></small><em style="font-size:11px;font-style:normal"></em>';selector.append(b);slotButtons.set(slot,b);b.onclick=()=>selectSlot(slot);
  }
  const save=document.createElement('button');save.type='button';save.textContent=({en:'Save guest data',fr:'Enregistrer le voyageur',ca:'Desar dades de l’hoste'})[RefugeI18n.language]||'Guardar datos del huésped';save.style.cssText='width:100%;padding:14px;background:#164e63;color:white;border:0;border-radius:10px;margin:12px 0';d.append(save);
  save.onclick=async()=>{const slot=activeSlot;
@@ -606,7 +607,7 @@ function openRefugeRoatTest(){
     const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestSave',slot,data})});
     const result=await response.json();
     if(!response.ok||result.ok!==true||refugeToken()!==token||refugeGuest?.bookingCode!=='CODETEST')throw Error(tr("Registro no disponible"));
-    refugeGuest.roatCheckin=result.roatCheckin;renderRefugeCheckin();refreshSlots();
+    refugeGuest.roatCheckin=result.roatCheckin;reviews.set(slot,isMinor(data.birth)?'not_required':'pending');renderRefugeCheckin();refreshSlots();
     status.textContent=tr("Registrados: ")+result.roatCheckin.completed+'/'+count;
    }catch(_){status.textContent=tr("No se ha podido confirmar el registro. Reintenta.")}
    finally{buttons.forEach(x=>x.disabled=false);selector.disabled=false;Object.values(fields).forEach(f=>f.disabled=false);refreshPhoto()}
@@ -627,7 +628,7 @@ function openRefugeRoatTest(){
  const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestDocument',slot,image,fictional:true})});const result=await response.json();if(!response.ok||!result.ok)throw Error(/^[A-Z_]{3,50}$/.test(result.diagnostic||'')?result.diagnostic:'API_REJECTED');
  refugeGuest.roatCheckin.documentSlots=[...new Set([...(refugeGuest.roatCheckin.documentSlots||[]),slot])];refreshSlots();
  photoStatus.textContent=({en:'Fictional photo received',fr:'Photo fictive reçue',ca:'Foto fictícia rebuda'})[RefugeI18n.language]||'Fotografía ficticia recibida ✓';
- }catch(error){photoStatus.textContent=tr('No se ha podido guardar la fotografía. Reintenta.')+' ['+(/^[A-Z_]{3,50}$/.test(error.message||'')?error.message:'CLIENT_UPLOAD_ERROR')+']';}finally{bitmap?.close();if(canvas){canvas.width=0;canvas.height=0;}input.value='';controls.forEach(c=>c.disabled=false);if((refugeGuest.roatCheckin.documentSlots||[]).includes(activeSlot))photo.disabled=true;}
+ }catch(error){photoStatus.textContent=tr('No se ha podido guardar la fotografía. Reintenta.')+' ['+(/^[A-Z_]{3,50}$/.test(error.message||'')?error.message:'CLIENT_UPLOAD_ERROR')+']';}finally{bitmap?.close();if(canvas){canvas.width=0;canvas.height=0;}input.value='';controls.forEach(c=>c.disabled=false);if((refugeGuest.roatCheckin.documentSlots||[]).includes(activeSlot)){photo.disabled=true;photo.hidden=true;}}
  };input.click();
  };
  const close=document.createElement('button');close.type='button';close.textContent=tr("Cerrar");close.onclick=()=>d.close();d.append(close);
