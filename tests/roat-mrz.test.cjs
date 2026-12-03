@@ -1,0 +1,10 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+require('../roat-mrz.js');
+const parse=globalThis.RefugeMRZ.parse;
+const passport=['P<UTOERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<','L898902C36UTO7408122F1204159ZE184226B<<<<<10'].join('\n');
+const identity=['I<UTOD231458907<<<<<<<<<<<<<<<','7408122F1204159UTO<<<<<<<<<<<6','ERIKSSON<<ANNA<MARIA<<<<<<<<<<'].join('\n');
+test('TD3 sample',()=>{const p=parse(passport);assert.equal(p.surname,'ERIKSSON');assert.equal(p.givenNames,'ANNA MARIA');assert.equal(p.birthYYMMDD,'740812');});
+test('TD1 sample',()=>{const p=parse(identity);assert.equal(p.documentNumber,'D23145890');assert.equal(p.nationality,'UTO');});
+test('reject altered checksum',()=>assert.equal(parse(passport.replace('L898902C3','L898902C4')),null));
+test('reject incomplete and invalid characters',()=>{assert.equal(parse('ABC'),null);assert.equal(parse(passport.replace('UTO','U?O')),null);});
