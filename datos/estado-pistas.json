@@ -1,25 +1,25 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-03T11:27:00+01:00",
-  "retrieved_at": "2026-12-03T15:13:30.525536+00:00",
+  "source_last_updated": "2026-12-04T08:35:00+01:00",
+  "retrieved_at": "2026-12-04T08:46:19.934985+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 0,
+      "open": 2,
       "total": 142
     },
     "lifts": {
-      "open": 0,
+      "open": 3,
       "total": 73
     },
     "skiable_km": {
-      "open": 0,
+      "open": 5,
       "total": 215
     },
     "snow_depth_cm": {
-      "min": 10,
-      "max": 15
+      "min": 5,
+      "max": 40
     },
     "links": {
       "open": 0,
@@ -1378,21 +1378,21 @@
       "sector": "el-pas-de-la-casa",
       "kind": "lift",
       "category": "Tapiz",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TC10 Els Pioners",
       "sector": "el-pas-de-la-casa",
       "kind": "lift",
       "category": "Telecabina",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Les Abelletes",
       "sector": "el-pas-de-la-casa",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TK Pic Negre",
@@ -1420,7 +1420,7 @@
       "sector": "el-pas-de-la-casa",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSD6 Font Negre",
@@ -1455,7 +1455,7 @@
       "sector": "el-pas-de-la-casa",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Escola",
@@ -1511,7 +1511,7 @@
       "sector": "el-pas-de-la-casa",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Directa II",
