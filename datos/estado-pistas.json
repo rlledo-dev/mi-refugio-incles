@@ -1,20 +1,20 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-04T14:53:00+01:00",
-  "retrieved_at": "2026-12-04T17:40:29.120974+00:00",
+  "source_last_updated": "2026-12-05T08:57:00+01:00",
+  "retrieved_at": "2026-12-05T08:43:22.825287+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 2,
+      "open": 15,
       "total": 142
     },
     "lifts": {
-      "open": 3,
+      "open": 20,
       "total": 73
     },
     "skiable_km": {
-      "open": 5,
+      "open": 25,
       "total": 215
     },
     "snow_depth_cm": {
@@ -22,7 +22,7 @@
       "max": 40
     },
     "links": {
-      "open": 0,
+      "open": 4,
       "total": 14
     }
   },
@@ -62,7 +62,7 @@
       "sector": "encamp",
       "kind": "lift",
       "category": "Telecabina",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Cortals",
@@ -223,7 +223,7 @@
       "sector": "canillo",
       "kind": "lift",
       "category": "Telecabina",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Tapís Jardí Forn",
@@ -272,7 +272,7 @@
       "sector": "canillo",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Seig",
@@ -398,14 +398,14 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Tapiz",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TC10 Tarter",
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telecabina",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Font Roges",
@@ -426,7 +426,7 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Riba",
@@ -454,14 +454,14 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSF2 Riba",
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Pi de Migdia",
@@ -475,14 +475,14 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Riba I",
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Riba II",
@@ -496,14 +496,14 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Esquirol",
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Guineu",
@@ -524,7 +524,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Teixó",
@@ -622,14 +622,14 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telecabina",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Tapís Estany",
       "sector": "soldeu",
       "kind": "lift",
       "category": "Tapiz",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Tapís Jardí Espiolets",
@@ -727,7 +727,7 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Solanelles",
@@ -769,7 +769,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Jardí Espiolets",
@@ -783,7 +783,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Bosc fosc",
@@ -804,7 +804,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Marmota",
@@ -832,7 +832,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Paniquera",
@@ -1070,7 +1070,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Pessons II",
@@ -1091,7 +1091,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSD4 Les Antenes",
@@ -1105,14 +1105,14 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSD6 Pic Blanc",
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Llac del Cubil",
@@ -1126,7 +1126,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Jardí de neu",
@@ -1140,7 +1140,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Valira 1",
@@ -1161,7 +1161,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Bosquet",
@@ -1175,7 +1175,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Clot",
@@ -1322,7 +1322,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Serrat Pinós",
@@ -1427,7 +1427,7 @@
       "sector": "el-pas-de-la-casa",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSF2 Coll dels Isards",
