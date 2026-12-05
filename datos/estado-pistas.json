@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-05T08:57:00+01:00",
-  "retrieved_at": "2026-12-05T08:43:22.825287+00:00",
+  "source_last_updated": "2026-12-05T13:29:00+01:00",
+  "retrieved_at": "2026-12-05T17:42:11.631266+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -10,7 +10,7 @@
       "total": 142
     },
     "lifts": {
-      "open": 20,
+      "open": 21,
       "total": 73
     },
     "skiable_km": {
@@ -1392,7 +1392,7 @@
       "sector": "el-pas-de-la-casa",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Previsión de apertura"
+      "status": "Abierto"
     },
     {
       "name": "TK Pic Negre",
