@@ -980,7 +980,7 @@ function pistesView(){
  const frame=document.createElement('iframe');
  frame.title='Estado de pistas de Grandvalira';
  frame.setAttribute('allowfullscreen','');
- frame.src='./estado-pistas.html?integrado=1&v=134&lang='+encodeURIComponent(RefugeI18n.language);
+ frame.src='./estado-pistas.html?integrado=1&v=135&lang='+encodeURIComponent(RefugeI18n.language);
  frame.loading='eager';
  frame.setAttribute('scrolling','no');
  frame.style.cssText='display:block;width:100%;height:100px;border:0;background:transparent;border-radius:16px;overflow:hidden';
@@ -1096,7 +1096,7 @@ function detail(i){if(i===9){mountainRecipesView();return}if(i===8){pistesView()
     if(next>=0&&next<tiles.length){e.preventDefault();tiles[next].focus();}
   });
 })();
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=111').catch(()=>{}));
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=118').catch(()=>{}));
 // El contenido general funciona offline; los datos de reserva requieren validación online.
 (function(){
  function showOffline(){
