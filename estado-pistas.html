@@ -78,10 +78,10 @@ function update(d){
  const routes=[...pairs.flatMap(([a,b])=>[[a,b],[b,a]]),['El Tarter','Encamp'],['Grau Roig','Peretol']];
  const box=$('connections');$('more').hidden=true;box.className='';box.replaceChildren();
  const data=Array.isArray(d.connections)?d.connections:[];
- const verified=fresh&&data.length>0;
+ const verified=known&&data.length===routes.length&&routes.every(([a,b])=>data.filter(x=>x.from===a&&x.to===b&&['open','closed','bus'].includes(x.status)).length===1)&&data.filter(x=>x.status==='open').length===Number(sum.links?.open);
  const order=['Encamp','Canillo','El Tarter','Soldeu','Peretol','Grau Roig','Pas de la Casa'];
  if(known&&sum.links&&sum.links.open!=null)box.append(el('p','connection-note',fmt(sum.links.open)+' / '+fmt(sum.links.total)+' · '+snowT('Abierto')));
- const note=el('p','connection-note',verified?snowT("Estado según el parte disponible."):snowT("Estado individual sin confirmar. Consulta el mapa o el parte oficial."));
+ const note=el('p','connection-note',verified?(fresh?snowT("Estado según el parte disponible.") : snowT("Estos son los últimos valores guardados, no una comprobación en directo. Antes de salir, consulta el parte oficial."))+' · '+dateLabel(d.source_last_updated):snowT("Estado individual sin confirmar. Consulta el mapa o el parte oficial."));
  box.append(note);
  for(const origin of order){
   const entries=routes.filter(([a])=>a===origin);if(!entries.length)continue;
