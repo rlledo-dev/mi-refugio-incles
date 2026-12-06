@@ -55,6 +55,49 @@ def extract_items(page):
                           "kind": kind, "category": category, "status": status})
     return items
 
+# Cada dirección se valida por separado; no inferir el estado de la inversa.
+CONNECTION_PAIRS = {
+    ("Encamp", "Grau Roig"), ("Encamp", "Peretol"), ("Encamp", "Soldeu"),
+    ("Canillo", "El Tarter"), ("El Tarter", "Canillo"), ("El Tarter", "Encamp"),
+    ("El Tarter", "Soldeu"), ("Soldeu", "El Tarter"), ("Soldeu", "Encamp"),
+    ("Peretol", "Encamp"), ("Grau Roig", "Encamp"), ("Grau Roig", "Pas de la Casa"),
+    ("Grau Roig", "Peretol"), ("Pas de la Casa", "Grau Roig"),
+}
+
+def extract_connections(page, summary):
+    heading = re.search(r'<h2\b[^>]*>\s*Enlaces entre sectores\s*</h2>', page, re.I)
+    if not heading or not summary or summary["total"] != len(CONNECTION_PAIRS):
+        raise ValueError("Sección o contador de enlaces no reconocido")
+    # El nombre y aria-label están presentes en el HTML inicial.
+    pattern = re.compile(
+        r'<div\b[^>]*class="([^"]*\bbadge\b[^"]*)"[^>]*>\s*'
+        r'<span\b[^>]*class="badge__label"[^>]*>([^<]+)</span>\s*'
+        r'<span\b[^>]*class="badge__icon[^"]*"[^>]*aria-label="([^"]+)"',
+        re.I,
+    )
+    connections, seen = [], set()
+    for classes, label, aria_status in pattern.findall(page[heading.end():]):
+        pair = tuple(part.strip() for part in unescape(label).split(" - ", 1))
+        if pair not in CONNECTION_PAIRS:
+            continue
+        if pair in seen:
+            raise ValueError(f"Enlace duplicado: {pair}")
+        colors = set(classes.split())
+        state = unescape(aria_status).strip()
+        if "badge--bg-color-green" in colors and "badge--bg-color-red" not in colors and state == "Abierto":
+            status = "open"
+        elif "badge--bg-color-red" in colors and "badge--bg-color-green" not in colors and state == "Cerrado":
+            status = "closed"
+        else:
+            raise ValueError(f"Estado de enlace no reconocido: {pair}: {classes}, {state}")
+        seen.add(pair)
+        connections.append({"from": pair[0], "to": pair[1], "status": status})
+        if seen == CONNECTION_PAIRS:
+            break
+    if seen != CONNECTION_PAIRS or sum(c["status"] == "open" for c in connections) != summary["open"]:
+        raise ValueError("Los enlaces individuales no coinciden con el contador oficial")
+    return connections
+
 def main():
     req = urllib.request.Request(URL, headers={"User-Agent": "MiRefugioIncles/1.0 (+public ski report; contact via website)", "Accept-Language": "es"})
     with urllib.request.urlopen(req, timeout=25) as response:
@@ -102,6 +145,7 @@ def main():
         },
         "sectors": sectors,
         "items": extract_items(page),
+        "connections": extract_connections(page, links),
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     # Registrar también las consultas exitosas sin cambios del parte.
