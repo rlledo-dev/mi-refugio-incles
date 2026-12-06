@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
   "source_last_updated": "2026-12-06T10:40:00+01:00",
-  "retrieved_at": "2026-12-06T15:06:14.239869+00:00",
+  "retrieved_at": "2026-12-06T22:25:29.605716+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -29,31 +29,87 @@
   "sectors": [
     {
       "name": "Encamp",
-      "status": "unknown"
+      "status": "open",
+      "lifts": {
+        "open": 3,
+        "total": 7
+      },
+      "runs": {
+        "open": 1,
+        "total": 16
+      }
     },
     {
       "name": "Canillo",
-      "status": "unknown"
+      "status": "open",
+      "lifts": {
+        "open": 2,
+        "total": 9
+      },
+      "runs": {
+        "open": 0,
+        "total": 15
+      }
     },
     {
       "name": "El Tarter",
-      "status": "unknown"
+      "status": "open",
+      "lifts": {
+        "open": 5,
+        "total": 12
+      },
+      "runs": {
+        "open": 4,
+        "total": 21
+      }
     },
     {
       "name": "Soldeu",
-      "status": "unknown"
+      "status": "open",
+      "lifts": {
+        "open": 3,
+        "total": 17
+      },
+      "runs": {
+        "open": 5,
+        "total": 37
+      }
     },
     {
       "name": "Peretol",
-      "status": "unknown"
+      "status": "closed",
+      "lifts": {
+        "open": 0,
+        "total": 2
+      },
+      "runs": {
+        "open": 0,
+        "total": 2
+      }
     },
     {
       "name": "Grau Roig",
-      "status": "unknown"
+      "status": "open",
+      "lifts": {
+        "open": 8,
+        "total": 15
+      },
+      "runs": {
+        "open": 6,
+        "total": 35
+      }
     },
     {
       "name": "Pas de la Casa",
-      "status": "unknown"
+      "status": "open",
+      "lifts": {
+        "open": 5,
+        "total": 11
+      },
+      "runs": {
+        "open": 2,
+        "total": 16
+      }
     }
   ],
   "items": [
