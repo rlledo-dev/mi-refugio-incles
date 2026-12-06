@@ -626,7 +626,7 @@ function openRefugeRoatTest(){
     const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestSave',slot,data})});
     const result=await response.json();
     if(!response.ok||result.ok!==true||refugeToken()!==token||refugeGuest?.bookingCode!==bookingCode)throw Error(tr("Registro no disponible"));
-    refugeGuest.roatCheckin=result.roatCheckin;reviews.set(slot,isManual(data.birth)?'manual_review':isMinor(data.birth)?'not_required':'pending');renderRefugeCheckin();refreshSlots();
+    refugeGuest.roatCheckin=result.roatCheckin;drafts.delete(slot);reviews.set(slot,isManual(data.birth)?'manual_review':isMinor(data.birth)?'not_required':'pending');renderRefugeCheckin();refreshSlots();
     confirm.checked=false;updateSaveState();status.textContent=tr("Registrados: ")+result.roatCheckin.completed+'/'+count;
    }catch(_){status.textContent=tr("No se ha podido confirmar el registro. Reintenta.")}
    finally{busy=false;confirm.disabled=false;buttons.forEach(x=>x.disabled=false);selector.disabled=false;Object.values(fields).forEach(f=>f.disabled=false);refreshPhoto()}
