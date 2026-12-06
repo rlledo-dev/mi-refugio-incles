@@ -579,7 +579,7 @@ function openRefugeRoatTest(){
  const drafts=new Map(),reviews=new Map();const progress=document.createElement('p');progress.style.fontWeight='700';d.insertBefore(progress,form);const label=(es,en,fr,ca)=>({en,fr,ca})[RefugeI18n.language]||es;const isMinor=birth=>{const arrival=String(refugeGuest.checkin||'').slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(birth||'')&&Number(arrival.slice(0,4))-Number(birth.slice(0,4))-(arrival.slice(5)<birth.slice(5)?1:0)<16;};const isManual=birth=>{const a=String(refugeGuest.checkin||'').slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(birth||'')&&Number(a.slice(0,4))-Number(birth.slice(0,4))-(a.slice(5)<birth.slice(5)?1:0)===16;};let activeSlot=1,readFailed=false,busy=false;let photo,photoStatus;
  function saveDraft(){drafts.set(activeSlot,Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f.value])))}
  async function selectSlot(slot,initial=false){
- if(!initial&&!readFailed)saveDraft();activeSlot=slot;readFailed=false;confirm.checked=false;status.textContent='';
+ if(!initial&&!readFailed)saveDraft();activeSlot=slot;readFailed=false;confirm.checked=false;updateSaveState();status.textContent='';
  const draft=drafts.get(slot);for(const [k,f] of Object.entries(fields))f.value=draft?.[k]||'';
  updateTax();refreshSlots();
  if(draft){refreshPhoto();return;}
@@ -591,7 +591,7 @@ function openRefugeRoatTest(){
  for(const [k,f] of Object.entries(fields))f.value=['nationality','residence'].includes(k)?String(values[k]||'').toUpperCase():values[k]||'';reviews.set(slot,isManual(fields.birth.value)?'manual_review':isMinor(fields.birth.value)?'not_required':(refugeGuest.roatCheckin.documentSlots||[]).includes(slot)?'received':'pending');saveDraft();updateTax();refreshSlots();
  if(result.prefilled)status.textContent=tr('Datos precargados por el propietario. Revísalos, corrige lo necesario y confirma.');
  }catch(_){readFailed=true;status.textContent=tr('Registro no disponible');}
- finally{controls.forEach(c=>c.disabled=false);refreshPhoto();}
+ finally{controls.forEach(c=>c.disabled=false);updateSaveState();refreshPhoto();}
  }
 
  d.insertBefore(selector,form);
@@ -627,7 +627,7 @@ function openRefugeRoatTest(){
     const result=await response.json();
     if(!response.ok||result.ok!==true||refugeToken()!==token||refugeGuest?.bookingCode!==bookingCode)throw Error(tr("Registro no disponible"));
     refugeGuest.roatCheckin=result.roatCheckin;reviews.set(slot,isManual(data.birth)?'manual_review':isMinor(data.birth)?'not_required':'pending');renderRefugeCheckin();refreshSlots();
-    confirm.checked=false;status.textContent=tr("Registrados: ")+result.roatCheckin.completed+'/'+count;
+    confirm.checked=false;updateSaveState();status.textContent=tr("Registrados: ")+result.roatCheckin.completed+'/'+count;
    }catch(_){status.textContent=tr("No se ha podido confirmar el registro. Reintenta.")}
    finally{busy=false;confirm.disabled=false;buttons.forEach(x=>x.disabled=false);selector.disabled=false;Object.values(fields).forEach(f=>f.disabled=false);refreshPhoto()}
   };
