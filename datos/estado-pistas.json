@@ -1,28 +1,28 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-05T13:29:00+01:00",
-  "retrieved_at": "2026-12-05T17:42:11.631266+00:00",
+  "source_last_updated": "2026-12-06T10:40:00+01:00",
+  "retrieved_at": "2026-12-06T15:06:14.239869+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 15,
+      "open": 18,
       "total": 142
     },
     "lifts": {
-      "open": 21,
+      "open": 26,
       "total": 73
     },
     "skiable_km": {
-      "open": 25,
+      "open": 26,
       "total": 215
     },
     "snow_depth_cm": {
       "min": 5,
-      "max": 40
+      "max": 50
     },
     "links": {
-      "open": 4,
+      "open": 6,
       "total": 14
     }
   },
@@ -69,7 +69,7 @@
       "sector": "encamp",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TK Cortals II",
@@ -90,7 +90,7 @@
       "sector": "encamp",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Colibrí",
@@ -104,7 +104,7 @@
       "sector": "encamp",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Cortals I",
@@ -209,7 +209,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Riu Solanelles",
@@ -524,7 +524,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Teixó",
@@ -741,7 +741,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Escola I",
@@ -1063,7 +1063,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Pessons",
@@ -1084,7 +1084,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSD4 Cubil",
@@ -1119,7 +1119,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Xavi",
@@ -1147,14 +1147,14 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Valira 2",
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Bosc",
