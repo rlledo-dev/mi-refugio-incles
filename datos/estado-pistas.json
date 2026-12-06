@@ -1562,5 +1562,77 @@
       "category": "Pista Negra",
       "status": "Cerrado"
     }
+  ],
+  "connections": [
+    {
+      "from": "Encamp",
+      "to": "Grau Roig",
+      "status": "open"
+    },
+    {
+      "from": "Encamp",
+      "to": "Peretol",
+      "status": "closed"
+    },
+    {
+      "from": "Encamp",
+      "to": "Soldeu",
+      "status": "closed"
+    },
+    {
+      "from": "Canillo",
+      "to": "El Tarter",
+      "status": "closed"
+    },
+    {
+      "from": "El Tarter",
+      "to": "Canillo",
+      "status": "closed"
+    },
+    {
+      "from": "El Tarter",
+      "to": "Encamp",
+      "status": "closed"
+    },
+    {
+      "from": "El Tarter",
+      "to": "Soldeu",
+      "status": "open"
+    },
+    {
+      "from": "Soldeu",
+      "to": "El Tarter",
+      "status": "open"
+    },
+    {
+      "from": "Soldeu",
+      "to": "Encamp",
+      "status": "closed"
+    },
+    {
+      "from": "Peretol",
+      "to": "Encamp",
+      "status": "closed"
+    },
+    {
+      "from": "Grau Roig",
+      "to": "Encamp",
+      "status": "open"
+    },
+    {
+      "from": "Grau Roig",
+      "to": "Pas de la Casa",
+      "status": "open"
+    },
+    {
+      "from": "Grau Roig",
+      "to": "Peretol",
+      "status": "closed"
+    },
+    {
+      "from": "Pas de la Casa",
+      "to": "Grau Roig",
+      "status": "open"
+    }
   ]
 }
