@@ -1,4 +1,4 @@
-const CACHE='mi-refugio-v117';
+const CACHE='mi-refugio-v118';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./wifi-qr.js','./i18n.js?v=2','./i18n-core.js?v=103','./i18n-apartment.js?v=2','./i18n-stay.js','./i18n-arrival.js','./i18n-guest.js','./i18n-esim.js','./i18n-content.js?v=17','./restaurantes.geojson?v=4','./servicios.json?v=29','./estado-pistas.html','./camaras.html','./hero.png','./imagenes/actividades/peretol-nocturno.jpg?v=1.3.15'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(Promise.all([
@@ -8,6 +8,8 @@ self.addEventListener('fetch',e=>{
  const url=new URL(e.request.url);
  // Ningún POST, consulta privada o recurso externo pasa por la caché de la PWA.
  if(e.request.method!=='GET'||url.origin!==self.location.origin)return;
+ // El parte de nieve es dinámico: no servir respuestas antiguas desde el service worker.
+ if(url.pathname.endsWith('/datos/estado-pistas.json'))return;
  // Nunca cachear respuestas personalizadas ni URLs con credenciales.
  if(e.request.mode!=='navigate'&&(url.searchParams.has('reserva')||url.searchParams.has('token')))return;
  if(e.request.mode==='navigate'){
