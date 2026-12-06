@@ -71,13 +71,16 @@ function update(d){
  $('stats').replaceChildren(...values.map(([icon,value,title])=>{const c=el('div','stat'),ic=el('span','icon',icon),wrap=el('div'),num=el('strong','',value),small=el('small','',title);wrap.append(num,small);c.append(ic,wrap);return c}));
  $('notice').hidden=fresh;$('notice').textContent=known?snowT("Estos son los últimos valores guardados, no una comprobación en directo. Antes de salir, consulta el parte oficial."):snowT("No hay datos verificables disponibles. Consulta el parte oficial.");
  const sectors=Array.isArray(d.sectors)?d.sectors:[];const byName=new Map(sectors.map(s=>[s.name,s]));
- $('sectors').replaceChildren(...sectorOrder.map(name=>{const s=byName.get(name)||{},allClosed=known&&Number(runs.open)===0,state=allClosed?'closed':(known?s.status:'unknown'),total=s.runs&&s.runs.total!=null?s.runs.total:sectorTotals[name],opened=allClosed?0:(s.runs&&s.runs.open!=null?s.runs.open:null),row=el('div','sector'+(['Soldeu','El Tarter'].includes(name)?' featured':'')),title=el('div','sector-name'),nameNode=el('span','',name),symbol=el('span','sector-symbol '+(state==='open'?'open':state==='closed'?'closed':'unknown'),state==='open'?'✓':state==='closed'?'✕':'?'),count=el('span','count',known&&opened!=null&&total!=null?fmt(opened)+' / '+fmt(total)+snowT(" pistas"):'—'),arrow=el('span','arrow','›');symbol.setAttribute('aria-label',labelStatus(state));symbol.title=labelStatus(state);title.append(nameNode);row.append(title,symbol,count,arrow);return row}));
+ const ids={'Soldeu':'soldeu','El Tarter':'el-tarter','Canillo':'canillo','Encamp':'encamp','Peretol':'peretol','Grau Roig':'grau-roig','Pas de la Casa':'el-pas-de-la-casa'};
+ for(const name of sectorOrder){const items=(d.items||[]).filter(i=>i.kind==='run'&&i.sector===ids[name]);if(items.length!==sectorTotals[name])continue;const statuses=items.map(i=>i.status);if(!statuses.every(s=>['Abierto','Abierta','Parcialmente abierto','Parcialmente abierta','Cerrado','Cerrada','Previsión de apertura','En mantenimiento'].includes(s)))continue;const opened=statuses.filter(s=>/^(Abiert[oa]|Parcialmente abiert[oa])$/.test(s)).length;const state=opened===items.length?'open':opened?'partial':statuses.every(s=>/^Cerrad[oa]$/.test(s))?'closed':'unknown';byName.set(name,{...byName.get(name),status:state,runs:{open:opened,total:items.length}});}
+ $('sectors').replaceChildren(...sectorOrder.map(name=>{const s=byName.get(name)||{},allClosed=known&&Number(runs.open)===0,state=allClosed?'closed':(known?s.status:'unknown'),total=s.runs&&s.runs.total!=null?s.runs.total:sectorTotals[name],opened=allClosed?0:(s.runs&&s.runs.open!=null?s.runs.open:null),row=el('div','sector'+(['Soldeu','El Tarter'].includes(name)?' featured':'')),title=el('div','sector-name'),nameNode=el('span','',name),symbol=el('span','sector-symbol '+(state==='open'||state==='partial'?'open':state==='closed'?'closed':'unknown'),state==='open'?'✓':state==='partial'?'◐':state==='closed'?'✕':'?'),count=el('span','count',known&&opened!=null&&total!=null?fmt(opened)+' / '+fmt(total)+snowT(" pistas"):'—'),arrow=el('span','arrow','›');symbol.setAttribute('aria-label',labelStatus(state));symbol.title=labelStatus(state);title.append(nameNode);row.append(title,symbol,count,arrow);return row}));
  const pairs=[['Encamp','Grau Roig'],['Encamp','Peretol'],['Encamp','Soldeu'],['Canillo','El Tarter'],['El Tarter','Soldeu'],['Grau Roig','Pas de la Casa']];
  const routes=[...pairs.flatMap(([a,b])=>[[a,b],[b,a]]),['El Tarter','Encamp'],['Grau Roig','Peretol']];
  const box=$('connections');$('more').hidden=true;box.className='';box.replaceChildren();
  const data=Array.isArray(d.connections)?d.connections:[];
  const verified=fresh&&data.length>0;
  const order=['Encamp','Canillo','El Tarter','Soldeu','Peretol','Grau Roig','Pas de la Casa'];
+ if(known&&sum.links&&sum.links.open!=null)box.append(el('p','connection-note',fmt(sum.links.open)+' / '+fmt(sum.links.total)+' · '+snowT('Abierto')));
  const note=el('p','connection-note',verified?snowT("Estado según el parte disponible."):snowT("Estado individual sin confirmar. Consulta el mapa o el parte oficial."));
  box.append(note);
  for(const origin of order){
@@ -97,7 +100,7 @@ function update(d){
  $('updated').textContent=snowT("Fecha del parte indicada por la fuente: ")+dateLabel(d.source_last_updated)+snowT(" · Última consulta registrada: ")+dateLabel(d.retrieved_at)+(fresh?'':snowT(" · Consulta no reciente"));
 }
 async function load(){try{const res=await fetch('./datos/estado-pistas.json?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);update(await res.json())}catch(e){update({live:false,sectors:[]})}}
-$('refresh').addEventListener('click',load);load();
+$('refresh').addEventListener('click',load);load();setInterval(()=>{if(!document.hidden)load()},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 </script><script>
 (function(){
  if(new URLSearchParams(location.search).get('integrado')!=='1')return;
