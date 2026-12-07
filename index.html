@@ -623,7 +623,7 @@ function openRefugeRoatTest(){
    try{
     const data=Object.fromEntries(Object.entries(fields).map(([key,field])=>[key,field.value.trim()]));
     data.nationality=data.nationality.toUpperCase();data.residence=data.residence.toUpperCase();data.documentNumber=data.documentNumber.toUpperCase();if(data.residence!=='AND')data.nia='';
-    const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestSave',slot,data})});
+    const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestSave',slot,data,prefillConfirmed:confirm.checked===true})});
     const result=await response.json();
     if(!response.ok||result.ok!==true||refugeToken()!==token||refugeGuest?.bookingCode!==bookingCode)throw Error(tr("Registro no disponible"));
     refugeGuest.roatCheckin=result.roatCheckin;drafts.delete(slot);reviews.set(slot,isManual(data.birth)?'manual_review':isMinor(data.birth)?'not_required':'pending');renderRefugeCheckin();refreshSlots();
