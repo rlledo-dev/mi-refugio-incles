@@ -1,0 +1,20 @@
+name: Check-in prefill PWA validation
+on:
+  push:
+    branches: [feature/checkin-owner-prefill]
+    paths:
+      - index.html
+      - tests/checkin-prefill-ui.test.cjs
+      - .github/workflows/checkin-prefill-ui.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/checkin-prefill-ui.test.cjs
