@@ -55,3 +55,8 @@
 .rw-snowstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}
 .rw-detail .rw-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(min-width:650px){.rw-detail .rw-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Refuge terrain reference: line stays at true elevation; label sits above it. */
+.rw-refugemark{position:absolute;left:8px;right:8px;border-top:2px solid #c46b25;color:#92440c;z-index:2;pointer-events:none;text-align:right;font-size:11px;font-weight:750;line-height:1.2}
+.rw-refugemark span{position:absolute;right:0;bottom:3px;background:#fff3e4;padding:2px 5px;border-radius:4px;white-space:nowrap;box-shadow:0 0 2px #fff}
+.rw-snowline.rw-snowline-near-refuge{text-align:left;padding-top:2px;z-index:3}
