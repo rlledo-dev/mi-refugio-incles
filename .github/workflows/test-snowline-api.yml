@@ -8,18 +8,13 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Query documented endpoints
+      - name: Compare regional and local snow line
         run: |
           python - <<'PY'
           import urllib.request, urllib.parse, json
-          for endpoint, model, days in [('dwd-icon','',7),('forecast','dwd_icon_eu',5),('forecast','dwd_icon_seamless',7),('forecast','icon_eu',5),('forecast','',8)]:
-              for variable in ['snowfall_height','freezing_level_height']:
-                  p=dict(latitude=42.5799,longitude=1.6484,hourly=variable,forecast_days=days,timezone='Europe/Andorra')
-                  if model: p['models']=model
-                  try:
-                      with urllib.request.urlopen('https://api.open-meteo.com/v1/'+endpoint+'?'+urllib.parse.urlencode(p),timeout=15) as r: d=json.load(r)
-                      h=d.get('hourly',{}); values=h.get(variable,[]); good=[(t,v) for t,v in zip(h.get('time',[]),values) if isinstance(v,(float,int))]
-                      print(endpoint,model,variable,'valid',len(good),'of',len(values),'sample',good[:4],flush=True)
-                  except Exception as e:
-                      print(endpoint,model,variable,str(e),flush=True)
+          for lat,lon,alt in [(42.58245,1.6567,'nan'),(42.5799,1.6484,'nan'),(42.585,1.665,'nan'),(42.5799,1.6484,1700),(42.585,1.665,2400)]:
+              p=dict(latitude=lat,longitude=lon,elevation=alt,hourly='snowfall_height,freezing_level_height',forecast_days=7,timezone='Europe/Andorra',models='dwd_icon_seamless')
+              with urllib.request.urlopen('https://api.open-meteo.com/v1/forecast?'+urllib.parse.urlencode(p),timeout=15) as r: d=json.load(r)
+              h=d['hourly']; a=h['snowfall_height']; b=h['freezing_level_height']; print(lat,lon,alt,'grid',d.get('latitude'),d.get('longitude'),d.get('elevation'),'valid',sum(isinstance(v,(int,float)) for v in a),'sample',list(zip(h['time'],a,b))[9:15],flush=True)
+              if alt=='nan' and lat==42.58245: assert any(isinstance(v,(int,float)) for v in a)
           PY
