@@ -42,3 +42,16 @@
  .rw-detail .rw-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
  .rw-tabs button{font-size:12px}
 }
+
+/* Snow line: forecast height, not snow depth or the freezing level. */
+.rw-snowbadge{margin:0 0 12px;padding:8px 11px;background:#ffffff20;border:1px solid #ffffff50;border-radius:10px;font-size:13px;font-weight:650;overflow-wrap:anywhere}
+.rw-snowperiod{border-top:1px solid #dce8ed;padding-top:6px;white-space:normal;overflow-wrap:anywhere}
+.rw-day .rw-day-snow{font-size:10px;overflow-wrap:anywhere}
+.rw-snowgraph{height:196px;position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(180deg,#dceefa,#eef5f7);margin:14px 0}
+.rw-snowmountain{position:absolute;inset:0 0 0 12%;clip-path:polygon(0 100%,28% 42%,37% 56%,64% 4%,100% 100%);background:linear-gradient(to bottom,#fff 0 var(--snow-cut,40%),#91acb8 var(--snow-cut,40%) 100%)}
+.rw-snowmountain.rw-no-snowline{background:#a5bac6}
+.rw-altmark,.rw-snowline{position:absolute;left:8px;right:8px;transform:translateY(-50%);border-top:1px dashed #516d80;color:#193849;font-size:11px;font-weight:650;padding-top:2px;line-height:1.2}
+.rw-snowline{border-top:2px solid #1478aa;color:#095781;text-align:right;font-size:12px;font-weight:750;text-shadow:0 0 4px white,0 0 4px white}
+.rw-snowstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}
+.rw-detail .rw-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:650px){.rw-detail .rw-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
