@@ -8,13 +8,12 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     steps:
-      - name: Compare regional and local snow line
+      - name: Verify refuge terrain elevation
         run: |
           python - <<'PY'
-          import urllib.request, urllib.parse, json
-          for lat,lon,alt in [(42.58245,1.6567,'nan'),(42.5799,1.6484,'nan'),(42.585,1.665,'nan'),(42.5799,1.6484,1700),(42.585,1.665,2400)]:
-              p=dict(latitude=lat,longitude=lon,elevation=alt,hourly='snowfall_height,freezing_level_height',forecast_days=7,timezone='Europe/Andorra',models='dwd_icon_seamless')
-              with urllib.request.urlopen('https://api.open-meteo.com/v1/forecast?'+urllib.parse.urlencode(p),timeout=15) as r: d=json.load(r)
-              h=d['hourly']; a=h['snowfall_height']; b=h['freezing_level_height']; print(lat,lon,alt,'grid',d.get('latitude'),d.get('longitude'),d.get('elevation'),'valid',sum(isinstance(v,(int,float)) for v in a),'sample',list(zip(h['time'],a,b))[9:15],flush=True)
-              if alt=='nan' and lat==42.58245: assert any(isinstance(v,(int,float)) for v in a)
+          import urllib.request,json
+          url='https://api.open-meteo.com/v1/elevation?latitude=42.58060437357728&longitude=1.6607585617258758'
+          with urllib.request.urlopen(url,timeout=20) as r: d=json.load(r)
+          print('REFUGE_ELEVATION',d,flush=True)
+          assert isinstance(d['elevation'][0],(int,float))
           PY
