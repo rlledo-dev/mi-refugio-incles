@@ -141,6 +141,14 @@ html[lang=en] .arrival-step summary::after{content:'View photo'}html[lang=en] .a
 @media(prefers-reduced-motion:reduce){.dock::before,.dock::after,.dock :is(button,a),.dock svg{transition:none}}
 
 .tile-title[data-i18n="tile.6"]{font-size:.82em;letter-spacing:-.025em;white-space:nowrap}
+.tile.photo-clear{position:relative;overflow:hidden;background:#102b3e;color:#fff;padding:0!important;justify-content:flex-end}
+.tile.photo-clear::before{content:"";position:absolute;inset:0 0 38%;background:var(--tile-photo) center/cover no-repeat}
+.tile.photo-clear .tile-caption{position:relative;z-index:1;min-height:38%;width:100%;padding:7px 10px 8px;display:flex;flex-direction:column;justify-content:center;text-shadow:none}
+.tile.photo-clear .tile-label{display:flex;align-items:center;gap:7px}
+.tile.photo-clear .tile-icon{font-size:23px;margin:0;flex:none}
+.tile.photo-clear .refuge-graphic-icon{width:24px;height:24px}
+.tile.photo-clear .tile-title{font-size:clamp(14px,1.35vw,19px);line-height:1.12}
+.tile.photo-clear small{margin:3px 0 0 30px;font-size:clamp(10px,1vw,13px);line-height:1.15}
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoI0rLWf8C8p4=" crossorigin=""><script>(()=>{"use strict";
 const multilingualEnabled=true;
 const supported=["es","en"];
@@ -150,7 +158,7 @@ let stored;try{stored=localStorage.getItem("refuge.language")}catch{}
 let language=multilingualEnabled?(valid(new URL(location.href).searchParams.get("lang"))||valid(stored)||(navigator.languages||[navigator.language]).map(valid).find(Boolean)||"es"):"es";
 const dictionaries={es:{},en:{},fr:{},ca:{}};
 function t(key,fallback=key,values={}){return (dictionaries[language][key]??dictionaries.es[key]??fallback).replace(/\{([\w]+)\}/g,(m,k)=>Object.hasOwn(values,k)?String(values[k]):m)}
-function render(){document.documentElement.lang=language;document.querySelectorAll("[data-i18n]").forEach(el=>{el.dataset.i18nFallback??=el.textContent;el.textContent=t(el.dataset.i18n,el.dataset.i18nFallback)});document.querySelectorAll("[data-i18n-label]").forEach(el=>{el.setAttribute("aria-label",t(el.dataset.i18nLabel));el.title=t(el.dataset.i18nLabel)});document.querySelectorAll(".refuge-version").forEach(el=>{el.textContent="v1.4.15 · "+language.toUpperCase();el.setAttribute("aria-label",language==="en"?"App version":"Versión de la aplicación")});document.dispatchEvent(new CustomEvent("refuge:language",{detail:{language}}))}
+function render(){document.documentElement.lang=language;document.querySelectorAll("[data-i18n]").forEach(el=>{el.dataset.i18nFallback??=el.textContent;el.textContent=t(el.dataset.i18n,el.dataset.i18nFallback)});document.querySelectorAll("[data-i18n-label]").forEach(el=>{el.setAttribute("aria-label",t(el.dataset.i18nLabel));el.title=t(el.dataset.i18nLabel)});document.querySelectorAll(".refuge-version").forEach(el=>{el.textContent="v1.4.16 · "+language.toUpperCase();el.setAttribute("aria-label",language==="en"?"App version":"Versión de la aplicación")});document.dispatchEvent(new CustomEvent("refuge:language",{detail:{language}}))}
 function setLanguage(value){if(!multilingualEnabled)return;const next=valid(value);if(!next)return;language=next;try{localStorage.setItem("refuge.language",next)}catch{}const url=new URL(location.href);url.searchParams.set("lang",next);history.replaceState(history.state,"",url);render()}
 window.RefugeI18n={multilingualEnabled,locale:()=>({es:"es-ES",en:"en-GB",fr:"fr-FR",ca:"ca-ES"}[language]),t,setLanguage,get language(){return language},register(locale,entries){if(supported.includes(locale))Object.assign(dictionaries[locale],entries)},render};
 })();
@@ -159,7 +167,7 @@ window.RefugeI18n={multilingualEnabled,locale:()=>({es:"es-ES",en:"en-GB",fr:"fr
 <button type="button" data-dock-panel="explore" data-i18n-label="search" aria-label="Buscar en la guía" title="Buscar" onclick="openGuideSearch()"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.4 4.4"/></svg></button>
 <button type="button" data-dock-panel="stay" data-i18n-label="stay" aria-label="Mi estancia" title="Mi estancia" onclick="show('stay')"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v2M7.5 10v7M16.5 10v7"/></svg></button>
 <a id="refugeHostContact" href="mailto:mi.refugio.incles@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
-<span class="refuge-version" aria-label="Versión de la aplicación">v1.4.15</span></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="./wifi-qr.js"></script><script>
+<span class="refuge-version" aria-label="Versión de la aplicación">v1.4.16</span></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="./wifi-qr.js"></script><script>
 let refugeLiveHostPhone='';
 function refugeContactLabel(){return refugeLiveHostPhone?'WhatsApp':'Email'}
 function refugeContactHref(message=''){return refugeLiveHostPhone?'https://wa.me/'+refugeLiveHostPhone+(message?'?text='+encodeURIComponent(message):''):'mailto:mi.refugio.incles@gmail.com'+(message?'?subject='+encodeURIComponent('Mi Refugio en Incles')+'&body='+encodeURIComponent(message):'')}
@@ -176,7 +184,7 @@ for(const target of ['grid','exploreGrid']){
  b.onclick=()=>show('stay');
  document.getElementById(target).append(b)
 }
-for(const i of [0,1,2,8,4,5,6,7,3]){const x=items[i];for(const target of ['grid','exploreGrid']){const b=document.createElement('button');b.className='tile';b.style.backgroundImage="linear-gradient(0deg,#071d31d9,#071d3110),url("+((x[3].startsWith("./")||x[3].startsWith("https://"))?x[3]:"https://images.unsplash.com/"+x[3]+"?auto=format&fit=crop&w=500&q=75")+")";b.innerHTML='<span class="tile-icon">'+x[0]+'</span><span class="tile-title" data-i18n="tile.'+i+'">'+x[1]+'</span><small data-i18n="sub.'+i+'">'+x[2]+'</small>';b.onclick=()=>detail(i);document.getElementById(target).append(b)}}function show(id){if(id!=='detail')document.querySelector('main').classList.remove('pistes-active');document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-dock-panel]').forEach(button=>{
+for(const i of [0,1,2,8,4,5,6,7,3]){const x=items[i];for(const target of ['grid','exploreGrid']){const b=document.createElement('button');b.className='tile';b.style.backgroundImage="linear-gradient(0deg,#071d31d9,#071d3110),url("+((x[3].startsWith("./")||x[3].startsWith("https://"))?x[3]:"https://images.unsplash.com/"+x[3]+"?auto=format&fit=crop&w=500&q=75")+")";if([8,4,5].includes(i)){b.classList.add('photo-clear');b.style.backgroundImage='none';b.style.setProperty('--tile-photo','url(\"'+x[3]+'\")');b.innerHTML='<span class="tile-caption"><span class="tile-label"><span class="tile-icon">'+x[0]+'</span><span class="tile-title" data-i18n="tile.'+i+'">'+x[1]+'</span></span><small data-i18n="sub.'+i+'">'+x[2]+'</small></span>'}else b.innerHTML='<span class="tile-icon">'+x[0]+'</span><span class="tile-title" data-i18n="tile.'+i+'">'+x[1]+'</span><small data-i18n="sub.'+i+'">'+x[2]+'</small>';b.onclick=()=>detail(i);document.getElementById(target).append(b)}}function show(id){if(id!=='detail')document.querySelector('main').classList.remove('pistes-active');document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('[data-dock-panel]').forEach(button=>{
  const destination=id==='detail'?'explore':id;
  if(button.dataset.dockPanel===destination)button.setAttribute('aria-current','page');
  else button.removeAttribute('aria-current');
