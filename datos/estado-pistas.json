@@ -1,20 +1,20 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-08T11:12:00+01:00",
-  "retrieved_at": "2026-12-09T01:22:52.180415+00:00",
+  "source_last_updated": "2026-12-09T11:56:00+01:00",
+  "retrieved_at": "2026-12-09T13:11:23.255129+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 20,
+      "open": 21,
       "total": 142
     },
     "lifts": {
-      "open": 27,
+      "open": 25,
       "total": 73
     },
     "skiable_km": {
-      "open": 27,
+      "open": 28,
       "total": 215
     },
     "snow_depth_cm": {
@@ -41,9 +41,9 @@
     },
     {
       "name": "Canillo",
-      "status": "open",
+      "status": "closed",
       "lifts": {
-        "open": 2,
+        "open": 0,
         "total": 9
       },
       "runs": {
@@ -95,7 +95,7 @@
         "total": 15
       },
       "runs": {
-        "open": 6,
+        "open": 7,
         "total": 35
       }
     },
@@ -279,7 +279,7 @@
       "sector": "canillo",
       "kind": "lift",
       "category": "Telecabina",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Tapís Jardí Forn",
@@ -328,7 +328,7 @@
       "sector": "canillo",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TSF4 Seig",
@@ -1024,7 +1024,7 @@
       "status": "Cerrado"
     },
     {
-      "name": "Eslàlom",
+      "name": "Estadi Creand",
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Negra",
@@ -1364,7 +1364,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Perdiu Blanca",
