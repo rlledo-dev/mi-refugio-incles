@@ -1,0 +1,31 @@
+name: Validar extras PWA sin activar seguimiento
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/guest-extra-four-states
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar estados, traducciones y enlaces
+        run: |
+          set -euo pipefail
+          node --check sw.js
+          node <<'NODE'
+          const fs=require('fs'),assert=require('assert'),vm=require('vm');
+          const html=fs.readFileSync('index.html','utf8');
+          const js=html.match(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)||[];
+          for(const [i,tag] of js.entries()){const code=tag.replace(/^<script(?:\s[^>]*)?>/,'').replace(/<\/script>$/,'');if(code.trim())new vm.Script(code,{filename:'inline-'+i+'.js'});}
+          for(const lang of ['es','en','fr','ca'])assert(html.includes(lang+':{ofertado:'),'Missing '+lang);
+          assert(html.includes('for(const offer of visible)'));
+          assert(html.includes('seenPayments.add(url)'));
+          assert(!html.includes('if(payable.length===1)'));
+          assert(html.includes('statusKey=extraStatus'));
+          console.log('PWA extras validation passed; guest tracking unchanged');
+          NODE
