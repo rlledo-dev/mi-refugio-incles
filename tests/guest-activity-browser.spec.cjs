@@ -26,6 +26,10 @@ test('script opcional no forma parte del precache',async({page})=>{
 
 test('sin consentimiento no hay envíos; al aceptar registra y al revocar se detiene',async({page})=>{
  const requests=[];
+ const errors=[];
+ page.on('pageerror',e=>errors.push('pageerror: '+e.message));
+ page.on('console',m=>{if(m.type()==='error')errors.push('console: '+m.text())});
+ page.on('requestfailed',q=>{if(q.url().includes('guest-activity'))errors.push('requestfailed: '+q.url()+' '+q.failure()?.errorText)});
  await page.route('https://script.google.com/**',async route=>{
   const request=route.request();
   if(request.method()==='POST'){
@@ -35,7 +39,10 @@ test('sin consentimiento no hay envíos; al aceptar registra y al revocar se det
  });
  await page.goto(URL+'?reserva='+('a'.repeat(64)),{waitUntil:'domcontentloaded'});
  const privacy=page.locator('#refuge-activity-privacy');
- await expect(privacy).toBeAttached();
+ try{await expect(privacy).toBeAttached({timeout:8000})}catch(e){
+  const diagnostic=await page.evaluate(()=>({token:typeof refugeToken==='function'?refugeToken().slice(0,8):'missing',loader:!!document.querySelector('script[src*="guest-activity-loader"]'),module:!!document.querySelector('script[src*="guest-activity.js"]'),privacy:!!document.querySelector('#refuge-activity-privacy'),ready:document.readyState}));
+  throw Error('Privacy UI missing: '+JSON.stringify({diagnostic,errors}));
+ }
  const checkbox=privacy.locator('input[type="checkbox"]');
  await expect(checkbox).not.toBeChecked();
  await page.waitForTimeout(300);
