@@ -1,0 +1,32 @@
+name: Validar seguimiento de huéspedes
+on:
+  pull_request:
+    paths:
+      - 'guest-activity.js'
+      - 'index.html'
+      - 'sw.js'
+      - '.github/workflows/validate-guest-activity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validar módulo y referencias
+        run: |
+          node --check guest-activity.js
+          node --check sw.js
+          node - <<'NODE'
+          const fs=require('fs');
+          const html=fs.readFileSync('index.html','utf8');
+          const sw=fs.readFileSync('sw.js','utf8');
+          const js=fs.readFileSync('guest-activity.js','utf8');
+          if(!html.includes('<script src="./guest-activity.js"></script>'))throw Error('Falta script de actividad');
+          if(!sw.includes("'./guest-activity.js'"))throw Error('Falta módulo en caché offline');
+          if(!js.includes("consent()")||!js.includes("action:'guestActivity'"))throw Error('Falta consentimiento o envío');
+          NODE
