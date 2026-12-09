@@ -483,8 +483,19 @@ function renderRefugeExtras(){
  for(const x of visible){
   const row=document.createElement('section');row.style.cssText='padding:14px 0;border-bottom:1px solid #e3e9eb';
   const title=document.createElement('h4');title.style.cssText='margin:0 0 7px;font-size:16px';title.textContent=x.title.slice(0,120);
-  const extraStatus=String(x.status||'').trim().toLowerCase();const confirmed=['contratado','confirmado'].includes(extraStatus);const inProgress=extraStatus==='en contratación';const isEnglish=RefugeI18n.language==='en';
-  const state=document.createElement('p');state.style.cssText='display:inline-block;margin:0 0 8px;padding:4px 8px;border-radius:999px;background:'+(confirmed?'#dff3e8':'#fff0d9')+';color:'+(confirmed?'#17633a':'#8b5200')+';font-size:12px;font-weight:700';const isDemo=String(x.title).startsWith('DEMO ·');state.textContent=isDemo?'DEMO · Not booked':confirmed?(isEnglish?'Booked · Ready':'Contratado · Todo preparado'):inProgress?(isEnglish?'Booking in progress':'En contratación'):extraStatus==='cancelado'?(isEnglish?'Cancelled':'Cancelado'):(isEnglish?'Offered · Awaiting guest response':'Ofertado · Esperando respuesta del huésped');
+  const extraStatus=String(x.status||'').trim().toLowerCase();
+  const statusKey=extraStatus==='confirmado'?'contratado':['pendiente de confirmación','pendiente de confirmacion','solicitado','aceptado'].includes(extraStatus)?'en contratación':extraStatus;
+  const lang=String(RefugeI18n.language||'es').toLowerCase().slice(0,2);
+  const statusLabels={
+   es:{ofertado:'Ofertado · Esperando respuesta', 'en contratación':'En contratación',contratado:'Contratado · Preparado',cancelado:'Cancelado',demo:'DEMO · Sin contratar'},
+   en:{ofertado:'Offered · Awaiting response','en contratación':'Booking in progress',contratado:'Booked · Ready',cancelado:'Cancelled',demo:'DEMO · Not booked'},
+   fr:{ofertado:'Proposé · En attente de réponse','en contratación':'Réservation en cours',contratado:'Réservé · Prêt',cancelado:'Annulé',demo:'DÉMO · Non réservé'},
+   ca:{ofertado:'Ofert · Pendent de resposta','en contratación':'En contractació',contratado:'Contractat · Preparat',cancelado:'Cancel·lat',demo:'DEMO · Sense contractar'}
+  };
+  const labels=statusLabels[lang]||statusLabels.es;
+  const confirmed=statusKey==='contratado';
+  const state=document.createElement('p');state.style.cssText='display:inline-block;margin:0 0 8px;padding:4px 8px;border-radius:999px;background:'+(confirmed?'#dff3e8':'#fff0d9')+';color:'+(confirmed?'#17633a':'#8b5200')+';font-size:12px;font-weight:700';
+  const isDemo=String(x.title).startsWith('DEMO ·');state.textContent=isDemo?labels.demo:(labels[statusKey]||labels.ofertado);
   row.append(title,state);
   const details=[['Fechas',x.dates],['Participantes',x.participants]];
   for(const [label,value] of details){const p=document.createElement('p');p.style.margin='6px 0';const strong=document.createElement('strong');strong.textContent=label+': ';p.append(strong,document.createTextNode(value.slice(0,200)));row.append(p)}
@@ -493,27 +504,34 @@ function renderRefugeExtras(){
   if(typeof x.notes==='string'&&x.notes.trim()){const p=document.createElement('p');p.className='note';p.style.margin='8px 0';p.textContent=x.notes.slice(0,600);row.append(p)}
   box.append(row);
  }
- // Payment link is attached to one guest-specific quotation in the reservation data.
- // Never infer a payment link or display one on unrelated bookings.
- const payable=visible.filter(x=>x.paymentUrl&&String(x.status||'').trim().toLowerCase()==='ofertado');
- if(payable.length===1){
-  const offer=payable[0];
-  const url=String(offer.paymentUrl);
-  const total=visible.reduce((sum,x)=>sum+(typeof x.price==='number'&&Number.isFinite(x.price)?x.price:0),0);
-  if(/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(url)&&
-     Number.isFinite(offer.paymentTotal)&&Math.abs(total-offer.paymentTotal)<0.001){
-   const english=RefugeI18n.language==='en';
-   const wrap=document.createElement('div');wrap.style.cssText='padding:16px 0 4px';
-   const label=document.createElement('p');label.style.cssText='font-size:18px;font-weight:700;margin:0 0 12px';
-   label.textContent=(english?'Total to pay: ':'Total a pagar: ')+total.toLocaleString(RefugeI18n.locale(),{style:'currency',currency:'EUR'});
-   const button=document.createElement('a');button.className='link';button.href=url;button.target='_blank';button.rel='noopener noreferrer';
-   button.style.cssText='display:inline-block;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700';
-   button.textContent=(english?'Pay now · ':'Pagar ahora · ')+total.toLocaleString(RefugeI18n.locale(),{style:'currency',currency:'EUR'});
-   const note=document.createElement('p');note.className='note';note.style.margin='10px 0 0';
-   note.textContent=english?'Payment does not confirm availability or booking until we send you confirmation.':'El pago no confirma la disponibilidad ni la contratación hasta recibir nuestra confirmación.';
-   wrap.append(label,button,note);box.append(wrap);
-  }
+ // Payment links belong to individual quotations, not to the total of all extras.
+ // Never infer that a supplier booking is confirmed because a Stripe link exists.
+ const paymentLabels={
+  es:['Total del enlace: ','Pagar ahora · ','El pago no confirma la contratación hasta recibir nuestra confirmación.'],
+  en:['Payment link total: ','Pay now · ','Payment does not confirm the booking until we send confirmation.'],
+  fr:['Montant du lien : ','Payer maintenant · ','Le paiement ne confirme pas la réservation avant notre confirmation.'],
+  ca:['Import de l’enllaç: ','Pagar ara · ','El pagament no confirma la contractació fins que us enviem la confirmació.']
+ };
+ const paymentText=paymentLabels[String(RefugeI18n.language||'es').toLowerCase().slice(0,2)]||paymentLabels.es;
+ const seenPayments=new Set();
+ for(const offer of visible){
+  const status=String(offer.status||'').trim().toLowerCase();
+  if(!['ofertado','en contratación','pendiente de confirmación','pendiente de confirmacion'].includes(status))continue;
+  const url=String(offer.paymentUrl||'');
+  if(!/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(url)||seenPayments.has(url))continue;
+  const total=offer.paymentTotal;
+  if(typeof total!=='number'||!Number.isFinite(total)||total<=0||total>100000)continue;
+  seenPayments.add(url);
+  const amount=total.toLocaleString(RefugeI18n.locale(),{style:'currency',currency:'EUR'});
+  const wrap=document.createElement('div');wrap.style.cssText='padding:16px 0 4px';
+  const label=document.createElement('p');label.style.cssText='font-size:18px;font-weight:700;margin:0 0 12px';label.textContent=paymentText[0]+amount;
+  const button=document.createElement('a');button.className='link';button.href=url;button.target='_blank';button.rel='noopener noreferrer';
+  button.style.cssText='display:inline-block;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700';
+  button.textContent=paymentText[1]+amount;
+  const note=document.createElement('p');note.className='note';note.style.margin='10px 0 0';note.textContent=paymentText[2];
+  wrap.append(label,button,note);box.append(wrap);
  }
+
 }
 function renderRefugeCheckin(){
  const root=document.querySelector('#stay>.content');if(!root)return;
