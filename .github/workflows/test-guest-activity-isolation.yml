@@ -1,0 +1,26 @@
+name: Probar seguimiento aislado sin publicar
+on:
+  pull_request:
+    paths:
+      - 'guest-activity.js'
+      - 'guest-activity-loader.js'
+      - 'index.html'
+      - 'sw.js'
+      - 'tests/guest-activity-staging.test.cjs'
+      - 'tests/guest-activity-isolation.test.cjs'
+      - 'tests/guest-activity-loader.test.cjs'
+      - '.github/workflows/test-guest-activity-isolation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check guest-activity.js
+      - run: node --check guest-activity-loader.js
+      - run: node --test tests/guest-activity-isolation.test.cjs tests/guest-activity-loader.test.cjs tests/guest-activity-staging.test.cjs

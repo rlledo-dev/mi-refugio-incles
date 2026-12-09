@@ -4,12 +4,17 @@ const KEY='refuge.activity.consent.v2';
 const API=typeof REFUGE_RESERVATION_API==='string'?REFUGE_RESERVATION_API:'';
 const allowed=new Set(['inicio','llegada','wifi','grandvalira','pistas','meteo','camaras','apartamento','salida','otros']);
 let session='';
-try{session=sessionStorage.getItem('refuge.activity.session')||'';if(!/^[a-f0-9-]{16,64}$/.test(session)){session=crypto.randomUUID();sessionStorage.setItem('refuge.activity.session',session)}}catch(_){session=crypto.randomUUID()}
+function newSession(){
+ try{if(globalThis.crypto&&typeof crypto.randomUUID==='function')return crypto.randomUUID();
+ if(globalThis.crypto&&typeof crypto.getRandomValues==='function'){const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);return Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');}}
+ catch(_){}return '';
+}
+try{session=sessionStorage.getItem('refuge.activity.session')||'';if(!/^[a-f0-9-]{16,64}$/.test(session)){session=newSession();if(session)sessionStorage.setItem('refuge.activity.session',session)}}catch(_){session=newSession()}
 function token(){try{return typeof refugeToken==='function'?refugeToken():''}catch(_){return ''}}
 function consentKey(){const t=token();return /^[a-f0-9]{64}$/.test(t)?KEY+'.'+t.slice(-16):''}
 function consent(){try{return !!consentKey()&&localStorage.getItem(consentKey())==='yes'}catch(_){return false}}
 function record(section){
- if(!consent()||!allowed.has(section)||!/^[a-f0-9]{64}$/.test(token())||!API)return;
+ if(!session||!consent()||!allowed.has(section)||!/^[a-f0-9]{64}$/.test(token())||!API)return;
  const payload={action:'guestActivity',token:token(),consent:true,session,section};
  fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),mode:'no-cors',keepalive:true}).catch(()=>{});
 }

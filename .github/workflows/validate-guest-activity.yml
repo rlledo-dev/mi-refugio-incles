@@ -26,7 +26,9 @@ jobs:
           const html=fs.readFileSync('index.html','utf8');
           const sw=fs.readFileSync('sw.js','utf8');
           const js=fs.readFileSync('guest-activity.js','utf8');
-          if(!html.includes('<script src="./guest-activity.js"></script>'))throw Error('Falta script de actividad');
-          if(!sw.includes("'./guest-activity.js'"))throw Error('Falta módulo en caché offline');
+          const enabled=html.includes('<script src="./guest-activity.js"></script>');
+          const precached=sw.includes("'./guest-activity.js'");
+          if(enabled!==precached)throw Error('Integración incoherente: loader y caché no coinciden');
+          if(enabled)throw Error('Seguimiento activado sin pruebas completas de navegador; mantenerlo desactivado');
           if(!js.includes("consent()")||!js.includes("action:'guestActivity'"))throw Error('Falta consentimiento o envío');
           NODE
