@@ -483,8 +483,8 @@ function renderRefugeExtras(){
  for(const x of visible){
   const row=document.createElement('section');row.style.cssText='padding:14px 0;border-bottom:1px solid #e3e9eb';
   const title=document.createElement('h4');title.style.cssText='margin:0 0 7px;font-size:16px';title.textContent=x.title.slice(0,120);
-  const confirmed=String(x.status).toLowerCase()==='confirmado';
-  const state=document.createElement('p');state.style.cssText='display:inline-block;margin:0 0 8px;padding:4px 8px;border-radius:999px;background:'+(confirmed?'#dff3e8':'#fff0d9')+';color:'+(confirmed?'#17633a':'#8b5200')+';font-size:12px;font-weight:700';const isDemo=String(x.title).startsWith('DEMO ·');state.textContent=isDemo?'DEMO · Sin contratar':confirmed?'Contratación confirmada':'Ofertado · pendiente de confirmación';
+  const extraStatus=String(x.status||'').trim().toLowerCase();const confirmed=['contratado','confirmado'].includes(extraStatus);const inProgress=extraStatus==='en contratación';const isEnglish=RefugeI18n.language==='en';
+  const state=document.createElement('p');state.style.cssText='display:inline-block;margin:0 0 8px;padding:4px 8px;border-radius:999px;background:'+(confirmed?'#dff3e8':'#fff0d9')+';color:'+(confirmed?'#17633a':'#8b5200')+';font-size:12px;font-weight:700';const isDemo=String(x.title).startsWith('DEMO ·');state.textContent=isDemo?'DEMO · Not booked':confirmed?(isEnglish?'Booked · Ready':'Contratado · Todo preparado'):inProgress?(isEnglish?'Booking in progress':'En contratación'):extraStatus==='cancelado'?(isEnglish?'Cancelled':'Cancelado'):(isEnglish?'Offered · Awaiting guest response':'Ofertado · Esperando respuesta del huésped');
   row.append(title,state);
   const details=[['Fechas',x.dates],['Participantes',x.participants]];
   for(const [label,value] of details){const p=document.createElement('p');p.style.margin='6px 0';const strong=document.createElement('strong');strong.textContent=label+': ';p.append(strong,document.createTextNode(value.slice(0,200)));row.append(p)}
