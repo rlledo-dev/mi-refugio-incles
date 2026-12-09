@@ -3,7 +3,9 @@ on:
   pull_request:
     paths:
       - 'guest-activity.js'
+      - 'guest-activity-loader.js'
       - 'tests/guest-activity-isolation.test.cjs'
+      - 'tests/guest-activity-loader.test.cjs'
       - '.github/workflows/test-guest-activity-isolation.yml'
   workflow_dispatch:
 permissions:
@@ -17,4 +19,5 @@ jobs:
         with:
           node-version: '22'
       - run: node --check guest-activity.js
-      - run: node --test tests/guest-activity-isolation.test.cjs
+      - run: node --check guest-activity-loader.js
+      - run: node --test tests/guest-activity-isolation.test.cjs tests/guest-activity-loader.test.cjs
