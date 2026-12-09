@@ -480,6 +480,15 @@ function renderRefugeExtras(){
  const visible=list.filter(x=>{if(!x||typeof x!=='object'||String(x.status||'').toLowerCase()==='cancelado'||typeof x.title!=='string'||typeof x.dates!=='string'||typeof x.participants!=='string')return false;const key=JSON.stringify([x.title,x.price,x.items]);if(seenExtras.has(key))return false;seenExtras.add(key);return true});
  card.hidden=!visible.length;
  const fold=card.closest('.stay-fold');if(fold){fold.hidden=!visible.length;if(!visible.length)fold.open=false}
+ // Un mismo enlace compartido entre extras se presenta solo en su primera ficha.
+ const paymentLabels={
+  es:['Total del enlace: ','Pagar ahora · ','El pago no confirma la contratación hasta recibir nuestra confirmación.'],
+  en:['Payment link total: ','Pay now · ','Payment does not confirm the booking until we send confirmation.'],
+  fr:['Montant du lien : ','Payer maintenant · ','Le paiement ne confirme pas la réservation avant notre confirmation.'],
+  ca:['Import de l’enllaç: ','Pagar ara · ','El pagament no confirma la contractació fins que us enviem la confirmació.']
+ };
+ const paymentText=paymentLabels[String(RefugeI18n.language||'es').toLowerCase().slice(0,2)]||paymentLabels.es;
+ const seenPayments=new Set();
  for(const x of visible){
   const row=document.createElement('section');row.style.cssText='padding:14px 0;border-bottom:1px solid #e3e9eb';
   const title=document.createElement('h4');title.style.cssText='margin:0 0 7px;font-size:16px';title.textContent=x.title.slice(0,120);
@@ -502,24 +511,12 @@ function renderRefugeExtras(){
   if(Array.isArray(x.items)&&x.items.length){const ul=document.createElement('ul');ul.style.cssText='margin:8px 0;padding-left:20px';for(const value of x.items){if(typeof value!=='string')continue;const li=document.createElement('li');li.textContent=value.slice(0,240);ul.append(li)}if(ul.children.length)row.append(ul)}
   if(typeof x.price==='number'&&Number.isFinite(x.price)){const p=document.createElement('p');p.style.margin='6px 0';p.textContent='Precio ofertado: '+x.price.toLocaleString(RefugeI18n.locale(),{style:'currency',currency:'EUR'});row.append(p)}
   if(typeof x.notes==='string'&&x.notes.trim()){const p=document.createElement('p');p.className='note';p.style.margin='8px 0';p.textContent=x.notes.slice(0,600);row.append(p)}
-  box.append(row);
- }
- // Payment links belong to individual quotations, not to the total of all extras.
- // Never infer that a supplier booking is confirmed because a Stripe link exists.
- const paymentLabels={
-  es:['Total del enlace: ','Pagar ahora · ','El pago no confirma la contratación hasta recibir nuestra confirmación.'],
-  en:['Payment link total: ','Pay now · ','Payment does not confirm the booking until we send confirmation.'],
-  fr:['Montant du lien : ','Payer maintenant · ','Le paiement ne confirme pas la réservation avant notre confirmation.'],
-  ca:['Import de l’enllaç: ','Pagar ara · ','El pagament no confirma la contractació fins que us enviem la confirmació.']
- };
- const paymentText=paymentLabels[String(RefugeI18n.language||'es').toLowerCase().slice(0,2)]||paymentLabels.es;
- const seenPayments=new Set();
- for(const offer of visible){
-  const status=String(offer.status||'').trim().toLowerCase();
+  // Cada extra muestra su propio enlace de pago dentro de su ficha.
+  const status=String(x.status||'').trim().toLowerCase();
   if(!['ofertado','en contratación','pendiente de confirmación','pendiente de confirmacion'].includes(status))continue;
-  const url=String(offer.paymentUrl||'');
+  const url=String(x.paymentUrl||'');
   if(!/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(url)||seenPayments.has(url))continue;
-  const total=offer.paymentTotal;
+  const total=x.paymentTotal;
   if(typeof total!=='number'||!Number.isFinite(total)||total<=0||total>100000)continue;
   seenPayments.add(url);
   const amount=total.toLocaleString(RefugeI18n.locale(),{style:'currency',currency:'EUR'});
@@ -529,7 +526,8 @@ function renderRefugeExtras(){
   button.style.cssText='display:inline-block;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700';
   button.textContent=paymentText[1]+amount;
   const note=document.createElement('p');note.className='note';note.style.margin='10px 0 0';note.textContent=paymentText[2];
-  wrap.append(label,button,note);box.append(wrap);
+  wrap.append(label,button,note);row.append(wrap);
+  box.append(row);
  }
 
 }
