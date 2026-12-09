@@ -513,11 +513,9 @@ function renderRefugeExtras(){
   if(typeof x.notes==='string'&&x.notes.trim()){const p=document.createElement('p');p.className='note';p.style.margin='8px 0';p.textContent=x.notes.slice(0,600);row.append(p)}
   // Cada extra muestra su propio enlace de pago dentro de su ficha.
   const status=String(x.status||'').trim().toLowerCase();
-  if(!['ofertado','en contratación','pendiente de confirmación','pendiente de confirmacion'].includes(status))continue;
   const url=String(x.paymentUrl||'');
-  if(!/^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(url)||seenPayments.has(url))continue;
   const total=x.paymentTotal;
-  if(typeof total!=='number'||!Number.isFinite(total)||total<=0||total>100000)continue;
+  if(['ofertado','en contratación','pendiente de confirmación','pendiente de confirmacion'].includes(status) && /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(url) && !seenPayments.has(url) && typeof total==='number' && Number.isFinite(total) && total>0 && total<=100000){
   seenPayments.add(url);
   const amount=total.toLocaleString(RefugeI18n.locale(),{style:'currency',currency:'EUR'});
   const wrap=document.createElement('div');wrap.style.cssText='padding:16px 0 4px';
@@ -527,6 +525,7 @@ function renderRefugeExtras(){
   button.textContent=paymentText[1]+amount;
   const note=document.createElement('p');note.className='note';note.style.margin='10px 0 0';note.textContent=paymentText[2];
   wrap.append(label,button,note);row.append(wrap);
+  }
   box.append(row);
  }
 
