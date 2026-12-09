@@ -495,7 +495,7 @@ function renderRefugeExtras(){
  }
  // Payment link is attached to one guest-specific quotation in the reservation data.
  // Never infer a payment link or display one on unrelated bookings.
- const payable=visible.filter(x=>x.paymentUrl&&String(x.status).toLowerCase()!=='confirmado');
+ const payable=visible.filter(x=>x.paymentUrl&&String(x.status||'').trim().toLowerCase()==='ofertado');
  if(payable.length===1){
   const offer=payable[0];
   const url=String(offer.paymentUrl);
