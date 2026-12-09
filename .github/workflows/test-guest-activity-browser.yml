@@ -1,0 +1,27 @@
+name: Probar PWA en navegador sin publicar
+on:
+  pull_request:
+    paths:
+      - 'guest-activity.js'
+      - 'guest-activity-loader.js'
+      - 'index.html'
+      - 'sw.js'
+      - 'tests/guest-activity-browser.spec.cjs'
+      - '.github/workflows/test-guest-activity-browser.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false @playwright/test@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - name: Abrir PWA con Chromium real
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/pwa-test-server.log 2>&1 &
+          npx playwright test tests/guest-activity-browser.spec.cjs --browser=chromium --workers=1 --reporter=line
