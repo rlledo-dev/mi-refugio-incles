@@ -201,7 +201,7 @@
     "id": "AND-S012",
     "name": "Taller Tarrado",
     "icon": "🚗",
-    "category": "Talleres",
+    "category": "Servicios",
     "town": "Canillo",
     "address": "Av. Sant Joan de Caselles, 50-52",
     "phone": "",
@@ -212,7 +212,8 @@
     "lat": 42.56696901679398,
     "lon": 1.6009551073211556,
     "coordinateSource": "Coordenadas facilitadas por el anfitrión",
-    "coordinateStatus": "GPS facilitado por anfitrión"
+    "coordinateStatus": "GPS facilitado por anfitrión",
+    "subcategory": "Talleres"
   },
   {
     "id": "AND-S013",
@@ -315,7 +316,7 @@
     "id": "AND-S019",
     "name": "La Poste · Andorra la Vella",
     "icon": "📮",
-    "category": "Correos",
+    "category": "Servicios",
     "town": "Andorra la Vella",
     "address": "",
     "lat": 42.50732,
@@ -323,7 +324,8 @@
     "phone": "",
     "source": "https://mapcarta.com/es/N1999150911",
     "section": "Cerca de ti",
-    "priority": 19
+    "priority": 19,
+    "subcategory": "Correos"
   },
   {
     "id": "AND-S020",
@@ -344,7 +346,7 @@
     "id": "AND-S021",
     "name": "Bugaderia La Font",
     "icon": "🫧",
-    "category": "Lavanderías automáticas",
+    "category": "Servicios",
     "town": "Canillo",
     "address": "Plaça de Montaup, 5",
     "phone": "",
@@ -356,13 +358,14 @@
     "lat": 42.566789067763715,
     "lon": 1.5991980413346145,
     "coordinateSource": "Coordenadas facilitadas por el anfitrión",
-    "hostRating": 3
+    "hostRating": 3,
+    "subcategory": "Lavanderías automáticas"
   },
   {
     "id": "AND-S022",
     "name": "Rentaki · Bugaderia Autoservei",
     "icon": "🫧",
-    "category": "Lavanderías automáticas",
+    "category": "Servicios",
     "town": "Encamp",
     "address": "Av. de Joan Martí, 65",
     "phone": "+376321139",
@@ -374,13 +377,14 @@
     "lat": 42.532892069023134,
     "lon": 1.5771836271578823,
     "coordinateSource": "Coordenadas facilitadas por el anfitrión",
-    "hostRating": 3
+    "hostRating": 3,
+    "subcategory": "Lavanderías automáticas"
   },
   {
     "id": "AND-S023",
     "name": "Prime Lavanderia Autoservicio",
     "icon": "🫧",
-    "category": "Lavanderías automáticas",
+    "category": "Servicios",
     "town": "Encamp",
     "address": "Av. de François Mitterrand, 116",
     "phone": "+376335410",
@@ -391,13 +395,14 @@
     "coordinateStatus": "GPS facilitado por anfitrión",
     "lat": 42.534787376399215,
     "lon": 1.587657643983142,
-    "coordinateSource": "Coordenadas facilitadas por el anfitrión"
+    "coordinateSource": "Coordenadas facilitadas por el anfitrión",
+    "subcategory": "Lavanderías automáticas"
   },
   {
     "id": "AND-S024",
     "name": "Bugaderia Vidiella",
     "icon": "🫧",
-    "category": "Lavanderías automáticas",
+    "category": "Servicios",
     "town": "Soldeu",
     "address": "Soldeu · ubicación GPS facilitada por el anfitrión",
     "phone": "",
@@ -408,7 +413,8 @@
     "note": "Nombre facilitado por anfitrión. Referencia de lavandería entre Piolets y telecabina, sin confirmar que sea este establecimiento.",
     "lat": 42.57683414616487,
     "lon": 1.6676812621152557,
-    "coordinateSource": "Coordenadas facilitadas por el anfitrión"
+    "coordinateSource": "Coordenadas facilitadas por el anfitrión",
+    "subcategory": "Lavanderías automáticas"
   },
   {
     "id": "AND-S025",
@@ -598,5 +604,23 @@
     "priority": 9,
     "hostRating": 5,
     "note": "Una de las gasolineras que suele ofrecer precios más económicos de Andorra. No siempre es la más barata: compara precios actualizados antes de repostar."
+  },
+  {
+    "id": "AND-S038",
+    "name": "Perruqueria El Més Nou",
+    "icon": "✂️",
+    "category": "Servicios",
+    "subcategory": "Peluquería",
+    "town": "Escaldes-Engordany",
+    "address": "Carrer del Parnal, 10",
+    "phone": "+376829119",
+    "lat": 42.5102603,
+    "lon": 1.5393385,
+    "source": "https://www.andorbeauty.com/perfils/perruqueria-el-mes-nou/",
+    "coordinateSource": "https://ad.near-place.com/hair_care-nearby-perruqueria-el-mes-nou-carrer-del-parnal-10-escaldes-engordany",
+    "section": "Cerca de ti",
+    "priority": 38,
+    "hostRating": 5,
+    "note": "Laura Gorgues. Peluquería unisex y estética."
   }
 ]
