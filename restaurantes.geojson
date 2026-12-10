@@ -2083,7 +2083,7 @@
       },
       "properties": {
         "name": "DIAMANT Espai Gastronòmic",
-        "description": "Nandu Jubany",
+        "description": "Cocina de autor de Nandu Jubany, carnes, pescados y mariscos. Recomendado por la Guía Repsol 2026.",
         "category": "Restaurante",
         "subcategory": "Gastronómica"
       }
@@ -2282,6 +2282,22 @@
         "description": "Cocina de montaña y caracoles a la llauna. Recomendado por la Guía Repsol 2026.",
         "category": "Restaurante",
         "subcategory": "Tradicional / gastronómica"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.535707,
+          42.508523
+        ]
+      },
+      "properties": {
+        "name": "HINCHA – MiM Andorra",
+        "description": "Cocina de Nandu Jubany con influencias argentinas, carnes del Pirineo a la brasa y pizzas de masa madre.",
+        "category": "Restaurante",
+        "subcategory": "Mediterránea / argentina"
       }
     }
   ]
