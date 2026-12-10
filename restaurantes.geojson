@@ -2219,6 +2219,70 @@
         "website": "https://fora.pizza",
         "phone": "+376 373 999"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.66408,
+          42.58305
+        ]
+      },
+      "properties": {
+        "name": "LAMONT Restaurant",
+        "description": "Fondues, raclette y cocina de montaña.",
+        "category": "Restaurante",
+        "subcategory": "Fondues / montaña"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.6623486,
+          42.5828006
+        ]
+      },
+      "properties": {
+        "name": "Borda del Rector",
+        "description": "Cocina tradicional andorrana y carnes a la brasa.",
+        "category": "Restaurante",
+        "subcategory": "Tradicional / brasa"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.65975,
+          42.57986
+        ]
+      },
+      "properties": {
+        "name": "NØR Restaurant",
+        "description": "Cocina a la leña y ahumados.",
+        "category": "Restaurante",
+        "subcategory": "Brasa / ahumados"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.5196766154609713,
+          42.5076962791773
+        ]
+      },
+      "properties": {
+        "name": "Can Manel by Carles Flinch",
+        "description": "Cocina de montaña y caracoles a la llauna. Recomendado por la Guía Repsol 2026.",
+        "category": "Restaurante",
+        "subcategory": "Tradicional / gastronómica"
+      }
     }
   ]
 }
