@@ -622,5 +622,22 @@
     "priority": 38,
     "hostRating": 5,
     "note": "Laura Gorgues. Peluquería unisex y estética."
+  },
+  {
+    "id": "AND-S039",
+    "name": "Plaus Sport Motor (Ramonet)",
+    "icon": "🚗",
+    "category": "Servicios",
+    "subcategory": "Talleres",
+    "town": "Encamp",
+    "address": "",
+    "phone": "+376832244",
+    "lat": 42.533039954198,
+    "lon": 1.5780159831047,
+    "section": "Cerca de ti",
+    "priority": 39,
+    "hostRating": 5,
+    "note": "Taller de confianza que conocemos desde hace años.",
+    "description": "Reparación y mantenimiento de vehículos."
   }
 ]
