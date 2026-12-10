@@ -2299,6 +2299,27 @@
         "category": "Restaurante",
         "subcategory": "Mediterránea / argentina"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.642,
+          42.5792
+        ]
+      },
+      "properties": {
+        "name": "Restaurant Manacor Grill",
+        "description": "Especializado en carnes a la brasa y maduradas. Recomendamos las carnes. El restaurante puede ser algo ruidoso y la ropa puede coger olor a humo. Cocina continua de 13:00 a 22:00 como referencia.",
+        "category": "Restaurante",
+        "subcategory": "Carnes a la brasa",
+        "hostRating": 4,
+        "locality": "Ransol",
+        "address": "CG-2, 38",
+        "website": "https://restaurantmanacor.com/es/",
+        "phone": "+376 342 859"
+      }
     }
   ]
 }
