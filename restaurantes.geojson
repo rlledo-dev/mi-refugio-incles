@@ -1272,7 +1272,8 @@
         "name": "Siam Shiki - Thai/Japo",
         "description": "Tipo: Thailandés, japonés",
         "category": "Restaurante",
-        "subcategory": "Tailandesa / japonesa"
+        "subcategory": "Tailandesa / japonesa",
+        "hostRating": 5
       }
     },
     {
