@@ -2085,7 +2085,8 @@
         "name": "DIAMANT Espai Gastronòmic",
         "description": "Cocina de autor de Nandu Jubany, carnes, pescados y mariscos. Recomendado por la Guía Repsol 2026.",
         "category": "Restaurante",
-        "subcategory": "Gastronómica"
+        "subcategory": "Gastronómica",
+        "hostRating": 4
       }
     },
     {
@@ -2297,7 +2298,8 @@
         "name": "HINCHA – MiM Andorra",
         "description": "Cocina de Nandu Jubany con influencias argentinas, carnes del Pirineo a la brasa y pizzas de masa madre.",
         "category": "Restaurante",
-        "subcategory": "Mediterránea / argentina"
+        "subcategory": "Mediterránea / argentina",
+        "hostRating": 5
       }
     },
     {
