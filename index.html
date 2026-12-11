@@ -389,6 +389,7 @@ const REFUGE_TOKEN_KEY='refuge-installed-reservation-v1';
 function refugeStandalone(){return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}
 function refugeForgetToken(){try{localStorage.removeItem(REFUGE_TOKEN_KEY)}catch(_){}}
 function refugeToken(){
+ if(/(?:^|[?&])modo=tv(?:&|$)/.test(location.search))return '';
  const params=new URLSearchParams(location.search);
  if(params.has('reserva'))return params.get('reserva')||'';
  if(!refugeStandalone())return '';
@@ -1198,5 +1199,6 @@ document.addEventListener('refuge:language',()=>{
  document.querySelectorAll('a[href^="https://www.airalo.com/"][href*="andorra-esim"]').forEach(link=>{link.href=airalo[language]||airalo.es;});
 });
 RefugeI18n.render()})();</script><script src="./roat-mrz.js"></script><script src="./roat-scanner.js"></script><script src="./roat-ocr.js"></script>
+<script src="./tv-reservation.js"></script>
 </body></html>
 
