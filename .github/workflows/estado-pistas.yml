@@ -1,8 +1,15 @@
 name: Actualizar estado de pistas Grandvalira
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/estado-pistas.yml'
+      - 'scripts/actualizar_estado_pistas.py'
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '7,22,37,52 6-17 * * *'
+concurrency:
+  group: estado-pistas
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -15,7 +22,7 @@ jobs:
           python-version: '3.12'
       - name: Consultar fuente oficial
         run: python scripts/actualizar_estado_pistas.py
-      - name: Guardar solo si cambió el parte
+      - name: Guardar parte y fecha de consulta
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
