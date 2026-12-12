@@ -60,7 +60,7 @@ const sectorTotals={'Soldeu':37,'El Tarter':21,'Canillo':15,'Encamp':16,'Peretol
 function fmt(v){return v===null||v===undefined||v===''||!Number.isFinite(Number(v))?'—':String(v)}
 function labelStatus(s){return ({open:snowT("Abierto"),closed:snowT("Cerrado"),partial:snowT("Parcial"),forecast:snowT("Previsto"),maintenance:snowT("Mantenimiento")})[s]||snowT("Sin confirmar")}
 function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
-function freshness(d){const t=Date.parse(d.retrieved_at||'');return d.live===true&&Number.isFinite(t)&&t<=Date.now()+120000&&Date.now()-t<=MAX_AGE}
+function freshness(d){const t=Date.parse(d.retrieved_at||''),source=Date.parse(d.source_last_updated||'');const day=x=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Andorra',year:'numeric',month:'2-digit',day:'2-digit'}).format(x);return Number.isFinite(source)&&source<=Date.now()+120000&&day(source)===day(Date.now())&&d.live===true&&Number.isFinite(t)&&t<=Date.now()+120000&&Date.now()-t<=MAX_AGE}
 function hasData(d){return d.live===true&&d.summary&&d.summary.runs&&d.summary.runs.open!=null}
 function dateLabel(value){const t=Date.parse(value||'');return Number.isFinite(t)?new Intl.DateTimeFormat(({en:'en-GB',fr:'fr-FR',ca:'ca-AD',es:'es-ES'})[pageLanguage]||'es-ES',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Andorra'}).format(t):snowT("No disponible")}
 const expandedSectors=new Set();
