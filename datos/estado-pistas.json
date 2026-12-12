@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-11T10:58:00+01:00",
-  "retrieved_at": "2026-12-11T10:02:35.638389+00:00",
+  "source_last_updated": "2026-12-11T11:13:00+01:00",
+  "retrieved_at": "2026-12-12T03:34:26.062671+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -10,7 +10,7 @@
       "total": 142
     },
     "lifts": {
-      "open": 24,
+      "open": 25,
       "total": 73
     },
     "skiable_km": {
@@ -103,7 +103,7 @@
       "name": "Pas de la Casa",
       "status": "open",
       "lifts": {
-        "open": 4,
+        "open": 5,
         "total": 11
       },
       "runs": {
@@ -1483,7 +1483,7 @@
       "sector": "el-pas-de-la-casa",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSF2 Coll dels Isards",
