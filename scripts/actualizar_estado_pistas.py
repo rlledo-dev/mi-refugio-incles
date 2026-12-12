@@ -4,6 +4,7 @@ import json
 from html import unescape
 import re
 import urllib.request
+import time
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 from pathlib import Path
@@ -99,7 +100,7 @@ def extract_connections(page, summary):
     return connections
 
 def main():
-    req = urllib.request.Request(URL, headers={"User-Agent": "MiRefugioIncles/1.0 (+public ski report; contact via website)", "Accept-Language": "es"})
+    req = urllib.request.Request(URL + "?_=" + str(int(time.time())), headers={"Cache-Control": "no-cache, no-store, max-age=0", "Pragma": "no-cache", "User-Agent": "MiRefugioIncles/1.0 (+public ski report; contact via website)", "Accept-Language": "es"})
     with urllib.request.urlopen(req, timeout=25) as response:
         page = response.read().decode("utf-8", "replace")
     parser = VisibleText()
@@ -147,6 +148,11 @@ def main():
         "items": extract_items(page),
         "connections": extract_connections(page, links),
     }
+    if OUTPUT.exists():
+        previous = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        previous_stamp = previous.get("source_last_updated")
+        if previous_stamp and dt < datetime.fromisoformat(previous_stamp):
+            raise ValueError("Parte anterior al guardado; se conserva el más reciente")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     # Registrar también las consultas exitosas sin cambios del parte.
     OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
