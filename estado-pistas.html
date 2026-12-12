@@ -98,7 +98,7 @@ function update(d){
  const open=known&&Number(runs.open)>0,closed=known&&Number(runs.open)===0;
  $('stationTitle').textContent=open?(fresh?snowT("Estación abierta"):snowT("Último estado: abierta")):closed?(fresh?snowT("Estación cerrada"):snowT("Último estado: cerrada")):snowT("Estado de Grandvalira");
  $('stationDot').textContent=open?'✓':closed?'×':'?';$('stationDot').className='status-dot'+(open?' open':closed?' closed':'');
- $('stationSubtitle').textContent=fresh?snowT("Datos comprobados recientemente"):snowT("Último parte disponible · sin comprobación reciente");
+ $('stationSubtitle').textContent=(fresh?snowT("Datos comprobados recientemente"):snowT("Último parte disponible · sin comprobación reciente"))+(Number.isFinite(Date.parse(d.source_last_updated||''))?' · '+dateLabel(d.source_last_updated):'');
  const values=[['⛷',known?fmt(runs.open)+' / '+fmt(runs.total):'—',snowT("Pistas abiertas")],['🚡',known?fmt(lifts.open)+' / '+fmt(lifts.total):'—',snowT("Remontes abiertos")],['↗',known?fmt(km.open)+' km':'—',snowT("Esquiables")],['❄',known&&snow.min!=null&&snow.max!=null?fmt(snow.min)+'–'+fmt(snow.max)+' cm':'—',snowT("Espesor de nieve")]];
  $('stats').replaceChildren(...values.map(([icon,value,title])=>{const c=el('div','stat'),ic=el('span','icon',icon),wrap=el('div'),num=el('strong','',value),small=el('small','',title);wrap.append(num,small);c.append(ic,wrap);return c}));
  $('notice').hidden=fresh;$('notice').textContent=known?snowT("Estos son los últimos valores guardados, no una comprobación en directo. Antes de salir, consulta el parte oficial."):snowT("No hay datos verificables disponibles. Consulta el parte oficial.");
