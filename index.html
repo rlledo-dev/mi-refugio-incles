@@ -383,7 +383,7 @@ const REFUGE_SKI_LOCKERS=Object.freeze({
  'sport-calbo-panini':Object.freeze({name:'Sport Calbó Panini',coords:[42.57867400406187,1.6480697721328446],photo:'./Sports Calbo PANINI al Nevado.png',photos:[['./Taquilla_2.png','Detalle de las taquillas'],['./Tauilla.png','Pasillo de las taquillas']]})
 });
 let refugeArrivalMap=null,refugeStayKey=null;
-let refugeGuest=null,refugeExpiryTimer,refugeRefreshTimer,refugeRequest=null,refugeRequestVersion=0,skiLockerMap=null;
+let refugeGuest=null,refugePaymentDataFresh=false,refugeExpiryTimer,refugeRefreshTimer,refugeRequest=null,refugeRequestVersion=0,skiLockerMap=null;
 // La instalación usa la URL del documento; solo la PWA instalada conserva una credencial validada.
 const REFUGE_TOKEN_KEY='refuge-installed-reservation-v1';
 function refugeStandalone(){return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}
@@ -404,7 +404,7 @@ async function refugeOfflineKey(token){const raw=await crypto.subtle.digest('SHA
 async function refugeOfflineStore(token,data){if(!validateRefugeGuest(data)||!crypto?.subtle||!('indexedDB'in window))return;const key=await refugeOfflineKey(token),iv=crypto.getRandomValues(new Uint8Array(12));const payload=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify({...data,guest:{...data.guest,hostWhatsApp:undefined}})));const db=await refugeOfflineDb();try{await new Promise((resolve,reject)=>{const tx=db.transaction('bookings','readwrite');tx.objectStore('bookings').put({iv:Array.from(iv),payload:Array.from(new Uint8Array(payload)),expiresAt:data.expiresAt},token);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}finally{db.close()}}
 async function refugeOfflineDelete(token){if(!('indexedDB'in window))return;const db=await refugeOfflineDb();try{await new Promise((resolve,reject)=>{const tx=db.transaction('bookings','readwrite');tx.objectStore('bookings').delete(token);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}finally{db.close()}}
 async function refugeOfflineLoad(token){if(!crypto?.subtle||!('indexedDB'in window))return null;const db=await refugeOfflineDb();let entry;try{entry=await new Promise((resolve,reject)=>{const tx=db.transaction('bookings','readonly');const req=tx.objectStore('bookings').get(token);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}finally{db.close()}if(!entry)return null;if(!Number.isFinite(entry.expiresAt)||Date.now()>=entry.expiresAt){await refugeOfflineDelete(token);return null}try{const key=await refugeOfflineKey(token);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(entry.iv)},key,new Uint8Array(entry.payload));const data=JSON.parse(new TextDecoder().decode(plain));return validateRefugeGuest(data)&&Date.now()<data.expiresAt?data:null}catch(_){await refugeOfflineDelete(token);return null}}
-function refugeApplyOffline(data){clearTimeout(refugeExpiryTimer);refugeGuest=data.guest;refugeUpdateContact();renderRefugeWelcome();renderRefugeWifi();renderRefugeStay();renderRefugeExtras();refreshVisibleSkiLocker();setRefugeConnectionStatus('Sin conexión: mostrando la última copia guardada de tu reserva. Puede contener datos desactualizados.');refugeExpiryTimer=setTimeout(()=>{clearRefugeGuest();refreshVisibleSkiLocker()},Math.min(data.expiresAt-Date.now(),2147483647))}
+function refugeApplyOffline(data){clearTimeout(refugeExpiryTimer);refugeGuest=data.guest;refugePaymentDataFresh=false;refugeUpdateContact();renderRefugeWelcome();renderRefugeWifi();renderRefugeStay();renderRefugeExtras();refreshVisibleSkiLocker();setRefugeConnectionStatus('Sin conexión: mostrando la última copia guardada de tu reserva. Puede contener datos desactualizados.');refugeExpiryTimer=setTimeout(()=>{clearRefugeGuest();refreshVisibleSkiLocker()},Math.min(data.expiresAt-Date.now(),2147483647))}
 function formatRefugeDate(s){const a=String(s||'').split('-');if(a.length!==3)return s;if(RefugeI18n.language==='en')return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(s+'T00:00:00Z'));return a[2]+'/'+a[1]+'/'+a[0]}
 function setRefugeConnectionStatus(message){
  document.querySelectorAll('.refuge-connection-status').forEach(n=>n.remove());
@@ -419,7 +419,7 @@ function setRefugeConnectionStatus(message){
  }
 }
 function clearRefugeGuest(){
- clearTimeout(refugeExpiryTimer);refugeGuest=null;refugeUpdateContact();renderRefugeWelcome();renderRefugeWifi();renderRefugeStay();renderRefugeExtras();
+ clearTimeout(refugeExpiryTimer);refugeGuest=null;refugePaymentDataFresh=false;refugeUpdateContact();renderRefugeWelcome();renderRefugeWifi();renderRefugeStay();renderRefugeExtras();
  document.querySelectorAll('.ski-private').forEach(n=>n.remove());
  closeLockerPass();
 }
@@ -455,7 +455,7 @@ async function loadRefugeGuest(){
   const remaining=validateRefugeGuest(data)?data.expiresAt-data.serverNow-(performance.now()-started):0;
   if(!document.hidden&&remaining>0){
    clearTimeout(refugeExpiryTimer);
-   refugeRememberToken(token,data.expiresAt);refugeGuest=data.guest;refugeUpdateContact(data.guest.hostWhatsApp);setRefugeConnectionStatus('');refugeOfflineStore(token,data).catch(()=>{});renderRefugeWelcome();renderRefugeWifi();renderRefugeStay();renderRefugeExtras();
+   refugeRememberToken(token,data.expiresAt);refugeGuest=data.guest;refugePaymentDataFresh=true;refugeUpdateContact(data.guest.hostWhatsApp);setRefugeConnectionStatus('');refugeOfflineStore(token,data).catch(()=>{});renderRefugeWelcome();renderRefugeWifi();renderRefugeStay();renderRefugeExtras();
    refreshVisibleSkiLocker();
    if(document.getElementById('lockerPass')?.open)renderLockerPass();
    refugeExpiryTimer=setTimeout(()=>{clearRefugeGuest();refreshVisibleSkiLocker()},Math.min(remaining,2147483647));
@@ -515,7 +515,7 @@ function renderRefugeExtras(){
   const status=String(x.status||'').trim().toLowerCase();
   const url=String(x.paymentUrl||'');
   const total=x.paymentTotal;
-  if(['ofertado','en contratación','pendiente de confirmación','pendiente de confirmacion'].includes(status) && /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(url) && !seenPayments.has(url) && typeof total==='number' && Number.isFinite(total) && total>0 && total<=100000){
+  if(refugePaymentDataFresh && status==='ofertado' && /^https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+$/.test(url) && !seenPayments.has(url) && typeof total==='number' && Number.isFinite(total) && total>0 && total<=100000){
   seenPayments.add(url);
   const amount=total.toLocaleString(RefugeI18n.locale(),{style:'currency',currency:'EUR'});
   const wrap=document.createElement('div');wrap.style.cssText='padding:16px 0 4px';
