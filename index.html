@@ -437,7 +437,33 @@ function validateRefugeGuest(data){
  (g.wifiBackup==null||(typeof g.wifiBackup.ssid==='string'&&new TextEncoder().encode(g.wifiBackup.ssid).length<=32&&typeof g.wifiBackup.username==='string'&&g.wifiBackup.username.length<=80&&typeof g.wifiBackup.password==='string'&&g.wifiBackup.password.length<=128))&&
  Number.isFinite(data.serverNow)&&Number.isFinite(data.expiresAt)&&data.expiresAt>data.serverNow;
 }
+let refugeTvGuest=null,refugeTvTimer=null,refugeTvVersion=0;
+function refugeTvMode(){return new URLSearchParams(location.search).get('modo')==='tv'}
+function renderRefugeTvWelcome(){
+ document.querySelectorAll('.tv-reservation-welcome').forEach(n=>n.remove());
+ if(!refugeTvGuest)return;
+ const home=document.querySelector('#home .content');if(!home)return;
+ const box=document.createElement('div');box.className='guest-welcome tv-reservation-welcome notranslate';
+ const title=document.createElement('strong');title.textContent=RefugeI18n.t('welcome.name','',{name:refugeTvGuest.firstName||RefugeI18n.t('welcome.guest')});
+ const info=document.createElement('span');info.textContent=formatRefugeDate(refugeTvGuest.checkin)+' · '+formatRefugeDate(refugeTvGuest.checkout);
+ box.appendChild(title);box.appendChild(info);home.insertBefore(box,home.firstChild);
+}
+async function loadRefugeTv(){
+ const version=++refugeTvVersion;
+ clearTimeout(refugeTvTimer);
+ const p=new URLSearchParams(location.hash.slice(1)),device=p.get('device'),token=p.get('tvToken');
+ if(document.hidden||!['AZ1','AZ2'].includes(device)||! /^[a-f0-9]{64}$/.test(token||'')){refugeTvGuest=null;renderRefugeTvWelcome();return;}
+ try{
+ const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({mode:'tv',device,token})});
+ const data=await response.json(),g=data.guest;
+ if(version!==refugeTvVersion)return;
+ refugeTvGuest=data.ok===true&&data.mode==='tv'&&g&&typeof g.firstName==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(g.checkin)&&/^\\d{4}-\\d{2}-\\d{2}$/.test(g.checkout)?g:null;
+ }catch(_){if(version!==refugeTvVersion)return;refugeTvGuest=null;}
+ renderRefugeTvWelcome();
+ if(version===refugeTvVersion&&!document.hidden)refugeTvTimer=setTimeout(loadRefugeTv,30000);
+}
 async function loadRefugeGuest(){
+ if(refugeTvMode())return loadRefugeTv();
  const version=++refugeRequestVersion;
  if(refugeRequest)refugeRequest.abort();
  clearTimeout(refugeRefreshTimer);
@@ -847,6 +873,7 @@ function renderRefugeWifi(){
 }
 function renderRefugeWelcome(){
  document.querySelectorAll('.guest-welcome,.refuge-countdown').forEach(n=>n.remove());
+ if(refugeTvMode()){renderRefugeTvWelcome();return;}
  if(!refugeGuest)return;
  const days=refugeGuest.daysUntilArrival;
  const home=document.querySelector('#home .content');
