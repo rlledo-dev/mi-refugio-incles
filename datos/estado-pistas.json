@@ -1,21 +1,21 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-11T11:13:00+01:00",
-  "retrieved_at": "2026-12-12T03:34:26.062671+00:00",
+  "source_last_updated": "2026-12-12T10:53:00+01:00",
+  "retrieved_at": "2026-12-12T11:50:16.851462+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 21,
-      "total": 142
+      "open": 28,
+      "total": 140
     },
     "lifts": {
-      "open": 25,
+      "open": 29,
       "total": 73
     },
     "skiable_km": {
-      "open": 28,
-      "total": 215
+      "open": 43,
+      "total": 214
     },
     "snow_depth_cm": {
       "min": 5,
@@ -35,7 +35,7 @@
         "total": 7
       },
       "runs": {
-        "open": 2,
+        "open": 4,
         "total": 16
       }
     },
@@ -55,11 +55,11 @@
       "name": "El Tarter",
       "status": "open",
       "lifts": {
-        "open": 5,
+        "open": 7,
         "total": 12
       },
       "runs": {
-        "open": 4,
+        "open": 6,
         "total": 21
       }
     },
@@ -67,12 +67,12 @@
       "name": "Soldeu",
       "status": "open",
       "lifts": {
-        "open": 3,
+        "open": 5,
         "total": 17
       },
       "runs": {
-        "open": 6,
-        "total": 37
+        "open": 8,
+        "total": 35
       }
     },
     {
@@ -95,7 +95,7 @@
         "total": 15
       },
       "runs": {
-        "open": 7,
+        "open": 8,
         "total": 35
       }
     },
@@ -202,7 +202,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "La Burna",
@@ -237,7 +237,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Xicoia",
@@ -447,7 +447,7 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Tapiz",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Tapís Jardí Riba",
@@ -524,7 +524,7 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Jardí Riba",
@@ -615,7 +615,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Isard",
@@ -657,7 +657,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Negra",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Mufló",
@@ -706,7 +706,7 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Eslàlom",
@@ -762,7 +762,7 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSD6 Soldeu",
@@ -804,14 +804,14 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Escola Soldeu",
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Espiolets",
@@ -905,7 +905,7 @@
       "status": "Cerrado"
     },
     {
-      "name": "Variant Duc",
+      "name": "Variant ós",
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
@@ -941,20 +941,6 @@
     },
     {
       "name": "Obagot II",
-      "sector": "soldeu",
-      "kind": "run",
-      "category": "Pista Roja",
-      "status": "Cerrado"
-    },
-    {
-      "name": "Obagot III",
-      "sector": "soldeu",
-      "kind": "run",
-      "category": "Pista Roja",
-      "status": "Cerrado"
-    },
-    {
-      "name": "Pardal",
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Roja",
@@ -1238,7 +1224,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Fugida I",
@@ -1364,7 +1350,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Parcialmente abierto"
+      "status": "Abierto"
     },
     {
       "name": "Perdiu Blanca",
