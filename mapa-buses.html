@@ -69,9 +69,19 @@ if(dist>=3){
 let eta=null,stopDepartures=null,etaBusy=false,pausedUntil=0;
 function freshEtas(){const now=Date.now()/1000;return eta&&Number.isFinite(eta.last)&&now-eta.last<=100&&eta.last-now<=30?eta.trips:[]}
 function makeEta(slot,title,list){slot.replaceChildren();let top=document.createElement('strong');top.textContent=title;slot.append(top);if(!list.length){const msg=document.createElement('div');msg.textContent='Sin previsión disponible';slot.append(msg);return}
- for(const [text,at] of list){const row=document.createElement('div'),lab=document.createElement('span'),right=document.createElement('span');row.className='eta-row';lab.textContent=text;right.className='eta-time';const min=Math.max(0,Math.ceil((at-Date.now()/1000)/60));right.textContent=(min===0?'Ahora':min+' min')+' · '+date(at).slice(0,5);row.append(lab,right);slot.append(row)}
- const note=document.createElement('div');note.className='eta-note';note.textContent='Previsión de la fuente, no hora garantizada';slot.append(note)}
-function renderStopEta(x){const now=Date.now()/1000;const matches=freshEtas().flatMap(t=>(filter==='all'||filter===t.line)?t.stops.filter(s=>s.code===x.code&&s.dep>=now-5).map(s=>[t.line+' hacia '+t.destination,s.dep]):[]);matches.sort((a,b)=>a[1]-b[1]);makeEta(x.etaSlot,'Próximos buses',matches.slice(0,5))}
+ for(const [text,at,realtime] of list){const row=document.createElement('div'),lab=document.createElement('span'),right=document.createElement('span');row.className='eta-row';lab.textContent=text;right.className='eta-time';const min=Math.max(0,Math.ceil((at-Date.now()/1000)/60));const timestamp=at*1000,now=Date.now();
+ right.textContent=realtime===false?(dayAndorra.format(timestamp)!==dayAndorra.format(now)?shortDayAndorra.format(timestamp)+' ':'')+clockAndorra.format(timestamp)+' (horario)':(min===0?'Ahora':min+' min')+' · '+clockAndorra.format(timestamp);row.append(lab,right);slot.append(row)}
+ const note=document.createElement('div');note.className='eta-note';note.textContent='Los tiempos en directo son estimados';slot.append(note)}
+function renderStopEta(x){
+ const now=Date.now()/1000,age=now-(stopDepartures?.fetchedAt??NaN);
+ const departures=age>=-30&&age<=100?stopDepartures?.stops?.[x.code]:null;
+ if(Array.isArray(departures)){
+  const matches=departures.filter(d=>d&&(d.line==='L3'||d.line==='L4')&&(filter==='all'||filter===d.line)&&typeof d.realtime==='boolean'&&Number.isFinite(d.at)&&d.at>=(d.realtime?now-5:now))
+   .sort((a,b)=>a.at-b.at).slice(0,5).map(d=>[d.line+' hacia '+d.direction,d.at,d.realtime]);
+  makeEta(x.etaSlot,'Próximos buses',matches);return;
+ }
+ const matches=freshEtas().flatMap(t=>(filter==='all'||filter===t.line)?t.stops.filter(s=>s.code===x.code&&s.dep>=now-5).map(s=>[t.line+' hacia '+t.destination,s.dep]):[]);matches.sort((a,b)=>a[1]-b[1]);makeEta(x.etaSlot,'Próximos buses',matches.slice(0,5))
+}
 async function pullEta(){if(document.hidden||etaBusy||Date.now()<pausedUntil)return;etaBusy=true;try{const r=await fetch(busApi('/api/arrivals'),{cache:'no-store'});if(monthlyPause(r)||Date.now()<pausedUntil)return;if(r.ok){const next=await r.json();stopDepartures=next.stopDepartures??null;if(!eta||next.last>=eta.last)eta=next}}catch{}finally{etaBusy=false;draw();showPause()}}
 function busCard(b,stale){const n=document.createElement('div');n.className='journey-card';const trip=stale?null:freshEtas().find(t=>t.runKey===b.runKey),now=Date.now()/1000;const next=trip?.stops.find(s=>Number.isFinite(s.arr)&&s.arr>=now-5);n.textContent=next?('Próxima parada '+next.code+' · '+next.name+' · '+(next.arr<=now?'Llegando':Math.ceil((next.arr-now)/60)+' min')):'Próxima parada y tiempo no disponibles';return n}
 const clockAndorra=new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Andorra',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
