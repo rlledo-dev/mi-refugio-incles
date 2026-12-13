@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
   "source_last_updated": "2026-12-12T10:53:00+01:00",
-  "retrieved_at": "2026-12-12T11:51:28.013664+00:00",
+  "retrieved_at": "2026-12-13T03:22:30.607174+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -41,15 +41,7 @@
     },
     {
       "name": "Canillo",
-      "status": "closed",
-      "lifts": {
-        "open": 0,
-        "total": 9
-      },
-      "runs": {
-        "open": 0,
-        "total": 15
-      }
+      "status": "closed"
     },
     {
       "name": "El Tarter",
