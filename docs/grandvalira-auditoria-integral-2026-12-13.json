@@ -1,0 +1,2669 @@
+{
+  "part": "2026-12-13T09:09:00+01:00",
+  "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
+  "geometry_reference": "https://grandvalira-2dmap.grandvaliraresorts.com/grandvalira?lang=es",
+  "method": "Inventario de todas las entradas del parte; cruce por nombre y tipo, y contraste espacial de variantes con la cartografía oficial (muestreo cada 5 m, tolerancia orientativa de 18 m). Las coincidencias nominales no garantizan la exactitud de todos sus segmentos. No incorpora coordenadas del mapa oficial. Los nombres alternativos de este visor se restringen por sector, tipo y categoría.",
+  "before": {
+    "run": {
+      "total": 140,
+      "matched": 108,
+      "active": 27,
+      "activeMissing": [
+        "Cortals I (encamp)",
+        "Jardí Riba (el-tarter)",
+        "Riba I (el-tarter)",
+        "Bassots (soldeu)",
+        "Escola I (soldeu)",
+        "Escola Soldeu (soldeu)",
+        "Estany (soldeu)",
+        "Pessons (grau-roig)",
+        "Camí dels Pessons (grau-roig)",
+        "Abelletes (el-pas-de-la-casa)"
+      ]
+    },
+    "lift": {
+      "total": 73,
+      "matched": 52,
+      "active": 28,
+      "activeMissing": [
+        "Funicamp (encamp)",
+        "TK Refugi (el-tarter)",
+        "Tapís Estany (soldeu)",
+        "TLC Espiolets (soldeu)",
+        "TK Pessons (grau-roig)",
+        "TSD6 Coma Blanca (grau-roig)",
+        "TK Les Abelletes (el-pas-de-la-casa)"
+      ]
+    }
+  },
+  "after": {
+    "run": {
+      "total": 140,
+      "matched": 112,
+      "active": 27,
+      "activeMissing": [
+        "Cortals I (encamp)",
+        "Jardí Riba (el-tarter)",
+        "Riba I (el-tarter)",
+        "Bassots (soldeu)",
+        "Escola I (soldeu)",
+        "Escola Soldeu (soldeu)",
+        "Estany (soldeu)",
+        "Pessons (grau-roig)",
+        "Abelletes (el-pas-de-la-casa)"
+      ]
+    },
+    "lift": {
+      "total": 73,
+      "matched": 65,
+      "active": 28,
+      "activeMissing": [
+        "TK Refugi (el-tarter)",
+        "Tapís Estany (soldeu)"
+      ]
+    }
+  },
+  "blocked": [
+    {
+      "osm_id": 52171936,
+      "reason": "OSM etiqueta Ós, pero el recorrido coincide casi completamente con Duc en el mapa oficial. Duc ya cuenta con un trazado propio; este otro queda sin estado."
+    }
+  ],
+  "items": [
+    {
+      "name": "Funicamp",
+      "sector": "encamp",
+      "kind": "lift",
+      "category": "Telecabina",
+      "status": "Abierto",
+      "geometry_ids": [
+        52172905,
+        1521957145
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TK Cortals",
+      "sector": "encamp",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Abierto",
+      "geometry_ids": [
+        261583958
+      ],
+      "spatial_reference_ids": [
+        261583958
+      ]
+    },
+    {
+      "name": "TK Cortals II",
+      "sector": "encamp",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [
+        271448756
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TK Cortals III",
+      "sector": "encamp",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [
+        751010281
+      ],
+      "spatial_reference_ids": [
+        751010281
+      ]
+    },
+    {
+      "name": "TSD6 Pla de les Pedres",
+      "sector": "encamp",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48957257
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TSF4 Colibrí",
+      "sector": "encamp",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163739
+      ],
+      "spatial_reference_ids": [
+        52163739
+      ]
+    },
+    {
+      "name": "TSF4 Enradort",
+      "sector": "encamp",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Abierto",
+      "geometry_ids": [
+        52163683
+      ],
+      "spatial_reference_ids": [
+        52163683
+      ]
+    },
+    {
+      "name": "Cortals I",
+      "sector": "encamp",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Abierto",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Cortals II",
+      "sector": "encamp",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Baladre",
+      "sector": "encamp",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        271448762
+      ],
+      "spatial_reference_ids": [
+        271448762
+      ]
+    },
+    {
+      "name": "Cortalets",
+      "sector": "encamp",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52172918
+      ],
+      "spatial_reference_ids": [
+        52172918
+      ]
+    },
+    {
+      "name": "Cortals",
+      "sector": "encamp",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143323578
+      ],
+      "spatial_reference_ids": [
+        143323578
+      ]
+    },
+    {
+      "name": "Enllaç",
+      "sector": "encamp",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Abierto",
+      "geometry_ids": [
+        759011160
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "La Burna",
+      "sector": "encamp",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        1450955756
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Les deveses",
+      "sector": "encamp",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        271448759,
+        759917164
+      ],
+      "spatial_reference_ids": [
+        271448759,
+        759917164
+      ]
+    },
+    {
+      "name": "Neret",
+      "sector": "encamp",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143323577
+      ],
+      "spatial_reference_ids": [
+        143323577
+      ]
+    },
+    {
+      "name": "Riu Cubil",
+      "sector": "encamp",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163684
+      ],
+      "spatial_reference_ids": [
+        52163684
+      ]
+    },
+    {
+      "name": "Solanella XL",
+      "sector": "encamp",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Abierto",
+      "geometry_ids": [
+        48979052,
+        758400314
+      ],
+      "spatial_reference_ids": [
+        758400314
+      ]
+    },
+    {
+      "name": "Xicoia",
+      "sector": "encamp",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48979051
+      ],
+      "spatial_reference_ids": [
+        48979051
+      ]
+    },
+    {
+      "name": "Colibrí",
+      "sector": "encamp",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48957244
+      ],
+      "spatial_reference_ids": [
+        48957244
+      ]
+    },
+    {
+      "name": "Concòrdia",
+      "sector": "encamp",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Enradort",
+      "sector": "encamp",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Abierto",
+      "geometry_ids": [
+        143323570,
+        759011158
+      ],
+      "spatial_reference_ids": [
+        143323570,
+        759011158
+      ]
+    },
+    {
+      "name": "Riu Solanelles",
+      "sector": "encamp",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48979050
+      ],
+      "spatial_reference_ids": [
+        48979050
+      ]
+    },
+    {
+      "name": "Canillo",
+      "sector": "canillo",
+      "kind": "lift",
+      "category": "Telecabina",
+      "status": "Cerrado",
+      "geometry_ids": [
+        6563683
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Tapís Jardí Forn",
+      "sector": "canillo",
+      "kind": "lift",
+      "category": "Tapiz",
+      "status": "Cerrado",
+      "geometry_ids": [
+        261570612
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Tapís Tubbing",
+      "sector": "canillo",
+      "kind": "lift",
+      "category": "Tapiz",
+      "status": "Cerrado",
+      "geometry_ids": [
+        261570609
+      ],
+      "spatial_reference_ids": [
+        261570609
+      ]
+    },
+    {
+      "name": "TK Encampadana",
+      "sector": "canillo",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143323575
+      ],
+      "spatial_reference_ids": [
+        143323575
+      ]
+    },
+    {
+      "name": "TK Forn",
+      "sector": "canillo",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [
+        261571997
+      ],
+      "spatial_reference_ids": [
+        261571997
+      ]
+    },
+    {
+      "name": "TSD4 Portella",
+      "sector": "canillo",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163704
+      ],
+      "spatial_reference_ids": [
+        52163704
+      ]
+    },
+    {
+      "name": "TSF4 Clots",
+      "sector": "canillo",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163736
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TSF4 Júnior Canillo",
+      "sector": "canillo",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163710
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TSF4 Seig",
+      "sector": "canillo",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Cerrado",
+      "geometry_ids": [
+        1228587486
+      ],
+      "spatial_reference_ids": [
+        1228587486
+      ]
+    },
+    {
+      "name": "Escola",
+      "sector": "canillo",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Forn I",
+      "sector": "canillo",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Forn II",
+      "sector": "canillo",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Jardí Forn",
+      "sector": "canillo",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Júnior",
+      "sector": "canillo",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Cerrado",
+      "geometry_ids": [
+        261570614,
+        758157006,
+        758157007
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Cadernera",
+      "sector": "canillo",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143323568
+      ],
+      "spatial_reference_ids": [
+        143323568
+      ]
+    },
+    {
+      "name": "Daina",
+      "sector": "canillo",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163738
+      ],
+      "spatial_reference_ids": [
+        52163738
+      ]
+    },
+    {
+      "name": "Geneta",
+      "sector": "canillo",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143323569
+      ],
+      "spatial_reference_ids": [
+        143323569
+      ]
+    },
+    {
+      "name": "Perdiu",
+      "sector": "canillo",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143323572
+      ],
+      "spatial_reference_ids": [
+        143323572
+      ]
+    },
+    {
+      "name": "Picot",
+      "sector": "canillo",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        386912884
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Rossinyol",
+      "sector": "canillo",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163700
+      ],
+      "spatial_reference_ids": [
+        52163700
+      ]
+    },
+    {
+      "name": "La Font",
+      "sector": "canillo",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        1228587488
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "La Pala",
+      "sector": "canillo",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        1228587489
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Seig",
+      "sector": "canillo",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        1228587487
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Gaig",
+      "sector": "canillo",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163698
+      ],
+      "spatial_reference_ids": [
+        52163698
+      ]
+    },
+    {
+      "name": "Tapís Escola Riba",
+      "sector": "el-tarter",
+      "kind": "lift",
+      "category": "Tapiz",
+      "status": "Abierto",
+      "geometry_ids": [
+        261573057
+      ],
+      "spatial_reference_ids": [
+        261573057
+      ]
+    },
+    {
+      "name": "Tapís Jardí Riba",
+      "sector": "el-tarter",
+      "kind": "lift",
+      "category": "Tapiz",
+      "status": "Abierto",
+      "geometry_ids": [
+        261573292
+      ],
+      "spatial_reference_ids": [
+        261573292
+      ]
+    },
+    {
+      "name": "TC10 Tarter",
+      "sector": "el-tarter",
+      "kind": "lift",
+      "category": "Telecabina",
+      "status": "Abierto",
+      "geometry_ids": [
+        52110420
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TK Font Roges",
+      "sector": "el-tarter",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52171940
+      ],
+      "spatial_reference_ids": [
+        52171940
+      ]
+    },
+    {
+      "name": "TK Llosada",
+      "sector": "el-tarter",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163714
+      ],
+      "spatial_reference_ids": [
+        52163714
+      ]
+    },
+    {
+      "name": "TK Refugi",
+      "sector": "el-tarter",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Abierto",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TK Riba",
+      "sector": "el-tarter",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [
+        261573063
+      ],
+      "spatial_reference_ids": [
+        261573063
+      ]
+    },
+    {
+      "name": "TSD4 Tarter",
+      "sector": "el-tarter",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52110421
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TSD6 Llosada",
+      "sector": "el-tarter",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48928229
+      ],
+      "spatial_reference_ids": [
+        48928229
+      ]
+    },
+    {
+      "name": "TSD6 Tosa Espiolets",
+      "sector": "el-tarter",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Abierto",
+      "geometry_ids": [
+        48928228
+      ],
+      "spatial_reference_ids": [
+        48928228
+      ]
+    },
+    {
+      "name": "TSF2 Riba",
+      "sector": "el-tarter",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Abierto",
+      "geometry_ids": [
+        52171944
+      ],
+      "spatial_reference_ids": [
+        52171944
+      ]
+    },
+    {
+      "name": "TSF4 Pi de Migdia",
+      "sector": "el-tarter",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Abierto",
+      "geometry_ids": [
+        52171943
+      ],
+      "spatial_reference_ids": [
+        52171943
+      ]
+    },
+    {
+      "name": "Jardí Riba",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Parcialmente abierto",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Riba I",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Abierto",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Riba II",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Enllaç Esquirol",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Parcialmente abierto",
+      "geometry_ids": [
+        1266823269
+      ],
+      "spatial_reference_ids": [
+        1266823269
+      ]
+    },
+    {
+      "name": "Esquirol",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Parcialmente abierto",
+      "geometry_ids": [
+        52163745,
+        385226002
+      ],
+      "spatial_reference_ids": [
+        385226002
+      ]
+    },
+    {
+      "name": "Guineu",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48969498,
+        760611697
+      ],
+      "spatial_reference_ids": [
+        48969498,
+        760611697
+      ]
+    },
+    {
+      "name": "Oreneta",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163716,
+        760129966
+      ],
+      "spatial_reference_ids": [
+        52163716,
+        760129966
+      ]
+    },
+    {
+      "name": "Pi de Migdia",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        760570888
+      ],
+      "spatial_reference_ids": [
+        760570888
+      ]
+    },
+    {
+      "name": "Teixó",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163719,
+        760023868
+      ],
+      "spatial_reference_ids": [
+        52163719,
+        760023868
+      ]
+    },
+    {
+      "name": "Variant Tamarro",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        760023869,
+        760611696
+      ],
+      "spatial_reference_ids": [
+        760023869
+      ]
+    },
+    {
+      "name": "Accés Miquel",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163743
+      ],
+      "spatial_reference_ids": [
+        52163743
+      ]
+    },
+    {
+      "name": "Corb",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52171938
+      ],
+      "spatial_reference_ids": [
+        52171938
+      ]
+    },
+    {
+      "name": "Esparver",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Abierto",
+      "geometry_ids": [
+        52172911
+      ],
+      "spatial_reference_ids": [
+        52172911
+      ]
+    },
+    {
+      "name": "Isard",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        386911083,
+        760473309
+      ],
+      "spatial_reference_ids": [
+        386911083
+      ]
+    },
+    {
+      "name": "Llop",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163722
+      ],
+      "spatial_reference_ids": [
+        52163722
+      ]
+    },
+    {
+      "name": "Miquel Baró",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Mussol",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52171941
+      ],
+      "spatial_reference_ids": [
+        52171941
+      ]
+    },
+    {
+      "name": "Tamarro",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163705
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Àliga",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Parcialmente abierto",
+      "geometry_ids": [
+        52172909
+      ],
+      "spatial_reference_ids": [
+        52172909
+      ]
+    },
+    {
+      "name": "Mufló",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52172913,
+        758578471
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Voltor",
+      "sector": "el-tarter",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52172915
+      ],
+      "spatial_reference_ids": [
+        52172915
+      ]
+    },
+    {
+      "name": "Soldeu",
+      "sector": "soldeu",
+      "kind": "lift",
+      "category": "Telecabina",
+      "status": "Abierto",
+      "geometry_ids": [
+        6561468
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Tapís Estany",
+      "sector": "soldeu",
+      "kind": "lift",
+      "category": "Tapiz",
+      "status": "Abierto",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Tapís Jardí Espiolets",
+      "sector": "soldeu",
+      "kind": "lift",
+      "category": "Tapiz",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TK Bassots",
+      "sector": "soldeu",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48928236
+      ],
+      "spatial_reference_ids": [
+        48928236
+      ]
+    },
+    {
+      "name": "TK Escola",
+      "sector": "soldeu",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Abierto",
+      "geometry_ids": [
+        48957258
+      ],
+      "spatial_reference_ids": [
+        48957258
+      ]
+    },
+    {
+      "name": "TK Eslàlom",
+      "sector": "soldeu",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TK Espiolets",
+      "sector": "soldeu",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52171935
+      ],
+      "spatial_reference_ids": [
+        52171935
+      ]
+    },
+    {
+      "name": "TK Gall de Bosc",
+      "sector": "soldeu",
+      "kind": "lift",
+      "category": "Telecuerda",
+      "status": "Cerrado",
+      "geometry_ids": [
+        758157003
+      ],
+      "spatial_reference_ids": [
+        758157003
+      ]
+    },
+    {
+      "name": "TLC Espiolets",
+      "sector": "soldeu",
+      "kind": "lift",
+      "category": "Telecuerda",
+      "status": "Abierto",
+      "geometry_ids": [
+        627107062
+      ],
+      "spatial_reference_ids": [
+        627107062
+      ]
+    },
+    {
+      "name": "TLC Gall de Bosc",
+      "sector": "soldeu",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [
+        758578470
+      ],
+      "spatial_reference_ids": [
+        758578470
+      ]
+    },
+    {
+      "name": "TLC Solana",
+      "sector": "soldeu",
+      "kind": "lift",
+      "category": "Telecuerda",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143323580
+      ],
+      "spatial_reference_ids": [
+        143323580
+      ]
+    },
+    {
+      "name": "TSD6 Pla de les Pedres",
+      "sector": "soldeu",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TSD6 Solana",
+      "sector": "soldeu",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Abierto",
+      "geometry_ids": [
+        48928227
+      ],
+      "spatial_reference_ids": [
+        48928227
+      ]
+    },
+    {
+      "name": "TSD6 Soldeu",
+      "sector": "soldeu",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48928232
+      ],
+      "spatial_reference_ids": [
+        48928232
+      ]
+    },
+    {
+      "name": "TSF4 Assaladors",
+      "sector": "soldeu",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48928230
+      ],
+      "spatial_reference_ids": [
+        48928230
+      ]
+    },
+    {
+      "name": "TSF4 Planell de la Font",
+      "sector": "soldeu",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Abierto",
+      "geometry_ids": [
+        627105209
+      ],
+      "spatial_reference_ids": [
+        627105209
+      ]
+    },
+    {
+      "name": "TSF4 Solanelles",
+      "sector": "soldeu",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48928231
+      ],
+      "spatial_reference_ids": [
+        48928231
+      ]
+    },
+    {
+      "name": "Bassots",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Abierto",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Escola I",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Abierto",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Escola Soldeu",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Abierto",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Espiolets",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Estany",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Abierto",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Jardí Espiolets",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Astoret",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Abierto",
+      "geometry_ids": [
+        48928224
+      ],
+      "spatial_reference_ids": [
+        48928224
+      ]
+    },
+    {
+      "name": "Bosc fosc",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        777540250,
+        777540252
+      ],
+      "spatial_reference_ids": [
+        777540252
+      ]
+    },
+    {
+      "name": "Fura",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48979056
+      ],
+      "spatial_reference_ids": [
+        48979056
+      ]
+    },
+    {
+      "name": "Gall de Bosc",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Parcialmente abierto",
+      "geometry_ids": [
+        48979062,
+        143299086,
+        759038522,
+        759038523,
+        760899749
+      ],
+      "spatial_reference_ids": [
+        48979062,
+        759038522
+      ]
+    },
+    {
+      "name": "Marmota",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163733
+      ],
+      "spatial_reference_ids": [
+        52163733
+      ]
+    },
+    {
+      "name": "Obac de la Solana",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        760899858
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Obaga",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163695,
+        751277295,
+        751277296,
+        760779889,
+        1059267193
+      ],
+      "spatial_reference_ids": [
+        52163695,
+        751277295,
+        751277296,
+        760779889,
+        1059267193
+      ]
+    },
+    {
+      "name": "Ós",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Parcialmente abierto",
+      "geometry_ids": [
+        48928226,
+        760570889,
+        760570890,
+        777540251
+      ],
+      "spatial_reference_ids": [
+        48928226,
+        760570889,
+        777540251
+      ]
+    },
+    {
+      "name": "Paniquera",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48979047
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Solana",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163731
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Variant ós",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Abierto",
+      "geometry_ids": [
+        627105211
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Cucut",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163746
+      ],
+      "spatial_reference_ids": [
+        52163746
+      ]
+    },
+    {
+      "name": "Duc",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48928225
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Llebre",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52171937
+      ],
+      "spatial_reference_ids": [
+        52171937
+      ]
+    },
+    {
+      "name": "Obagot I",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48979060
+      ],
+      "spatial_reference_ids": [
+        48979060
+      ]
+    },
+    {
+      "name": "Obagot II",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        759011164
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Pinet",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Pla de les Pedres",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Salvans",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52171947,
+        760134122
+      ],
+      "spatial_reference_ids": [
+        52171947,
+        760134122
+      ]
+    },
+    {
+      "name": "Serra de les Solanelles",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163693,
+        52163729,
+        759907630
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Serrat de la Posa",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52163753
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Torrallardona",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52171939
+      ],
+      "spatial_reference_ids": [
+        52171939
+      ]
+    },
+    {
+      "name": "Tritó",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        759011165
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Avet",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48928233
+      ],
+      "spatial_reference_ids": [
+        48928233
+      ]
+    },
+    {
+      "name": "Cabirol",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52172914
+      ],
+      "spatial_reference_ids": [
+        52172914
+      ]
+    },
+    {
+      "name": "Estadi Creand",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Falcó",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [
+        261574998
+      ],
+      "spatial_reference_ids": [
+        261574998
+      ]
+    },
+    {
+      "name": "La Cova",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Trencalós",
+      "sector": "soldeu",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48979059
+      ],
+      "spatial_reference_ids": [
+        48979059
+      ]
+    },
+    {
+      "name": "TK Bordes",
+      "sector": "peretol",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [
+        758795067
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TK Peretol",
+      "sector": "peretol",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [
+        261577226
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Bordes 1",
+      "sector": "peretol",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        758795068
+      ],
+      "spatial_reference_ids": [
+        758795068
+      ]
+    },
+    {
+      "name": "Bordes 2",
+      "sector": "peretol",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Tapís Jardí",
+      "sector": "grau-roig",
+      "kind": "lift",
+      "category": "Tapiz",
+      "status": "Cerrado",
+      "geometry_ids": [
+        261581917
+      ],
+      "spatial_reference_ids": [
+        261581917
+      ]
+    },
+    {
+      "name": "TK Clot",
+      "sector": "grau-roig",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52174959
+      ],
+      "spatial_reference_ids": [
+        52174959
+      ]
+    },
+    {
+      "name": "TK Coma III",
+      "sector": "grau-roig",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TK Llac del Cubil",
+      "sector": "grau-roig",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TK Montmalús",
+      "sector": "grau-roig",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52174958
+      ],
+      "spatial_reference_ids": [
+        52174958
+      ]
+    },
+    {
+      "name": "TK Moretó",
+      "sector": "grau-roig",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [
+        758152301
+      ],
+      "spatial_reference_ids": [
+        758152301
+      ]
+    },
+    {
+      "name": "TK Pessons",
+      "sector": "grau-roig",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Abierto",
+      "geometry_ids": [
+        143428585
+      ],
+      "spatial_reference_ids": [
+        143428585
+      ]
+    },
+    {
+      "name": "TK Pessons II",
+      "sector": "grau-roig",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Abierto",
+      "geometry_ids": [
+        261581918
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TK Valira",
+      "sector": "grau-roig",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [
+        758152303
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TSD4 Cubil",
+      "sector": "grau-roig",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Abierto",
+      "geometry_ids": [
+        48957247
+      ],
+      "spatial_reference_ids": [
+        48957247
+      ]
+    },
+    {
+      "name": "TSD4 Les Antenes",
+      "sector": "grau-roig",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52174956
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TSD6 Coma Blanca",
+      "sector": "grau-roig",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Abierto",
+      "geometry_ids": [
+        48957248
+      ],
+      "spatial_reference_ids": [
+        48957248
+      ]
+    },
+    {
+      "name": "TSD6 Pic Blanc",
+      "sector": "grau-roig",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Abierto",
+      "geometry_ids": [
+        48957249
+      ],
+      "spatial_reference_ids": [
+        48957249
+      ]
+    },
+    {
+      "name": "TSF4 Llac del Cubil",
+      "sector": "grau-roig",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Abierto",
+      "geometry_ids": [
+        48957246
+      ],
+      "spatial_reference_ids": [
+        48957246
+      ]
+    },
+    {
+      "name": "TSF4 Xavi",
+      "sector": "grau-roig",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Abierto",
+      "geometry_ids": [
+        52174960
+      ],
+      "spatial_reference_ids": [
+        52174960
+      ]
+    },
+    {
+      "name": "Jardí de neu",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Pessons",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Abierto",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Valira 1",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Cerrado",
+      "geometry_ids": [
+        758152302,
+        759097651
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Valira 2",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Abierto",
+      "geometry_ids": [
+        758152304
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Bosc",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Abierto",
+      "geometry_ids": [
+        143428567
+      ],
+      "spatial_reference_ids": [
+        143428567
+      ]
+    },
+    {
+      "name": "Bosquet",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        760779885
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Camí dels Pessons",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Abierto",
+      "geometry_ids": [
+        48957250,
+        759011156
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Clot",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Abierto",
+      "geometry_ids": [
+        143428571
+      ],
+      "spatial_reference_ids": [
+        143428571
+      ]
+    },
+    {
+      "name": "Fugida I",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        758400313
+      ],
+      "spatial_reference_ids": [
+        758400313
+      ]
+    },
+    {
+      "name": "Fugida II",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        759011161
+      ],
+      "spatial_reference_ids": [
+        759011161
+      ]
+    },
+    {
+      "name": "Fugida III",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        1450957137
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "L'Avi",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48957245
+      ],
+      "spatial_reference_ids": [
+        48957245
+      ]
+    },
+    {
+      "name": "Pastora",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143428576
+      ],
+      "spatial_reference_ids": [
+        143428576
+      ]
+    },
+    {
+      "name": "Portella",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143428580
+      ],
+      "spatial_reference_ids": [
+        143428580
+      ]
+    },
+    {
+      "name": "Tobogan",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        758577827
+      ],
+      "spatial_reference_ids": [
+        758577827
+      ]
+    },
+    {
+      "name": "Tortuga",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48957251,
+        758302041,
+        760727076,
+        760727077
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Aigües Tortes",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143323567
+      ],
+      "spatial_reference_ids": [
+        143323567
+      ]
+    },
+    {
+      "name": "Diagonal",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        271448753
+      ],
+      "spatial_reference_ids": [
+        271448753
+      ]
+    },
+    {
+      "name": "Gençana",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48957255
+      ],
+      "spatial_reference_ids": [
+        48957255
+      ]
+    },
+    {
+      "name": "Grandalles",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143428574,
+        759011148,
+        759011150
+      ],
+      "spatial_reference_ids": [
+        759011150
+      ]
+    },
+    {
+      "name": "Grió",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143323571
+      ],
+      "spatial_reference_ids": [
+        143323571
+      ]
+    },
+    {
+      "name": "Menera",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        271448763,
+        760779886
+      ],
+      "spatial_reference_ids": [
+        271448763,
+        760779886
+      ]
+    },
+    {
+      "name": "Montmalús",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        385985375
+      ],
+      "spatial_reference_ids": [
+        385985375
+      ]
+    },
+    {
+      "name": "Moretó",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        271448755,
+        1337941934
+      ],
+      "spatial_reference_ids": [
+        271448755
+      ]
+    },
+    {
+      "name": "Pala central",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        759011149,
+        760776303
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Pala Nova",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Abierto",
+      "geometry_ids": [
+        48957254,
+        759097658
+      ],
+      "spatial_reference_ids": [
+        48957254,
+        759097658
+      ]
+    },
+    {
+      "name": "Perdiu Blanca",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143323573
+      ],
+      "spatial_reference_ids": [
+        143323573
+      ]
+    },
+    {
+      "name": "Pista llarga",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Abierto",
+      "geometry_ids": [
+        143428578
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Serrat Pinós",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143323574
+      ],
+      "spatial_reference_ids": [
+        143323574
+      ]
+    },
+    {
+      "name": "Antenes",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143428564
+      ],
+      "spatial_reference_ids": [
+        143428564
+      ]
+    },
+    {
+      "name": "Granota",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [
+        385985374
+      ],
+      "spatial_reference_ids": [
+        385985374
+      ]
+    },
+    {
+      "name": "Mirador",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [
+        48957253,
+        759011155,
+        760727075
+      ],
+      "spatial_reference_ids": [
+        48957253,
+        759011155,
+        760727075
+      ]
+    },
+    {
+      "name": "Riberal",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143428584
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Tamarro",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143428586
+      ],
+      "spatial_reference_ids": [
+        143428586
+      ]
+    },
+    {
+      "name": "Tub del Bosc",
+      "sector": "grau-roig",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [
+        1479257011
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Tapís Les Abelletes",
+      "sector": "el-pas-de-la-casa",
+      "kind": "lift",
+      "category": "Tapiz",
+      "status": "Abierto",
+      "geometry_ids": [
+        261583307,
+        261583308
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TC10 Els Pioners",
+      "sector": "el-pas-de-la-casa",
+      "kind": "lift",
+      "category": "Telecabina",
+      "status": "Abierto",
+      "geometry_ids": [
+        748996375
+      ],
+      "spatial_reference_ids": [
+        748996375
+      ]
+    },
+    {
+      "name": "TK Les Abelletes",
+      "sector": "el-pas-de-la-casa",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Abierto",
+      "geometry_ids": [
+        758768522
+      ],
+      "spatial_reference_ids": [
+        758768522
+      ]
+    },
+    {
+      "name": "TK Pic Negre",
+      "sector": "el-pas-de-la-casa",
+      "kind": "lift",
+      "category": "Telesquí",
+      "status": "Cerrado",
+      "geometry_ids": [
+        749009669
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TLC Riberal I",
+      "sector": "el-pas-de-la-casa",
+      "kind": "lift",
+      "category": "Telecuerda",
+      "status": "Cerrado",
+      "geometry_ids": [
+        758577832
+      ],
+      "spatial_reference_ids": [
+        758577832
+      ]
+    },
+    {
+      "name": "TLC Riberal II",
+      "sector": "el-pas-de-la-casa",
+      "kind": "lift",
+      "category": "Telecuerda",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "TSD4 Pas de la Casa",
+      "sector": "el-pas-de-la-casa",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Abierto",
+      "geometry_ids": [
+        52174946
+      ],
+      "spatial_reference_ids": [
+        52174946
+      ]
+    },
+    {
+      "name": "TSD6 Font Negre",
+      "sector": "el-pas-de-la-casa",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Abierto",
+      "geometry_ids": [
+        52174950
+      ],
+      "spatial_reference_ids": [
+        52174950
+      ]
+    },
+    {
+      "name": "TSF2 Coll dels Isards",
+      "sector": "el-pas-de-la-casa",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52174965
+      ],
+      "spatial_reference_ids": [
+        52174965
+      ]
+    },
+    {
+      "name": "TSF4 Costa Rodona",
+      "sector": "el-pas-de-la-casa",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52174963
+      ],
+      "spatial_reference_ids": [
+        52174963
+      ]
+    },
+    {
+      "name": "TSF4 Solana",
+      "sector": "el-pas-de-la-casa",
+      "kind": "lift",
+      "category": "Telesilla",
+      "status": "Cerrado",
+      "geometry_ids": [
+        52174944
+      ],
+      "spatial_reference_ids": [
+        52174944
+      ]
+    },
+    {
+      "name": "Abelletes",
+      "sector": "el-pas-de-la-casa",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Abierto",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Escola",
+      "sector": "el-pas-de-la-casa",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Jardí de neu",
+      "sector": "el-pas-de-la-casa",
+      "kind": "run",
+      "category": "Pista Verde",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Fletxa",
+      "sector": "el-pas-de-la-casa",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143736261,
+        758768526
+      ],
+      "spatial_reference_ids": [
+        758768526
+      ]
+    },
+    {
+      "name": "Isards",
+      "sector": "el-pas-de-la-casa",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143736265
+      ],
+      "spatial_reference_ids": [
+        143736265
+      ]
+    },
+    {
+      "name": "Pioners",
+      "sector": "el-pas-de-la-casa",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        758768527
+      ],
+      "spatial_reference_ids": [
+        758768527
+      ]
+    },
+    {
+      "name": "Port",
+      "sector": "el-pas-de-la-casa",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Tubs",
+      "sector": "el-pas-de-la-casa",
+      "kind": "run",
+      "category": "Pista Azul",
+      "status": "Cerrado",
+      "geometry_ids": [
+        271448761,
+        749599552
+      ],
+      "spatial_reference_ids": [
+        271448761,
+        749599552
+      ]
+    },
+    {
+      "name": "Directa I",
+      "sector": "el-pas-de-la-casa",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Abierto",
+      "geometry_ids": [
+        749607403,
+        759294347
+      ],
+      "spatial_reference_ids": [
+        759294347
+      ]
+    },
+    {
+      "name": "Directa II",
+      "sector": "el-pas-de-la-casa",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143736258
+      ],
+      "spatial_reference_ids": [
+        143736258
+      ]
+    },
+    {
+      "name": "Gavatxa",
+      "sector": "el-pas-de-la-casa",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143736262
+      ],
+      "spatial_reference_ids": []
+    },
+    {
+      "name": "Llac",
+      "sector": "el-pas-de-la-casa",
+      "kind": "run",
+      "category": "Pista Roja",
+      "status": "Cerrado",
+      "geometry_ids": [
+        759294346
+      ],
+      "spatial_reference_ids": [
+        759294346
+      ]
+    },
+    {
+      "name": "Estadi Francesc Viladomat",
+      "sector": "el-pas-de-la-casa",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [
+        758397021
+      ],
+      "spatial_reference_ids": [
+        758397021
+      ]
+    },
+    {
+      "name": "FIS",
+      "sector": "el-pas-de-la-casa",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [
+        143736260,
+        758397024
+      ],
+      "spatial_reference_ids": [
+        143736260
+      ]
+    },
+    {
+      "name": "Jordi Anglès",
+      "sector": "el-pas-de-la-casa",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [
+        271448754
+      ],
+      "spatial_reference_ids": [
+        271448754
+      ]
+    },
+    {
+      "name": "Taupes",
+      "sector": "el-pas-de-la-casa",
+      "kind": "run",
+      "category": "Pista Negra",
+      "status": "Cerrado",
+      "geometry_ids": [
+        759889259
+      ],
+      "spatial_reference_ids": []
+    }
+  ]
+}
