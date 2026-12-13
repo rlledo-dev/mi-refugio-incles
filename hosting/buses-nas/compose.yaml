@@ -1,0 +1,23 @@
+services:
+  buses:
+    image: node:22-bookworm-slim
+    command: ["node", "/app/buses-nas/server.mjs"]
+    volumes:
+      - .:/app/buses-nas:ro
+      - ../buses-google/worker.mjs:/app/buses-google/worker.mjs:ro
+      - usage:/data
+    environment:
+      MONTHLY_LIMIT: "1600000"
+    read_only: true
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
+    mem_limit: 160m
+    pids_limit: 50
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8080/healthz').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+volumes:
+  usage:
