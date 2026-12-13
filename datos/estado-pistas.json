@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-13T09:41:00+01:00",
-  "retrieved_at": "2026-12-13T08:45:46.198967+00:00",
+  "source_last_updated": "2026-12-13T11:09:00+01:00",
+  "retrieved_at": "2026-12-13T10:24:44.550469+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -14,7 +14,7 @@
       "total": 73
     },
     "skiable_km": {
-      "open": 30,
+      "open": 28,
       "total": 214
     },
     "snow_depth_cm": {
@@ -51,7 +51,7 @@
         "total": 12
       },
       "runs": {
-        "open": 6,
+        "open": 7,
         "total": 21
       }
     },
@@ -87,7 +87,7 @@
         "total": 15
       },
       "runs": {
-        "open": 6,
+        "open": 5,
         "total": 35
       }
     },
@@ -600,7 +600,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Previsión de apertura"
+      "status": "Abierto"
     },
     {
       "name": "Esparver",
@@ -1342,7 +1342,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Perdiu Blanca",
