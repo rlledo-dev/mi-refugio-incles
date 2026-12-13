@@ -131,7 +131,7 @@ function update(d){
  const legend=el('div','connection-note',snowT("Verde: abierto · Rojo: cerrado · Azul: por carretera · Gris: sin confirmar"));box.append(legend);
  $('updated').textContent=snowT("Fecha del parte indicada por la fuente: ")+dateLabel(d.source_last_updated)+snowT(" · Última consulta registrada: ")+dateLabel(d.retrieved_at)+(fresh?'':snowT(" · Consulta no reciente"));
 }
-async function load(){try{const res=await fetch('./datos/estado-pistas.json?t='+Date.now(),{cache:'no-store'});if(!res.ok)throw Error('HTTP '+res.status);update(await res.json())}catch(e){update({live:false,sectors:[]})}}
+async function load(){const stamp=Date.now();const read=async(url)=>{try{const rs=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(6000)});return rs.ok?await rs.json():null}catch{return null}};const feeds=await Promise.all([read('./datos/estado-pistas.json?t='+stamp),read('https://raw.githubusercontent.com/rlledo-dev/mi-refugio-incles/main/datos/estado-pistas.json')]);const fresh=feeds.filter(p=>p?.live===true&&Array.isArray(p.items)&&Number.isFinite(Date.parse(p.source_last_updated))&&Date.parse(p.source_last_updated)<=Date.now()).sort((a,b)=>Date.parse(b.source_last_updated)-Date.parse(a.source_last_updated))[0];update(fresh||feeds.find(p=>p?.live===false)||{live:false,sectors:[]});}
 $('refresh').addEventListener('click',load);load();setInterval(()=>{if(!document.hidden)load()},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 </script><script>
 (function(){
