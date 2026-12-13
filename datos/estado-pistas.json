@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-12T10:53:00+01:00",
-  "retrieved_at": "2026-12-13T03:22:30.607174+00:00",
+  "source_last_updated": "2026-12-13T08:14:00+01:00",
+  "retrieved_at": "2026-12-13T07:28:46.951598+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -10,11 +10,11 @@
       "total": 140
     },
     "lifts": {
-      "open": 29,
+      "open": 31,
       "total": 73
     },
     "skiable_km": {
-      "open": 43,
+      "open": 42,
       "total": 214
     },
     "snow_depth_cm": {
@@ -59,7 +59,7 @@
       "name": "Soldeu",
       "status": "open",
       "lifts": {
-        "open": 5,
+        "open": 6,
         "total": 17
       },
       "runs": {
@@ -83,7 +83,7 @@
       "name": "Grau Roig",
       "status": "open",
       "lifts": {
-        "open": 8,
+        "open": 9,
         "total": 15
       },
       "runs": {
@@ -726,7 +726,7 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telecuerda",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TLC Gall de Bosc",
@@ -1111,7 +1111,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Valira",
