@@ -1,20 +1,20 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-13T09:09:00+01:00",
-  "retrieved_at": "2026-12-13T08:09:52.872618+00:00",
+  "source_last_updated": "2026-12-13T09:41:00+01:00",
+  "retrieved_at": "2026-12-13T08:45:46.198967+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 27,
+      "open": 22,
       "total": 140
     },
     "lifts": {
-      "open": 28,
+      "open": 25,
       "total": 73
     },
     "skiable_km": {
-      "open": 40,
+      "open": 30,
       "total": 214
     },
     "snow_depth_cm": {
@@ -22,20 +22,20 @@
       "max": 50
     },
     "links": {
-      "open": 6,
+      "open": 4,
       "total": 14
     }
   },
   "sectors": [
     {
       "name": "Encamp",
-      "status": "open",
+      "status": "closed",
       "lifts": {
-        "open": 3,
+        "open": 0,
         "total": 7
       },
       "runs": {
-        "open": 4,
+        "open": 0,
         "total": 16
       }
     },
@@ -87,7 +87,7 @@
         "total": 15
       },
       "runs": {
-        "open": 7,
+        "open": 6,
         "total": 35
       }
     },
@@ -110,14 +110,14 @@
       "sector": "encamp",
       "kind": "lift",
       "category": "Telecabina",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TK Cortals",
       "sector": "encamp",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TK Cortals II",
@@ -152,14 +152,14 @@
       "sector": "encamp",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Cortals I",
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Cortals II",
@@ -194,7 +194,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "La Burna",
@@ -229,7 +229,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Xicoia",
@@ -257,7 +257,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Riu Solanelles",
@@ -600,7 +600,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "Esparver",
@@ -1188,7 +1188,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Bosc",
@@ -1601,7 +1601,7 @@
     {
       "from": "Encamp",
       "to": "Grau Roig",
-      "status": "open"
+      "status": "closed"
     },
     {
       "from": "Encamp",
@@ -1651,7 +1651,7 @@
     {
       "from": "Grau Roig",
       "to": "Encamp",
-      "status": "open"
+      "status": "closed"
     },
     {
       "from": "Grau Roig",
