@@ -1,20 +1,20 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-13T08:31:00+01:00",
-  "retrieved_at": "2026-12-13T08:07:58.681668+00:00",
+  "source_last_updated": "2026-12-13T09:09:00+01:00",
+  "retrieved_at": "2026-12-13T08:09:52.872618+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 28,
+      "open": 27,
       "total": 140
     },
     "lifts": {
-      "open": 31,
+      "open": 28,
       "total": 73
     },
     "skiable_km": {
-      "open": 42,
+      "open": 40,
       "total": 214
     },
     "snow_depth_cm": {
@@ -31,7 +31,7 @@
       "name": "Encamp",
       "status": "open",
       "lifts": {
-        "open": 4,
+        "open": 3,
         "total": 7
       },
       "runs": {
@@ -83,11 +83,11 @@
       "name": "Grau Roig",
       "status": "open",
       "lifts": {
-        "open": 9,
+        "open": 7,
         "total": 15
       },
       "runs": {
-        "open": 8,
+        "open": 7,
         "total": 35
       }
     },
@@ -138,7 +138,7 @@
       "sector": "encamp",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TSF4 Colibrí",
@@ -1097,7 +1097,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TK Pessons",
@@ -1118,7 +1118,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TSD4 Cubil",
@@ -1181,7 +1181,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Valira 2",
