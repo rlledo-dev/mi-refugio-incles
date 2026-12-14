@@ -822,9 +822,33 @@
       },
       "properties": {
         "name": "Burger Brothers - Canillo",
-        "description": "",
+        "description": "Recomendado por el anfitrión. Smash burgers.",
         "category": "Restaurante",
-        "subcategory": "Hamburguesería"
+        "subcategory": "Hamburguesería",
+        "locality": "Canillo",
+        "address": "Av. Sant Joan de Caselles",
+        "website": "https://burgerbrothersandorra.com/es/restaurants/",
+        "googleMaps": "https://maps.app.goo.gl/9qzyFHVRJT9F31RU7"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.650976,
+          42.580346
+        ]
+      },
+      "properties": {
+        "name": "Burger Brothers - El Tarter",
+        "description": "Recomendado por el anfitrión. Smash burgers.",
+        "category": "Restaurante",
+        "subcategory": "Hamburguesería",
+        "locality": "El Tarter",
+        "address": "Edifici L’Om",
+        "website": "https://burgerbrothersandorra.com/es/restaurants/",
+        "googleMaps": "https://maps.app.goo.gl/wNY6PUhipuZstV429"
       }
     },
     {
