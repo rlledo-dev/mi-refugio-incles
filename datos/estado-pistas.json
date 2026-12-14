@@ -1,12 +1,12 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-14T11:09:00+01:00",
-  "retrieved_at": "2026-12-14T14:07:11.774706+00:00",
+  "source_last_updated": "2026-12-14T15:56:00+01:00",
+  "retrieved_at": "2026-12-14T15:15:46.403403+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 24,
+      "open": 25,
       "total": 140
     },
     "lifts": {
@@ -14,7 +14,7 @@
       "total": 73
     },
     "skiable_km": {
-      "open": 30,
+      "open": 31,
       "total": 214
     },
     "snow_depth_cm": {
@@ -59,7 +59,7 @@
         "total": 12
       },
       "runs": {
-        "open": 7,
+        "open": 8,
         "total": 21
       }
     },
@@ -580,7 +580,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Teixó",
