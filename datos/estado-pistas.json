@@ -1,20 +1,20 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-14T08:18:00+01:00",
-  "retrieved_at": "2026-12-14T07:19:40.117071+00:00",
+  "source_last_updated": "2026-12-14T09:08:00+01:00",
+  "retrieved_at": "2026-12-14T08:13:54.799995+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 27,
+      "open": 25,
       "total": 140
     },
     "lifts": {
-      "open": 27,
+      "open": 25,
       "total": 73
     },
     "skiable_km": {
-      "open": 37,
+      "open": 33,
       "total": 214
     },
     "snow_depth_cm": {
@@ -22,20 +22,20 @@
       "max": 50
     },
     "links": {
-      "open": 6,
+      "open": 4,
       "total": 14
     }
   },
   "sectors": [
     {
       "name": "Encamp",
-      "status": "open",
+      "status": "closed",
       "lifts": {
-        "open": 1,
+        "open": 0,
         "total": 7
       },
       "runs": {
-        "open": 1,
+        "open": 0,
         "total": 16
       }
     },
@@ -91,11 +91,11 @@
       "name": "Grau Roig",
       "status": "open",
       "lifts": {
-        "open": 8,
+        "open": 7,
         "total": 15
       },
       "runs": {
-        "open": 8,
+        "open": 7,
         "total": 35
       }
     },
@@ -160,7 +160,7 @@
       "sector": "encamp",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Cortals I",
@@ -265,7 +265,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Riu Solanelles",
@@ -1161,7 +1161,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TSF4 Xavi",
@@ -1252,7 +1252,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Pastora",
@@ -1609,7 +1609,7 @@
     {
       "from": "Encamp",
       "to": "Grau Roig",
-      "status": "open"
+      "status": "closed"
     },
     {
       "from": "Encamp",
@@ -1659,7 +1659,7 @@
     {
       "from": "Grau Roig",
       "to": "Encamp",
-      "status": "open"
+      "status": "closed"
     },
     {
       "from": "Grau Roig",
