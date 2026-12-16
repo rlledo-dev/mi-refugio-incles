@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-16T08:09:00+01:00",
-  "retrieved_at": "2026-12-16T07:20:50.387116+00:00",
+  "source_last_updated": "2026-12-16T08:57:00+01:00",
+  "retrieved_at": "2026-12-16T08:21:02.709825+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -10,7 +10,7 @@
       "total": 140
     },
     "lifts": {
-      "open": 28,
+      "open": 29,
       "total": 73
     },
     "skiable_km": {
@@ -67,7 +67,7 @@
       "name": "Soldeu",
       "status": "open",
       "lifts": {
-        "open": 7,
+        "open": 8,
         "total": 17
       },
       "runs": {
@@ -699,7 +699,7 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Escola",
@@ -727,14 +727,14 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telecuerda",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TLC Espiolets",
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telecuerda",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TLC Gall de Bosc",
