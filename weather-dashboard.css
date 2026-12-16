@@ -60,3 +60,39 @@
 .rw-refugemark{position:absolute;left:8px;right:8px;border-top:2px solid #c46b25;color:#92440c;z-index:2;pointer-events:none;text-align:right;font-size:11px;font-weight:750;line-height:1.2}
 .rw-refugemark span{position:absolute;right:0;bottom:3px;background:#fff3e4;padding:2px 5px;border-radius:4px;white-space:nowrap;box-shadow:0 0 2px #fff}
 .rw-snowline.rw-snowline-near-refuge{text-align:left;padding-top:2px;z-index:3}
+
+/* Eight-day forecast: horizontally scrollable matrix, fixed metric labels. */
+.rw-forecast-head{display:flex;align-items:baseline;gap:11px;flex-wrap:wrap;color:#426477;font-size:12px}
+.rw-total{font-size:30px;letter-spacing:-.04em;color:#17678e}
+.rw-snowchart{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin:12px 0 16px}
+.rw-chart-day{min-width:0;display:grid;grid-template-rows:auto 76px auto auto;gap:2px;justify-items:center;align-items:end;border:1px solid transparent;background:transparent;color:#193849;border-radius:8px;padding:4px 1px;font:inherit;cursor:pointer}
+.rw-chart-day b{font-size:11px;white-space:nowrap;letter-spacing:-.02em}
+.rw-chart-day span{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rw-chart-day small{font-size:10px;color:#426477}
+.rw-chart-track{height:76px;width:100%;display:flex;align-items:end;justify-content:center}
+.rw-chart-track i{display:block;width:75%;border-radius:4px 4px 1px 1px;background:#a5cde5;min-height:0}
+.rw-chart-day.rw-visible-day{background:#e8f4fa;border-color:#cfe4ef}
+.rw-chart-day.rw-visible-day i{background:#247caf}
+.rw-table-head{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:6px;align-items:center;margin-bottom:8px;text-align:center}
+.rw-table-head h3{margin:0;font-size:15px}
+.rw-table-head small{font-size:11px;color:#426477}
+.rw-nav{font:inherit;font-size:23px;line-height:1;height:36px;border:1px solid #dce8ed;background:#f4f8fa;border-radius:9px;color:#17678e;cursor:pointer}
+.rw-nav:disabled{opacity:.35;cursor:default}
+.rw-table-scroll{width:100%;max-width:100%;min-width:0;overflow:auto;overscroll-behavior-inline:contain;contain:inline-size;scrollbar-width:thin;border:1px solid #dce8ed;border-radius:10px;position:relative}
+.rw-forecast-table{border-collapse:separate;border-spacing:0;table-layout:fixed;width:max-content;font-size:12px;line-height:1.2;color:#193849}
+.rw-label-col{width:104px}
+.rw-data-col{width:clamp(38px,10vw,76px)}
+.rw-forecast-table th,.rw-forecast-table td{padding:7px 3px;text-align:center;border-bottom:1px solid #e3edf1;vertical-align:middle}
+.rw-forecast-table th.rw-rowlabel{position:sticky;left:0;z-index:2;background:#f2f7fa;box-shadow:1px 0 #dce8ed;text-align:left;padding:7px 5px;width:104px;font-size:11px;font-weight:650;overflow-wrap:anywhere}
+.rw-datehead{background:#e3eff5;border-left:1px solid #c6dce7;font-size:11px;font-weight:750;white-space:normal}
+.rw-phase{font-size:10px;font-weight:600;background:#f6fafc}
+.rw-day-start{border-left:1px solid #c6dce7}
+.rw-forecast-table tbody tr:nth-child(even) td{background:#f7fafb}
+.rw-cell{display:block;padding:4px 1px;border-radius:4px;font-size:11px;font-weight:650;white-space:nowrap}
+.rw-cold{background:#dcecf9;color:#245c89}.rw-warm{background:#faebd3;color:#93621e}
+.rw-heavy{background:#267bad;color:white}.rw-light-snow{background:#d5eafa;color:#225b80}.rw-gust{color:#aa3e2e}
+.rw-weather-symbol{font-size:20px;line-height:1.1}
+.rw-wind{display:grid;justify-items:center;gap:1px;font-size:11px}.rw-wind-arrow{display:inline-block;font-size:16px;line-height:1;color:#477b96}
+.rw-line-cell{font-size:10px;line-height:1.25;overflow-wrap:anywhere;display:block}
+.rw-scroll-note{margin-top:7px;text-align:center}
+@media(max-width:480px){.rw-label-col,.rw-forecast-table th.rw-rowlabel{width:81px}.rw-forecast-table th.rw-rowlabel{font-size:10px;padding:6px 4px}.rw-forecast-table td{padding:6px 2px}.rw-data-col{width:clamp(37px,9vw,45px)}.rw-chart-day b{font-size:10px}.rw-snowchart{gap:1px}.rw-weather-symbol{font-size:18px}}
