@@ -1,12 +1,12 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-15T11:54:00+01:00",
-  "retrieved_at": "2026-12-16T01:02:10.248888+00:00",
+  "source_last_updated": "2026-12-16T08:09:00+01:00",
+  "retrieved_at": "2026-12-16T07:20:50.387116+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 25,
+      "open": 26,
       "total": 140
     },
     "lifts": {
@@ -14,7 +14,7 @@
       "total": 73
     },
     "skiable_km": {
-      "open": 31,
+      "open": 33,
       "total": 214
     },
     "snow_depth_cm": {
@@ -95,7 +95,7 @@
         "total": 15
       },
       "runs": {
-        "open": 6,
+        "open": 7,
         "total": 35
       }
     },
@@ -1336,7 +1336,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Pala central",
