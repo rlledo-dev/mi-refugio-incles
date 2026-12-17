@@ -1,0 +1,21 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Mi Refugio · prueba de tráfico</title>
+<style>*{box-sizing:border-box}body{margin:0 auto;max-width:780px;padding:1rem;background:#edf3f7;color:#152940;font:16px system-ui}article{background:white;border-radius:20px;padding:1rem;margin:1rem 0}svg{width:100%;height:auto;border-radius:12px;background:#d9e7ed}button,select{font:inherit;padding:.45em;border-radius:8px}button[aria-pressed=true]{background:#145a82;color:white}li{margin:.4em 0}#route{stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:11}</style>
+<h1>Tráfico y carreteras</h1><label>Idioma <select id="lang"><option>es</option><option>en</option><option>fr</option><option>ca</option></select></label>
+<p id="notice"></p>
+<article><h2 id="camera"></h2><svg viewBox="0 0 640 215" role="img" aria-labelledby="camera"><path fill="#7695a7" d="M0 130L130 36 215 107 325 14 460 114 570 30 640 110V215H0Z"/><path fill="#f3f6f7" d="M0 168Q310 118 640 154V215H0Z"/><path fill="#546575" d="M180 215L322 139H352L505 215Z"/><path stroke="#eee9c4" stroke-width="4" stroke-dasharray="9 7" d="M343 146L345 215"/></svg></article>
+<article><h2 id="map"></h2><button id="traffic" type="button"></button> <button id="snow" type="button"></button>
+<svg viewBox="0 0 640 210" role="img" aria-labelledby="map"><path id="route" d="M54 162L171 130 260 155 350 80 452 113 575 50"/><circle cx="451" cy="113" r="13" fill="#192d43" stroke="white" stroke-width="3"/><text x="468" y="106" fill="#192d43">Incles</text></svg><p id="legend" aria-live="polite"></p></article>
+<article><h2 id="times"></h2><ul><li id="west"></li><li id="east"></li></ul></article>
+<script>
+const labels={
+es:['Tráfico y carreteras','Prueba con datos ficticios. No es información en directo.','Cámara de Incles · ilustración','Mapa esquemático','Mapa tráfico','Mapa nieve','Ejemplo: circulación lenta','Ejemplo: aviso de nieve','Tiempos de ejemplo','España → Km 0: 20 min','Francia → Km 0: 45 min'],
+en:['Traffic and roads','Mock data only. This is not live information.','Incles camera · illustration','Schematic map','Traffic map','Snow map','Example: slow traffic','Example: snow alert','Sample journey times','Spain → Km 0: 20 min','France → Km 0: 45 min'],
+fr:['Trafic et routes','Données fictives, non actualisées en direct.','Caméra d’Incles · illustration','Carte schématique','Carte du trafic','Carte de la neige','Exemple : circulation ralentie','Exemple : alerte neige','Exemples de temps de trajet','Espagne → Km 0 : 20 min','France → Km 0 : 45 min'],
+ca:['Trànsit i carreteres','Dades fictícies. No és informació en directe.','Càmera d’Incles · il·lustració','Mapa esquemàtic','Mapa trànsit','Mapa neu','Exemple: circulació lenta','Exemple: avís de neu','Temps de mostra','Espanya → Km 0: 20 min','França → Km 0: 45 min']};
+const e=id=>document.getElementById(id);let mode='traffic';
+function render(){const l=labels[e('lang').value]||labels.es;document.documentElement.lang=e('lang').value;document.querySelector('h1').textContent=l[0];
+['notice','camera','map','traffic','snow','legend','times','west','east'].forEach((id,i)=>e(id).textContent=l[i<5?i+1:i===5?(mode==='traffic'?6:7):i+2]);
+for(const id of ['traffic','snow'])e(id).setAttribute('aria-pressed',mode===id);
+e('route').setAttribute('stroke',mode==='traffic'?'#d38508':'#326dad');}
+for(const id of ['traffic','snow'])e(id).onclick=()=>{mode=id;render()};e('lang').onchange=render;render();
+</script></html>
