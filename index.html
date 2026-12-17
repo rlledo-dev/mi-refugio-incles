@@ -143,9 +143,10 @@ html[lang=en] .arrival-step summary::after{content:'View photo'}html[lang=en] .a
 @media(prefers-reduced-motion:reduce){.dock::before,.dock::after,.dock :is(button,a),.dock svg{transition:none}}
 
 .tile-title[data-i18n="tile.6"]{font-size:.82em;letter-spacing:-.025em;white-space:nowrap}
-.tile.photo-clear{position:relative;overflow:hidden;background:#102b3e;color:#fff;padding:0!important;justify-content:flex-end}
-.tile.photo-clear::before{content:"";position:absolute;inset:0;background-image:var(--tile-photo);background-position:var(--tile-focus,center);background-size:cover;background-repeat:no-repeat}
-.tile.photo-clear .tile-caption{position:relative;z-index:1;min-height:38%;width:100%;padding:7px 10px 8px;display:flex;flex-direction:column;justify-content:center;color:#fff;background:linear-gradient(135deg,rgba(13,35,48,.42),rgba(13,35,48,.22));-webkit-backdrop-filter:blur(12px) saturate(145%);backdrop-filter:blur(12px) saturate(145%);border-top:1px solid rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.10);text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.tile.photo-clear{position:relative;overflow:hidden;background:#102b3e;color:#fff;padding:0!important;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(112px,1fr) auto;justify-content:stretch;align-items:stretch}
+body.tv-mode .tile.photo-clear{grid-template-rows:minmax(95px,1fr) auto}
+.tile.photo-clear::before{content:"";display:block;grid-row:1;background-image:var(--tile-photo);background-position:var(--tile-focus,center);background-size:cover;background-repeat:no-repeat}
+.tile.photo-clear .tile-caption{grid-row:2;min-width:0;width:100%;padding:7px 10px 8px;display:flex;flex-direction:column;justify-content:center;color:#fff;background:#102b3e;border-top:1px solid #28485e}
 .tile.photo-clear .tile-label{display:flex;align-items:center;gap:7px}
 .tile.photo-clear .tile-icon{font-size:23px;margin:0;flex:none}
 .tile.photo-clear .refuge-graphic-icon{width:24px;height:24px}
@@ -176,7 +177,7 @@ window.RefugeI18n={multilingualEnabled,locale:()=>({es:"es-ES",en:"en-GB",fr:"fr
 <button type="button" data-dock-panel="explore" data-i18n-label="search" aria-label="Buscar en la guía" title="Buscar" onclick="openGuideSearch()"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.4 4.4"/></svg></button>
 <button type="button" data-dock-panel="stay" data-i18n-label="stay" aria-label="Mi estancia" title="Mi estancia" onclick="show('stay')"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v2M7.5 10v7M16.5 10v7"/></svg></button>
 <a id="refugeHostContact" href="mailto:mi.refugio.incles@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
-<span class="refuge-version" aria-label="Versión de la aplicación">v1.4.43</span></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="./wifi-qr.js"></script><script>
+<span class="refuge-version" aria-label="Versión de la aplicación">v1.4.44</span></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="./wifi-qr.js"></script><script>
 let refugeLiveHostPhone='';
 function refugeContactLabel(){return refugeLiveHostPhone?'WhatsApp':'Email'}
 function refugeContactHref(message=''){return refugeLiveHostPhone?'https://wa.me/'+refugeLiveHostPhone+(message?'?text='+encodeURIComponent(message):''):'mailto:mi.refugio.incles@gmail.com'+(message?'?subject='+encodeURIComponent('Mi Refugio en Incles')+'&body='+encodeURIComponent(message):'')}
