@@ -202,6 +202,8 @@ function winterIncident(p){
  const cat=normalizedTraffic(p.category);
  const title=normalizedTraffic([p.title,p.message,p.description].filter(v=>typeof v==='string').join(' '));
  if(/\b(?:sense|sin|without|sans) (?:neu|nieve|snow|neige|gel|hielo|ice|verglas)\b|\bno hay (?:nieve|hielo)\b|\b(?:aixecament|fin de|fi de|fin d['’]alerte|alert lifted)\b/.test(title))return false;
+ if(/^color de la neu (?:verd[ae]?|groc|groga|vermell[ae]?|roig|roja|negre|negra)$/.test(cat))return true;
+ if((!cat||/^(?:incidenc(?:ia|ies)|avis(?:os)?|general|carreteres|transit)$/.test(cat))&&/^fase (?:groga|vermella|roja|negra)\s*[-:–]?\s*(?:cg|cs)\s*-?\s*\d+\b/.test(title))return true;
  return /^(?:(?:dispositiu de |avis de )?(?:nevades|neu)(?: i gel)?|(?:aviso de )?(?:nieve|nevadas)(?: y hielo)?|gel|hielo|verglas|snow(?: and ice)?|ice|neige(?: et verglas)?|equipaments? especials|equipament(?:s)? hivernal(?:s)?|equipamientos? invernales?|winter equipment|equipements? hivernaux?|equipement hivernal)$/.test(cat)
   ||/\b(?:nevades?|nevadas?|nevant|nevando|neige|enneige(?:e|es|s)?|snow(?:fall|ing|covered)?|neu|nieve|verglas|gel a la calcada|placas? de hielo|hielo en (?:la )?(?:calzada|carretera)|ice on (?:the )?road|equipaments? especials|equipaments? hivernals?|equipamientos? invernales?|winter equipment|equipements? hivernaux?|equipement hivernal|neumatics? d['’]hivern|neumaticos? de invierno|winter (?:tires|tyres)|pneus? hiver|(?:cadenes|cadenas|chaines)(?: (?:de nieve|de neu|a neige))? (?:o|ou|or) |snow chains)\b/.test(title);
 }
