@@ -194,6 +194,18 @@ function requiresChains(point){
  return /\b(?:(?:cadenes|cadenas|chaines)(?: (?:de nieve|de neu|a neige))? (?:son |sont )?(?:obligatori(?:as|es)|obligatoires)|(?:l[’']us de )?(?:cadenes|cadenas) (?:es|son) obligatori(?:o|a)?|(?:es )?obligatori(?:o|a)? (?:l[’']us|el uso|portar|llev(?:ar|er)) (?:de )?(?:cadenes|cadenas)|(?:snow |tire |tyre )?chains (?:are )?required|(?:required|mandatory) (?:snow )?chains|obligation (?:de (?:poser|mettre|porter) )?(?:de |des )?chaines)\b/.test(text);
 }
 const chainIcon='<svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" style="position:absolute;right:-5px;bottom:-4px;box-sizing:border-box;padding:2px;border-radius:4px;background:#1f2937;color:white"><path d="M10 13.5l4-4M7.8 15.7l-1 .9a2.8 2.8 0 0 1-4-4l4.3-4.3a2.8 2.8 0 0 1 4 0M16.2 8.3l1-.9a2.8 2.8 0 0 1 4 4l-4.3 4.3a2.8 2.8 0 0 1-4 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const winterLabels={
+ es:'Nieve, hielo o equipamiento invernal',en:'Snow, ice or winter equipment',
+ fr:'Neige, verglas ou équipement hivernal',ca:'Neu, gel o equipament hivernal'};
+const normalizedTraffic=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+function winterIncident(p){
+ const cat=normalizedTraffic(p.category);
+ const title=normalizedTraffic([p.title,p.message,p.description].filter(v=>typeof v==='string').join(' '));
+ if(/\b(?:sense|sin|without|sans) (?:neu|nieve|snow|neige|gel|hielo|ice|verglas)\b|\bno hay (?:nieve|hielo)\b|\b(?:aixecament|fin de|fi de|fin d['’]alerte|alert lifted)\b/.test(title))return false;
+ return /^(?:(?:dispositiu de |avis de )?(?:nevades|neu)(?: i gel)?|(?:aviso de )?(?:nieve|nevadas)(?: y hielo)?|gel|hielo|verglas|snow(?: and ice)?|ice|neige(?: et verglas)?|equipaments? especials|equipament(?:s)? hivernal(?:s)?|equipamientos? invernales?|winter equipment|equipements? hivernaux?|equipement hivernal)$/.test(cat)
+  ||/\b(?:nevades?|nevadas?|nevant|nevando|neige|enneige(?:e|es|s)?|snow(?:fall|ing|covered)?|neu|nieve|verglas|gel a la calcada|placas? de hielo|hielo en (?:la )?(?:calzada|carretera)|ice on (?:the )?road|equipaments? especials|equipaments? hivernals?|equipamientos? invernales?|winter equipment|equipements? hivernaux?|equipement hivernal|neumatics? d['’]hivern|neumaticos? de invierno|winter (?:tires|tyres)|pneus? hiver|(?:cadenes|cadenas|chaines)(?: (?:de nieve|de neu|a neige))? (?:o|ou|or) |snow chains)\b/.test(title);
+}
+const snowIcon='<svg aria-hidden="true" focusable="false" width="21" height="21" viewBox="0 0 24 24" style="position:absolute;right:-6px;bottom:-6px;box-sizing:border-box;padding:2px;border-radius:4px;background:#075a90;color:white"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4 .8-1-4M20 14l-4-.8 1 4M4 14l4-.8-1 4M20 10l-4 .8 1-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function renderPilotSnapshot(el,lang,snapshot){
  if(!el.isConnected||snapshot?.v!==1||!Array.isArray(snapshot.incidents)||snapshot.incidents.length>60)return;
  const t=snapshotCopy[lang];
@@ -216,6 +228,10 @@ function renderPilotSnapshot(el,lang,snapshot){
   const count=add(document.createDocumentFragment(),'strong','⚠ '+t[2]+' ('+points.length+')');
   const legend=document.createElement('p');legend.className='traffic-note';legend.style.margin='10px 0 4px';legend.append(count);
   mapFrame.after(legend);
+  const keys=document.createElement('p');keys.className='traffic-note';
+  const inline=icon=>icon.replace(/position:absolute;right:[^;]+;bottom:[^;]+;/,'vertical-align:-4px;margin-inline:3px;');
+  keys.innerHTML=inline(snowIcon)+' '+winterLabels[lang]+' &nbsp; '+inline(chainIcon)+' '+chainLabels[lang];
+  legend.append(keys);
   const list=document.createElement('details');add(list,'summary',t[2]+' ('+points.length+')');
   const ul=add(list,'ul','');
   const visibleBounds=[[42.58060437357728,1.6607585617258758]];
@@ -223,18 +239,20 @@ function renderPilotSnapshot(el,lang,snapshot){
   for(const group of groups.values()){
     const p=group[0]; const point=[p.lat,p.lng];
     const chains=group.some(requiresChains);
+    const winter=group.some(winterIncident);
+    const typeLabel=chains?chainLabels[lang]:winter?winterLabels[lang]:'';
     const important=group.some(x=>x.important)||chains;
     const number=++nr;let marker=null;
     if(incidentMap&&window.L){
       const pop=document.createElement('ul');
       for(const row of group)add(pop,'li',row.category+': '+row.title);
-      const color=important?'#a33700':'#59398a';
-      const pin=L.divIcon({className:'traffic-incident-pin',html:'<span aria-hidden="true" style="box-sizing:border-box;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:'+color+';color:#fff;font:bold 15px sans-serif;box-shadow:0 2px 6px #0008">'+number+'</span>'+(chains?chainIcon:''),iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-15]});
-      marker=L.marker(point,{icon:pin,alt:t[2]+' '+number+(chains?' · '+chainLabels[lang]:''),title:t[2]+' '+number+(chains?' · '+chainLabels[lang]:''),riseOnHover:true,zIndexOffset:important?750:500}).addTo(incidentMap).bindPopup(pop);
+      const color=chains?'#a33700':winter?'#075a90':important?'#a33700':'#59398a';
+      const pin=L.divIcon({className:'traffic-incident-pin',html:'<span aria-hidden="true" style="box-sizing:border-box;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:'+color+';color:#fff;font:bold 15px sans-serif;box-shadow:0 2px 6px #0008">'+number+'</span>'+(chains?chainIcon:winter?snowIcon:''),iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-15]});
+      marker=L.marker(point,{icon:pin,alt:t[2]+' '+number+(typeLabel?' · '+typeLabel:''),title:t[2]+' '+number+(typeLabel?' · '+typeLabel:''),riseOnHover:true,zIndexOffset:important?750:500}).addTo(incidentMap).bindPopup(pop);
       visibleBounds.push(point);
     }
     for(const row of group){
-      const value=number+' · '+row.category+': '+row.title+(requiresChains(row)?' · '+chainLabels[lang]:'');
+      const value=number+' · '+row.category+': '+row.title+(requiresChains(row)?' · '+chainLabels[lang]:winterIncident(row)?' · '+winterLabels[lang]:'');
       const item=add(ul,'li',marker?'':value);
       if(marker){const button=add(item,'button',value);button.type='button';button.className='link traffic-link';button.addEventListener('click',()=>{if(map===incidentMap){incidentMap.panTo(point);marker.openPopup();}});}
     }
