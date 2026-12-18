@@ -180,6 +180,45 @@ const pilotCopy={
  en:['Private preview','Official camera image · Mobilitat','Private preview · Journey times remain approximate.'],
  fr:['Aperçu privé','Image officielle de la caméra · Mobilitat','Aperçu privé · Les temps affichés restent indicatifs.'],
  ca:['Vista de prova privada','Imatge oficial de la càmera · Mobilitat','Vista de prova · Els temps mostrats continuen sent orientatius.']};
+const snapshotCopy={
+ es:['Captura de Mobilitat','no es en directo','Incidencias en el mapa','Frontera española → Soldeu','Referencia para Incles · no es un tiempo hasta el apartamento','Datos del trayecto'],
+ en:['Mobilitat snapshot','not live','Incidents on the map','Spanish border → Soldeu','Reference for Incles · not a time to the apartment','Journey data'],
+ fr:['Relevé de Mobilitat','pas en direct','Incidents sur la carte','Frontière espagnole → Soldeu','Repère pour Incles · pas un temps jusqu’au logement','Données du trajet'],
+ ca:['Captura de Mobilitat','no és en directe','Incidències al mapa','Frontera espanyola → Soldeu','Referència per a Incles · no és un temps fins a l’apartament','Dades del trajecte']};
+function renderPilotSnapshot(el,lang,snapshot){
+ if(!el.isConnected||snapshot?.v!==1||!Array.isArray(snapshot.incidents)||snapshot.incidents.length>60)return;
+ const t=snapshotCopy[lang];
+ const format=x=>{const d=new Date(x);return Number.isFinite(d.getTime()) ? new Intl.DateTimeFormat(lang,{timeZone:'Europe/Andorra',dateStyle:'short',timeStyle:'short'}).format(d):'';};
+ const captured=format(snapshot.capturedAt);if(!captured)return;
+ const label=document.createElement('p');label.className='traffic-note';
+ label.textContent=t[0]+': '+captured+' · '+t[1];
+ const mapFrame=el.querySelector('.traffic-andorra-map');mapFrame.before(label);
+ const add=(parent,tag,value)=>{const part=document.createElement(tag);part.textContent=value;parent.append(part);return part};
+ const validPoint=p=>typeof p?.title==='string'&&typeof p.category==='string'&&Number.isFinite(p.lat)&&p.lat>42.39&&p.lat<42.68&&Number.isFinite(p.lng)&&p.lng>1.37&&p.lng<1.82;
+ const points=snapshot.incidents.filter(validPoint);
+ if(points.length){
+  const list=document.createElement('details');add(list,'summary',t[2]+' ('+points.length+')');
+  const ul=add(list,'ul','');
+  for(const p of points){
+    const value=p.category+': '+p.title;
+    add(ul,'li',value);
+    if(map&&window.L){
+      const pop=document.createElement('span');pop.textContent=value;
+      L.circleMarker([p.lat,p.lng],{radius:6,color:'#fff',weight:2,fillColor:p.important?'#c45316':'#835cc6',fillOpacity:1}).addTo(map).bindPopup(pop);
+    }
+  }
+  mapFrame.after(list);
+ }
+ const journey=snapshot.journey;
+ const updated=format(journey?.sourceAt);
+ if(Number.isInteger(journey?.mins)&&journey.mins>0&&journey.mins<240&&updated){
+  const section=el.querySelectorAll('.traffic-card')[2];
+  const box=document.createElement('div');box.className='traffic-option';
+  add(box,'strong',t[3]);add(box,'b',journey.mins+' min');
+  add(box,'span',t[4]);add(box,'small',t[5]+': '+updated+' · '+t[1]);
+  section.querySelector('h3').after(box);
+ }
+}
 function render(root,lang=window.RefugeI18n.language,pilot=null){
   const t=copy[lang]||copy.es; lang=copy[lang]?lang:'es'; const u=ui[lang]; dispose();
   const el=document.createElement('section');el.className='refuge-traffic';el.lang=lang;el.dataset.pilotState=pilot?(pilot.camera?'camera':'test'):'off';el.setAttribute('data-i18n-fixed','');
@@ -206,7 +245,9 @@ function render(root,lang=window.RefugeI18n.language,pilot=null){
       if(official)live.src=official.href;
     }
   }
-  root.replaceChildren(el);mountMap(el,u);const select=el.querySelector('select');select.value=lang;select.addEventListener('change',()=>{render(root,select.value,pilot);root.querySelector('select').focus()});
+  root.replaceChildren(el);mountMap(el,u);
+  if(pilot?.readSnapshot)pilot.readSnapshot().then(data=>renderPilotSnapshot(el,lang,data)).catch(()=>{});
+  const select=el.querySelector('select');select.value=lang;select.addEventListener('change',()=>{render(root,select.value,pilot);root.querySelector('select').focus()});
 }
 window.RefugeTraffic={render};
 })();
