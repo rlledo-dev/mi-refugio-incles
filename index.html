@@ -440,10 +440,10 @@ function refugeRememberToken(token,expiresAt){if(refugeStandalone())try{localSto
 const REFUGE_OFFLINE_DB='refuge-private-v1';
 function refugeOfflineDb(){return new Promise((resolve,reject)=>{const req=indexedDB.open(REFUGE_OFFLINE_DB,1);req.onupgradeneeded=()=>req.result.createObjectStore('bookings');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 async function refugeOfflineKey(token){const raw=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('refuge-offline-v1:'+token));return crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['encrypt','decrypt'])}
-async function refugeOfflineStore(token,data){if(!validateRefugeGuest(data)||!crypto?.subtle||!('indexedDB'in window))return;const key=await refugeOfflineKey(token),iv=crypto.getRandomValues(new Uint8Array(12));const payload=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify({...data,guest:{...data.guest,hostWhatsApp:undefined}})));const db=await refugeOfflineDb();try{await new Promise((resolve,reject)=>{const tx=db.transaction('bookings','readwrite');tx.objectStore('bookings').put({iv:Array.from(iv),payload:Array.from(new Uint8Array(payload)),expiresAt:data.expiresAt},token);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}finally{db.close()}}
+async function refugeOfflineStore(token,data){if(!validateRefugeGuest(data)||!crypto?.subtle||!('indexedDB'in window))return;const key=await refugeOfflineKey(token),iv=crypto.getRandomValues(new Uint8Array(12));const payload=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify({...data,guest:{...data.guest,hostWhatsApp:undefined,trafficPilot:undefined}})));const db=await refugeOfflineDb();try{await new Promise((resolve,reject)=>{const tx=db.transaction('bookings','readwrite');tx.objectStore('bookings').put({iv:Array.from(iv),payload:Array.from(new Uint8Array(payload)),expiresAt:data.expiresAt},token);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}finally{db.close()}}
 async function refugeOfflineDelete(token){if(!('indexedDB'in window))return;const db=await refugeOfflineDb();try{await new Promise((resolve,reject)=>{const tx=db.transaction('bookings','readwrite');tx.objectStore('bookings').delete(token);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}finally{db.close()}}
 async function refugeOfflineLoad(token){if(!crypto?.subtle||!('indexedDB'in window))return null;const db=await refugeOfflineDb();let entry;try{entry=await new Promise((resolve,reject)=>{const tx=db.transaction('bookings','readonly');const req=tx.objectStore('bookings').get(token);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}finally{db.close()}if(!entry)return null;if(!Number.isFinite(entry.expiresAt)||Date.now()>=entry.expiresAt){await refugeOfflineDelete(token);return null}try{const key=await refugeOfflineKey(token);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(entry.iv)},key,new Uint8Array(entry.payload));const data=JSON.parse(new TextDecoder().decode(plain));return validateRefugeGuest(data)&&Date.now()<data.expiresAt?data:null}catch(_){await refugeOfflineDelete(token);return null}}
-function refugeApplyOffline(data){clearTimeout(refugeExpiryTimer);refugeGuest=data.guest;refugePaymentDataFresh=false;refugeUpdateContact();renderRefugeWelcome();renderRefugeWifi();renderRefugeStay();renderRefugeExtras();refreshVisibleSkiLocker();setRefugeConnectionStatus('Sin conexión: mostrando la última copia guardada de tu reserva. Puede contener datos desactualizados.');refugeExpiryTimer=setTimeout(()=>{clearRefugeGuest();refreshVisibleSkiLocker()},Math.min(data.expiresAt-Date.now(),2147483647))}
+function refugeApplyOffline(data){clearTimeout(refugeExpiryTimer);refugeGuest=data.guest;refugePaymentDataFresh=false;refugeRefreshTrafficPilot();refugeUpdateContact();renderRefugeWelcome();renderRefugeWifi();renderRefugeStay();renderRefugeExtras();refreshVisibleSkiLocker();setRefugeConnectionStatus('Sin conexión: mostrando la última copia guardada de tu reserva. Puede contener datos desactualizados.');refugeExpiryTimer=setTimeout(()=>{clearRefugeGuest();refreshVisibleSkiLocker()},Math.min(data.expiresAt-Date.now(),2147483647))}
 function formatRefugeDate(s){const a=String(s||'').split('-');if(a.length!==3)return s;if(RefugeI18n.language==='en')return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(s+'T00:00:00Z'));return a[2]+'/'+a[1]+'/'+a[0]}
 function setRefugeConnectionStatus(message){
  document.querySelectorAll('.refuge-connection-status').forEach(n=>n.remove());
@@ -458,7 +458,7 @@ function setRefugeConnectionStatus(message){
  }
 }
 function clearRefugeGuest(){
- clearTimeout(refugeExpiryTimer);refugeGuest=null;refugePaymentDataFresh=false;refugeUpdateContact();renderRefugeWelcome();renderRefugeWifi();renderRefugeStay();renderRefugeExtras();
+ clearTimeout(refugeExpiryTimer);refugeGuest=null;refugePaymentDataFresh=false;refugeRefreshTrafficPilot();refugeUpdateContact();renderRefugeWelcome();renderRefugeWifi();renderRefugeStay();renderRefugeExtras();
  document.querySelectorAll('.ski-private').forEach(n=>n.remove());
  closeLockerPass();
 }
@@ -529,7 +529,7 @@ async function loadRefugeGuest(){
   const remaining=validateRefugeGuest(data)?data.expiresAt-data.serverNow-(performance.now()-started):0;
   if(!document.hidden&&remaining>0){
    clearTimeout(refugeExpiryTimer);
-   refugeRememberToken(token,data.expiresAt);refugeGuest=data.guest;refugePaymentDataFresh=true;refugeUpdateContact(data.guest.hostWhatsApp);setRefugeConnectionStatus('');refugeOfflineStore(token,data).catch(()=>{});renderRefugeWelcome();renderRefugeWifi();renderRefugeStay();renderRefugeExtras();
+   refugeRememberToken(token,data.expiresAt);refugeGuest=data.guest;refugePaymentDataFresh=true;refugeRefreshTrafficPilot();refugeUpdateContact(data.guest.hostWhatsApp);setRefugeConnectionStatus('');refugeOfflineStore(token,data).catch(()=>{});renderRefugeWelcome();renderRefugeWifi();renderRefugeStay();renderRefugeExtras();
    refreshVisibleSkiLocker();
    if(document.getElementById('lockerPass')?.open)renderLockerPass();
    refugeExpiryTimer=setTimeout(()=>{clearRefugeGuest();refreshVisibleSkiLocker()},Math.min(remaining,2147483647));
@@ -1168,7 +1168,17 @@ for(const [category,subcategory] of subcategories){
 guideSearchServices.forEach(s=>{if(!s.name)return;add(s.name,'Cerca de ti · '+(s.category||''),[s.name,s.category,s.subcategory,s.town,s.description].join(' '),async()=>{await servicesView();const field=document.querySelector('#detailContent input[aria-label="Buscar en Cerca de ti"]');if(field){field.value=s.name;field.dispatchEvent(new Event('input',{bubbles:true}));guideScrollTarget('detailContent')}})});
 if(!matches.length){root.textContent=guideSearchLoading&&guideSearchRestaurants.length===0&&guideSearchServices.length===0?'Sin resultados por ahora. Los lugares se cargarán si hay conexión.':'No encuentro resultados para esa búsqueda.';return}matches.slice(0,24).forEach(m=>{const b=document.createElement('button');b.type='button';const title=document.createElement('strong');title.textContent=m.label;const context=document.createElement('small');context.textContent=m.where;b.append(title,context);b.onclick=()=>guideOpenResult(m.action);root.append(b)})}
 document.getElementById('guideSearchInput').addEventListener('input',guideRenderResults);
-function detail(i){if(i===10){show('detail');window.RefugeTraffic.render(document.getElementById('detailContent'));return}if(i===9){mountainRecipesView();return}if(i===8){pistesView();return}if(i===0){apartmentView();return}if(i===2){skiLockerView();return}if(i===7){servicesView();return}if(i===6){activitiesView();return}if(i===5){weatherView();return}if(i===4){camerasView();return}if(i===3){restaurantView();return}if(i===1){busView();return}const x=items[i];document.getElementById('detailContent').innerHTML='<h2>'+x[0]+' '+x[1]+'</h2><div class="card">'+x[4]+'</div>'+(x[5]?'<a class="link" target="_blank" rel="noopener noreferrer" href="'+x[5]+'">'+x[6]+' ↗</a>':'')+'<p class="note">Algunos apartados están pendientes de completar y verificar.</p>';show('detail')}
+function refugeRefreshTrafficPilot(){
+ const root=document.getElementById('detailContent');
+ const card=root?.querySelector('.refuge-traffic');
+ if(!card)return;
+ const pilot=refugeTrafficPilot(), state=pilot?(pilot.camera?'camera':'test'):'off';
+ if(card.dataset.pilotState!==state)window.RefugeTraffic.render(root,card.lang,pilot);
+}
+function refugeTrafficPilot(){
+ return refugePaymentDataFresh && refugeGuest && refugeGuest.trafficPilot && typeof refugeGuest.trafficPilot.camera==='boolean' ? {camera:refugeGuest.trafficPilot.camera} : null;
+}
+function detail(i){if(i===10){show('detail');window.RefugeTraffic.render(document.getElementById('detailContent'),undefined,refugeTrafficPilot());return}if(i===9){mountainRecipesView();return}if(i===8){pistesView();return}if(i===0){apartmentView();return}if(i===2){skiLockerView();return}if(i===7){servicesView();return}if(i===6){activitiesView();return}if(i===5){weatherView();return}if(i===4){camerasView();return}if(i===3){restaurantView();return}if(i===1){busView();return}const x=items[i];document.getElementById('detailContent').innerHTML='<h2>'+x[0]+' '+x[1]+'</h2><div class="card">'+x[4]+'</div>'+(x[5]?'<a class="link" target="_blank" rel="noopener noreferrer" href="'+x[5]+'">'+x[6]+' ↗</a>':'')+'<p class="note">Algunos apartados están pendientes de completar y verificar.</p>';show('detail')}
 (function(){
   var tv=new URLSearchParams(location.search).get('modo')==='tv';
   if(!tv)return;
@@ -1274,7 +1284,7 @@ for(const target of document.querySelectorAll('#home .hero')){
   else if(detail.querySelector('#busHomeMap'))busView();
   else if(detail.querySelector('.camera-grid'))camerasView();
   else if(detail.querySelector('.refuge-weather'))weatherView();
-  else if(detail.querySelector('.refuge-traffic'))window.RefugeTraffic.render(document.getElementById('detailContent'));
+  else if(detail.querySelector('.refuge-traffic'))window.RefugeTraffic.render(document.getElementById('detailContent'),undefined,refugeTrafficPilot());
  });
  target.prepend(select);selectors.push(select);
 }
