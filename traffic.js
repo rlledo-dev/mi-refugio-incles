@@ -148,6 +148,7 @@ const ui={
  fr:['Vue d’ensemble de l’Andorre','Fond de carte · sans couche de trafic ni de neige en direct','Caméra indisponible dans le guide','Trajets officiels','Consulter Mobilitat','Frontière espagnole','Frontière française','Pas de données en direct','Carte indisponible ; utilisez le lien officiel.'],
  ca:['Vista general d’Andorra','Mapa base · sense capa de trànsit o neu en directe','Càmera no disponible dins de la guia','Trajectes oficials','Consulta Mobilitat','Frontera espanyola','Frontera francesa','Sense dades en directe','Mapa no disponible; consulta l’enllaç oficial.']
 };
+const simulatedCamera={es:'Imagen simulada · No es en directo',en:'Simulated image · Not live',fr:'Image simulée · Pas en direct',ca:'Imatge simulada · No és en directe'};
 let map=null,observer=null;
 function dispose(){
  if(observer){observer.disconnect();observer=null}
@@ -175,7 +176,7 @@ function render(root,lang=window.RefugeI18n.language){
   const row=(label,value,note)=>'<div class="traffic-route"><div><strong>'+label+'</strong><small>'+note+'</small></div><b>'+value+'</b></div>';
   const routeOption=(title,distance,time,cost)=>'<div class="traffic-option"><strong>'+title+'</strong><b>'+time+' min</b><span>'+distance+' km · '+cost+'</span></div>';
   el.innerHTML='<header class="traffic-header"><h2>🚗 '+t.heading+'</h2><label><span class="traffic-sr">'+t.language+'</span><select class="traffic-language" aria-label="'+t.language+'"><option value="es">ES</option><option value="en">EN</option><option value="fr">FR</option><option value="ca">CA</option></select></label></header>'
-   +'<div class="card traffic-card"><h3>'+t.incles+'</h3><p class="traffic-note">'+u[2]+'</p><a class="link traffic-link" href="https://imgs.mobilitat.ad/prod/Incles.gif" target="_blank" rel="noopener noreferrer">'+t.inclesLink+' ↗</a></div>'
+   +'<div class="card traffic-card"><h3>'+t.incles+'</h3><figure style="margin:8px 0 12px"><figcaption style="margin-bottom:6px;padding:6px 9px;border-radius:8px;background:#fff0d0;color:#563c08;font-weight:700;font-size:.92em">'+simulatedCamera[lang]+'</figcaption><img src="./imagenes/actividades/camara-incles-simulada.svg?v=1" alt="" width="680" height="236" style="display:block;width:100%;height:auto;border-radius:12px"></figure><a class="link traffic-link" href="https://imgs.mobilitat.ad/prod/Incles.gif" target="_blank" rel="noopener noreferrer">'+t.inclesLink+' ↗</a></div>'
    +'<div class="card traffic-card"><h3>'+u[0]+'</h3><p class="traffic-note">'+u[1]+'</p><div class="traffic-andorra-map" aria-label="'+u[0]+'" style="height:clamp(240px,50vh,420px);border:1px solid #d6e5e8;border-radius:12px;overflow:hidden;margin:10px 0"></div>'+link('',t.live)+'</div>'
    +'<div class="card traffic-card"><h3>'+t.journey+'</h3><p class="traffic-note">'+u[3]+'</p>'
    +row(u[4+1]+' → Km 0','—',u[7])+row(u[6]+' → Km 0','—',u[7])+row('Km 0 → El Tarter','—',u[7])+row('Km 0 → Soldeu','—',u[7])+'<p class="traffic-note">'+t.routeText+'</p>'+link('temps-recorregut',u[4])+'</div>'
