@@ -142,21 +142,48 @@ const copy={
   }
 };
 for(const [lang,t] of Object.entries(copy))window.RefugeI18n.register(lang,{'tile.10':t.tile,'sub.10':t.sub});
+const ui={
+ es:['Vista general de Andorra','Mapa base · sin capa de tráfico o nieve en directo','Cámara no disponible dentro de la guía','Trayectos oficiales','Consultar en Mobilitat','Frontera española','Frontera francesa','Sin dato en directo','Mapa no disponible; consulta el enlace oficial.'],
+ en:['Andorra overview','Base map · no live traffic or snow layer','Camera unavailable inside the guide','Official journeys','Check Mobilitat','Spanish border','French border','No live data','Map unavailable; use the official link.'],
+ fr:['Vue d’ensemble de l’Andorre','Fond de carte · sans couche de trafic ni de neige en direct','Caméra indisponible dans le guide','Trajets officiels','Consulter Mobilitat','Frontière espagnole','Frontière française','Pas de données en direct','Carte indisponible ; utilisez le lien officiel.'],
+ ca:['Vista general d’Andorra','Mapa base · sense capa de trànsit o neu en directe','Càmera no disponible dins de la guia','Trajectes oficials','Consulta Mobilitat','Frontera espanyola','Frontera francesa','Sense dades en directe','Mapa no disponible; consulta l’enllaç oficial.']
+};
+let map=null,observer=null;
+function dispose(){
+ if(observer){observer.disconnect();observer=null}
+ if(map){map.remove();map=null}
+}
+function mountMap(el,u){
+ const target=el.querySelector('.traffic-andorra-map');
+ if(!target||!window.L){if(target) target.textContent=u[8];return;}
+ try{
+  map=L.map(target,{scrollWheelZoom:false}).setView([42.548,1.58],10);
+  const layer=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',maxZoom:19,referrerPolicy:'strict-origin-when-cross-origin'});
+  layer.addTo(map);
+  L.circleMarker([42.58060437357728,1.6607585617258758],{radius:8,color:'#fff',weight:2,fillColor:'#145c75',fillOpacity:1}).addTo(map).bindPopup('Mi Refugio en Incles');
+  const current=map;
+  observer=new MutationObserver(()=>{if(!target.isConnected&&map===current)dispose();});
+  observer.observe(el.parentElement,{childList:true});
+  if(window.requestAnimationFrame)requestAnimationFrame(()=>{if(map===current)current.invalidateSize()});
+ }catch(_){dispose();target.textContent=u[8];}
+}
 const base='https://www.mobilitat.ad/';
 function render(root,lang=window.RefugeI18n.language){
-  const t=copy[lang]||copy.es; lang=copy[lang]?lang:'es';
+  const t=copy[lang]||copy.es; lang=copy[lang]?lang:'es'; const u=ui[lang]; dispose();
   const el=document.createElement('section');el.className='refuge-traffic';el.lang=lang;el.setAttribute('data-i18n-fixed','');
   const link=(path,label)=>'<a class="link traffic-link" href="'+base+path+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';
   const row=(label,value,note)=>'<div class="traffic-route"><div><strong>'+label+'</strong><small>'+note+'</small></div><b>'+value+'</b></div>';
   const routeOption=(title,distance,time,cost)=>'<div class="traffic-option"><strong>'+title+'</strong><b>'+time+' min</b><span>'+distance+' km · '+cost+'</span></div>';
   el.innerHTML='<header class="traffic-header"><h2>🚗 '+t.heading+'</h2><label><span class="traffic-sr">'+t.language+'</span><select class="traffic-language" aria-label="'+t.language+'"><option value="es">ES</option><option value="en">EN</option><option value="fr">FR</option><option value="ca">CA</option></select></label></header>'
-   +'<p class="traffic-notice">'+t.notice+'</p><div class="card traffic-card"><h3>'+t.incles+'</h3><a class="link traffic-link" href="https://imgs.mobilitat.ad/prod/Incles.gif" target="_blank" rel="noopener noreferrer">'+t.inclesLink+' ↗</a>'+'</div><div class="card traffic-card"><h3>'+t.mapHeading+'</h3><p>'+t.mapText+'</p>'+link('',t.live)+'</div><div class="card traffic-card"><h3>'+t.journey+'</h3>'
-   +row('🇪🇸 '+t.esIn,'—',t.pending)+row('🇪🇸 '+t.esOut,'—',t.pending)+row('🇫🇷 '+t.frIn,'19 min',t.ref)+row('🇫🇷 '+t.frOut,'—',t.pending)+'<p class="traffic-note">'+t.routeText+'</p>'+link('temps-recorregut',t.journey+' · Mobilitat')+'</div>'
+   +'<div class="card traffic-card"><h3>'+t.incles+'</h3><p class="traffic-note">'+u[2]+'</p><a class="link traffic-link" href="https://imgs.mobilitat.ad/prod/Incles.gif" target="_blank" rel="noopener noreferrer">'+t.inclesLink+' ↗</a></div>'
+   +'<div class="card traffic-card"><h3>'+u[0]+'</h3><p class="traffic-note">'+u[1]+'</p><div class="traffic-andorra-map" aria-label="'+u[0]+'" style="height:clamp(240px,50vh,420px);border:1px solid #d6e5e8;border-radius:12px;overflow:hidden;margin:10px 0"></div>'+link('',t.live)+'</div>'
+   +'<div class="card traffic-card"><h3>'+t.journey+'</h3><p class="traffic-note">'+u[3]+'</p>'
+   +row(u[4+1]+' → Km 0','—',u[7])+row(u[6]+' → Km 0','—',u[7])+row('Km 0 → El Tarter','—',u[7])+row('Km 0 → Soldeu','—',u[7])+'<p class="traffic-note">'+t.routeText+'</p>'+link('temps-recorregut',u[4])+'</div>'
    +'<div class="card traffic-card"><h3>'+t.access+'</h3><div class="traffic-options">'+routeOption(t.tunnel,lang==='en'?'13.6':'13,6',19,t.toll)+routeOption(t.port,lang==='en'?'20.8':'20,8',34,t.free)+'</div><p class="traffic-note">'+t.reference+'</p></div>'
    +'<div class="card traffic-card"><h3>'+t.incidents+'</h3><p>'+t.incText+'</p>'+link('totes-incidencies',t.incLink)+'</div>'
    +'<div class="card traffic-card"><h3>'+t.cams+'</h3><p>'+t.camText+'</p>'+link('totes-les-cameres',t.camLink)+'</div>'
    +'<div class="card traffic-card"><h3>'+t.forecast+'</h3><p>'+t.forecastText+'</p>'+link('previsions',t.forecast)+'</div><p class="traffic-note">'+t.source+'</p>';
-  root.replaceChildren(el);const select=el.querySelector('select');select.value=lang;select.addEventListener('change',()=>{render(root,select.value);root.querySelector('select').focus()});
+  root.replaceChildren(el);mountMap(el,u);const select=el.querySelector('select');select.value=lang;select.addEventListener('change',()=>{render(root,select.value);root.querySelector('select').focus()});
 }
 window.RefugeTraffic={render};
 })();
