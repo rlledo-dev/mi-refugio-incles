@@ -186,6 +186,14 @@ const snapshotCopy={
  en:['Mobilitat snapshot','not live','Incidents on the map','Spanish border → Soldeu','Approximate · Mobilitat data to Soldeu, not to the apartment','Journey data'],
  fr:['Relevé de Mobilitat','pas en direct','Incidents sur la carte','Frontière espagnole → Soldeu','Indicatif · donnée Mobilitat jusqu’à Soldeu, pas jusqu’au logement','Données du trajet'],
  ca:['Captura de Mobilitat','no és en directe','Incidències al mapa','Frontera espanyola → Soldeu','Orientatiu · dada de Mobilitat fins a Soldeu, no fins a l’apartament','Dades del trajecte']};
+const chainLabels={es:'Cadenas obligatorias',en:'Snow chains required',fr:'Chaînes obligatoires',ca:'Cadenes obligatòries'};
+function requiresChains(point){
+ const text=(point.category+' '+point.title).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ');
+ if(/\b(?:no|not|non|pas|sense|sin|without|opcionals?|optional|recomanad[ae]s|recomendad[ao]s|recommended|recommend\w*|facultativ\w*|retirada|aixecad[ae]|levantad[ao]|desactivad[ao]|anul\w*|fi de|fin de|ends?)\b/.test(text))return false;
+ if(/\b(?:o|or|ou)\s+(?:neumatics?|neumaticos?|pneus|pneumatics?|winter|tyres?|tires?|rodes?|ruedas?|equipaments?)\b/.test(text))return false;
+ return /\b(?:(?:cadenes|cadenas|chaines)(?: (?:de nieve|de neu|a neige))? (?:son |sont )?(?:obligatori(?:as|es)|obligatoires)|(?:l[’']us de )?(?:cadenes|cadenas) (?:es|son) obligatori(?:o|a)?|(?:es )?obligatori(?:o|a)? (?:l[’']us|el uso|portar|llev(?:ar|er)) (?:de )?(?:cadenes|cadenas)|(?:snow |tire |tyre )?chains (?:are )?required|(?:required|mandatory) (?:snow )?chains|obligation (?:de (?:poser|mettre|porter) )?(?:de |des )?chaines)\b/.test(text);
+}
+const chainIcon='<svg aria-hidden="true" focusable="false" width="17" height="17" viewBox="0 0 24 24" style="position:absolute;right:-5px;bottom:-4px;box-sizing:border-box;padding:2px;border-radius:4px;background:#1f2937;color:white"><path d="M10 13.5l4-4M7.8 15.7l-1 .9a2.8 2.8 0 0 1-4-4l4.3-4.3a2.8 2.8 0 0 1 4 0M16.2 8.3l1-.9a2.8 2.8 0 0 1 4 4l-4.3 4.3a2.8 2.8 0 0 1-4 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 function renderPilotSnapshot(el,lang,snapshot){
  if(!el.isConnected||snapshot?.v!==1||!Array.isArray(snapshot.incidents)||snapshot.incidents.length>60)return;
  const t=snapshotCopy[lang];
@@ -214,18 +222,19 @@ function renderPilotSnapshot(el,lang,snapshot){
   let nr=0;
   for(const group of groups.values()){
     const p=group[0]; const point=[p.lat,p.lng];
-    const important=group.some(x=>x.important);
+    const chains=group.some(requiresChains);
+    const important=group.some(x=>x.important)||chains;
     const number=++nr;let marker=null;
     if(incidentMap&&window.L){
       const pop=document.createElement('ul');
       for(const row of group)add(pop,'li',row.category+': '+row.title);
       const color=important?'#a33700':'#59398a';
-      const pin=L.divIcon({className:'traffic-incident-pin',html:'<span aria-hidden="true" style="box-sizing:border-box;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:'+color+';color:#fff;font:bold 15px sans-serif;box-shadow:0 2px 6px #0008">'+number+'</span>',iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-15]});
-      marker=L.marker(point,{icon:pin,alt:t[2]+' '+number,title:t[2]+' '+number,riseOnHover:true,zIndexOffset:important?750:500}).addTo(incidentMap).bindPopup(pop);
+      const pin=L.divIcon({className:'traffic-incident-pin',html:'<span aria-hidden="true" style="box-sizing:border-box;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:'+color+';color:#fff;font:bold 15px sans-serif;box-shadow:0 2px 6px #0008">'+number+'</span>'+(chains?chainIcon:''),iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-15]});
+      marker=L.marker(point,{icon:pin,alt:t[2]+' '+number+(chains?' · '+chainLabels[lang]:''),title:t[2]+' '+number+(chains?' · '+chainLabels[lang]:''),riseOnHover:true,zIndexOffset:important?750:500}).addTo(incidentMap).bindPopup(pop);
       visibleBounds.push(point);
     }
     for(const row of group){
-      const value=number+' · '+row.category+': '+row.title;
+      const value=number+' · '+row.category+': '+row.title+(requiresChains(row)?' · '+chainLabels[lang]:'');
       const item=add(ul,'li',marker?'':value);
       if(marker){const button=add(item,'button',value);button.type='button';button.className='link traffic-link';button.addEventListener('click',()=>{if(map===incidentMap){incidentMap.panTo(point);marker.openPopup();}});}
     }
