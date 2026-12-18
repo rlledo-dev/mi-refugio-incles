@@ -246,7 +246,18 @@ function render(root,lang=window.RefugeI18n.language,pilot=null){
       const live=new Image();live.alt=labels[1];live.referrerPolicy='no-referrer';live.width=680;live.height=236;live.style.cssText=fallback.style.cssText;
       live.addEventListener('load',()=>{if(fig.isConnected){caption.textContent=labels[1];fallback.replaceWith(live)}},{once:true});
       const official=el.querySelector('figure + a');
-      if(official)live.src=official.href;
+      if(official){
+        const source=new URL(official.href);
+        const refresh=()=>{
+          source.searchParams.set('t',String(Math.floor(Date.now()/120000)*120000));
+          const current=source.href;
+          official.href=current;
+          if(live.src!==current)live.src=current;
+        };
+        refresh();
+        official.addEventListener('click',refresh);
+        official.addEventListener('auxclick',refresh);
+      }
     }
   }
   root.replaceChildren(el);mountMap(el,u);
