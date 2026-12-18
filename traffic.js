@@ -180,11 +180,12 @@ const pilotCopy={
  en:['Private preview','Official camera image · Mobilitat','Private preview · Journey times remain approximate.'],
  fr:['Aperçu privé','Image officielle de la caméra · Mobilitat','Aperçu privé · Les temps affichés restent indicatifs.'],
  ca:['Vista de prova privada','Imatge oficial de la càmera · Mobilitat','Vista de prova · Els temps mostrats continuen sent orientatius.']};
+const travelFlag=(country)=>'<svg aria-hidden="true" focusable="false" width="22" height="15" viewBox="0 0 30 20" style="vertical-align:-2px;border-radius:2px;margin-inline-end:5px">'+(country==='es'?'<path fill="#AA151B" d="M0 0h30v20H0z"/><path fill="#F1BF00" d="M0 5h30v10H0z"/>':'<path fill="#0055A4" d="M0 0h10v20H0z"/><path fill="#fff" d="M10 0h10v20H10z"/><path fill="#EF4135" d="M20 0h10v20H20z"/>')+'</svg>';
 const snapshotCopy={
- es:['Captura de Mobilitat','no es en directo','Incidencias en el mapa','Frontera española → Soldeu','Referencia para Incles · no es un tiempo hasta el apartamento','Datos del trayecto'],
- en:['Mobilitat snapshot','not live','Incidents on the map','Spanish border → Soldeu','Reference for Incles · not a time to the apartment','Journey data'],
- fr:['Relevé de Mobilitat','pas en direct','Incidents sur la carte','Frontière espagnole → Soldeu','Repère pour Incles · pas un temps jusqu’au logement','Données du trajet'],
- ca:['Captura de Mobilitat','no és en directe','Incidències al mapa','Frontera espanyola → Soldeu','Referència per a Incles · no és un temps fins a l’apartament','Dades del trajecte']};
+ es:['Captura de Mobilitat','no es en directo','Incidencias en el mapa','Frontera española → Soldeu','Orientativo · dato de Mobilitat hasta Soldeu, no hasta el apartamento','Datos del trayecto'],
+ en:['Mobilitat snapshot','not live','Incidents on the map','Spanish border → Soldeu','Approximate · Mobilitat data to Soldeu, not to the apartment','Journey data'],
+ fr:['Relevé de Mobilitat','pas en direct','Incidents sur la carte','Frontière espagnole → Soldeu','Indicatif · donnée Mobilitat jusqu’à Soldeu, pas jusqu’au logement','Données du trajet'],
+ ca:['Captura de Mobilitat','no és en directe','Incidències al mapa','Frontera espanyola → Soldeu','Orientatiu · dada de Mobilitat fins a Soldeu, no fins a l’apartament','Dades del trajecte']};
 function renderPilotSnapshot(el,lang,snapshot){
  if(!el.isConnected||snapshot?.v!==1||!Array.isArray(snapshot.incidents)||snapshot.incidents.length>60)return;
  const t=snapshotCopy[lang];
@@ -215,7 +216,7 @@ function renderPilotSnapshot(el,lang,snapshot){
   const section=el.querySelector('.traffic-spain-access');
   if(!section)return;
   section.replaceChildren();
-  add(section,'strong','🇪🇸 '+t[3]);
+  const heading=add(section,'strong','');heading.innerHTML=travelFlag('es');heading.append(document.createTextNode(copy[lang].esIn));
   const box=add(section,'div','');box.className='traffic-option';
   add(box,'b',journey.mins+' min');add(box,'span',t[4]);
   add(box,'small',t[0]+': '+captured+' · '+t[1]);
@@ -233,8 +234,8 @@ function render(root,lang=window.RefugeI18n.language,pilot=null){
    +'<div class="card traffic-card"><h3>'+t.incles+'</h3><figure style="margin:8px 0 12px"><figcaption style="margin-bottom:6px;padding:6px 9px;border-radius:8px;background:#fff0d0;color:#563c08;font-weight:700;font-size:.92em">'+simulatedCamera[lang]+'</figcaption><img src="./imagenes/actividades/camara-incles-simulada.svg?v=1" alt="" width="680" height="236" style="display:block;width:100%;height:auto;border-radius:12px"></figure><a class="link traffic-link" href="https://imgs.mobilitat.ad/prod/Incles.gif" target="_blank" rel="noopener noreferrer">'+t.inclesLink+' ↗</a></div>'
    +'<div class="card traffic-card"><h3>'+u[0]+'</h3><p class="traffic-note">'+u[1]+'</p><div class="traffic-andorra-map" aria-label="'+u[0]+'" style="height:clamp(240px,50vh,420px);border:1px solid #d6e5e8;border-radius:12px;overflow:hidden;margin:10px 0"></div>'+buttons+'</div>'
    +'<div class="card traffic-card"><h3>'+t.journey+'</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px">'
-   +'<section class="traffic-option traffic-spain-access" style="align-content:start">'+(pilot?.readSnapshot?'<strong>🇪🇸 '+snapshotCopy[lang][3]+'</strong><div class="traffic-option"><b>—</b><span>'+snapshotCopy[lang][4]+'</span></div>':'<strong>🇪🇸 '+t.esIn+'</strong><div class="traffic-option"><strong>'+u[5]+'</strong><b>54 min</b><span>'+officialButtons[lang][4]+'</span></div>')+'</section>'
-   +'<section class="traffic-option" style="align-content:start"><strong>🇫🇷 '+t.frIn+'</strong><div class="traffic-options">'+routeOption(t.tunnel,lang==='en'?'13.6':'13,6',19,t.toll)+routeOption(t.port,lang==='en'?'20.8':'20,8',34,t.free)+'</div><p class="traffic-note">'+t.reference+'</p></section>'
+   +'<section class="traffic-option traffic-spain-access" style="align-content:start">'+(pilot?.readSnapshot?'<strong>'+travelFlag('es')+t.esIn+'</strong><div class="traffic-option"><b>—</b><span>'+snapshotCopy[lang][4]+'</span></div>':'<strong>🇪🇸 '+t.esIn+'</strong><div class="traffic-option"><strong>'+u[5]+'</strong><b>54 min</b><span>'+officialButtons[lang][4]+'</span></div>')+'</section>'
+   +'<section class="traffic-option" style="align-content:start"><strong>'+(pilot?.readSnapshot?travelFlag('fr'):'🇫🇷 ')+t.frIn+'</strong><div class="traffic-options">'+routeOption(t.tunnel,lang==='en'?'13.6':'13,6',19,t.toll)+routeOption(t.port,lang==='en'?'20.8':'20,8',34,t.free)+'</div><p class="traffic-note">'+t.reference+'</p></section>'
    +'</div>'+link('temps-recorregut',t.journey+' · Mobilitat')+'</div>'
    +'<p class="traffic-note">'+t.source+'</p>';
   if(pilot){
