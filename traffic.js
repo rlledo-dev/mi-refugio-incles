@@ -198,17 +198,43 @@ function renderPilotSnapshot(el,lang,snapshot){
  const validPoint=p=>typeof p?.title==='string'&&typeof p.category==='string'&&Number.isFinite(p.lat)&&p.lat>42.39&&p.lat<42.68&&Number.isFinite(p.lng)&&p.lng>1.37&&p.lng<1.82;
  const points=snapshot.incidents.filter(validPoint);
  if(points.length){
+  const incidentMap=map;
+  const groups=new Map();
+  for(const p of points){
+    const key=p.lat.toFixed(4)+','+p.lng.toFixed(4);
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(p);
+  }
+  const count=add(document.createDocumentFragment(),'strong','⚠ '+t[2]+' ('+points.length+')');
+  const legend=document.createElement('p');legend.className='traffic-note';legend.style.margin='10px 0 4px';legend.append(count);
+  mapFrame.after(legend);
   const list=document.createElement('details');add(list,'summary',t[2]+' ('+points.length+')');
   const ul=add(list,'ul','');
-  for(const p of points){
-    const value=p.category+': '+p.title;
-    add(ul,'li',value);
-    if(map&&window.L){
-      const pop=document.createElement('span');pop.textContent=value;
-      L.circleMarker([p.lat,p.lng],{radius:6,color:'#fff',weight:2,fillColor:p.important?'#c45316':'#835cc6',fillOpacity:1}).addTo(map).bindPopup(pop);
+  const visibleBounds=[[42.58060437357728,1.6607585617258758]];
+  let nr=0;
+  for(const group of groups.values()){
+    const p=group[0]; const point=[p.lat,p.lng];
+    const important=group.some(x=>x.important);
+    const number=++nr;let marker=null;
+    if(incidentMap&&window.L){
+      const pop=document.createElement('ul');
+      for(const row of group)add(pop,'li',row.category+': '+row.title);
+      const color=important?'#a33700':'#59398a';
+      const pin=L.divIcon({className:'traffic-incident-pin',html:'<span aria-hidden="true" style="box-sizing:border-box;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:'+color+';color:#fff;font:bold 15px sans-serif;box-shadow:0 2px 6px #0008">'+number+'</span>',iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-15]});
+      marker=L.marker(point,{icon:pin,alt:t[2]+' '+number,title:t[2]+' '+number,riseOnHover:true,zIndexOffset:important?750:500}).addTo(incidentMap).bindPopup(pop);
+      visibleBounds.push(point);
+    }
+    for(const row of group){
+      const value=number+' · '+row.category+': '+row.title;
+      const item=add(ul,'li',marker?'':value);
+      if(marker){const button=add(item,'button',value);button.type='button';button.className='link traffic-link';button.addEventListener('click',()=>{if(map===incidentMap){incidentMap.panTo(point);marker.openPopup();}});}
     }
   }
-  mapFrame.after(list);
+  legend.after(list);
+  if(visibleBounds.length>1&&incidentMap===map){
+    incidentMap.invalidateSize();
+    incidentMap.fitBounds(visibleBounds,{padding:[34,38],maxZoom:12});
+  }
  }
  const journey=snapshot.journey;
  const updated=format(journey?.sourceAt);
