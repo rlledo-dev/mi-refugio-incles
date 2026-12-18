@@ -212,11 +212,14 @@ function renderPilotSnapshot(el,lang,snapshot){
  const journey=snapshot.journey;
  const updated=format(journey?.sourceAt);
  if(Number.isInteger(journey?.mins)&&journey.mins>0&&journey.mins<240&&updated){
-  const section=el.querySelectorAll('.traffic-card')[2];
-  const box=document.createElement('div');box.className='traffic-option';
-  add(box,'strong',t[3]);add(box,'b',journey.mins+' min');
-  add(box,'span',t[4]);add(box,'small',t[5]+': '+updated+' · '+t[1]);
-  section.querySelector('h3').after(box);
+  const section=el.querySelector('.traffic-spain-access');
+  if(!section)return;
+  section.replaceChildren();
+  add(section,'strong','🇪🇸 '+t[3]);
+  const box=add(section,'div','');box.className='traffic-option';
+  add(box,'b',journey.mins+' min');add(box,'span',t[4]);
+  add(box,'small',t[0]+': '+captured+' · '+t[1]);
+  if(updated!==captured)add(box,'small',t[5]+': '+updated);
  }
 }
 function render(root,lang=window.RefugeI18n.language,pilot=null){
@@ -230,7 +233,7 @@ function render(root,lang=window.RefugeI18n.language,pilot=null){
    +'<div class="card traffic-card"><h3>'+t.incles+'</h3><figure style="margin:8px 0 12px"><figcaption style="margin-bottom:6px;padding:6px 9px;border-radius:8px;background:#fff0d0;color:#563c08;font-weight:700;font-size:.92em">'+simulatedCamera[lang]+'</figcaption><img src="./imagenes/actividades/camara-incles-simulada.svg?v=1" alt="" width="680" height="236" style="display:block;width:100%;height:auto;border-radius:12px"></figure><a class="link traffic-link" href="https://imgs.mobilitat.ad/prod/Incles.gif" target="_blank" rel="noopener noreferrer">'+t.inclesLink+' ↗</a></div>'
    +'<div class="card traffic-card"><h3>'+u[0]+'</h3><p class="traffic-note">'+u[1]+'</p><div class="traffic-andorra-map" aria-label="'+u[0]+'" style="height:clamp(240px,50vh,420px);border:1px solid #d6e5e8;border-radius:12px;overflow:hidden;margin:10px 0"></div>'+buttons+'</div>'
    +'<div class="card traffic-card"><h3>'+t.journey+'</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px">'
-   +'<section class="traffic-option" style="align-content:start"><strong>🇪🇸 '+t.esIn+'</strong><div class="traffic-option"><strong>'+u[5]+'</strong><b>54 min</b><span>'+officialButtons[lang][4]+'</span></div></section>'
+   +'<section class="traffic-option traffic-spain-access" style="align-content:start">'+(pilot?.readSnapshot?'<strong>🇪🇸 '+snapshotCopy[lang][3]+'</strong><div class="traffic-option"><b>—</b><span>'+snapshotCopy[lang][4]+'</span></div>':'<strong>🇪🇸 '+t.esIn+'</strong><div class="traffic-option"><strong>'+u[5]+'</strong><b>54 min</b><span>'+officialButtons[lang][4]+'</span></div>')+'</section>'
    +'<section class="traffic-option" style="align-content:start"><strong>🇫🇷 '+t.frIn+'</strong><div class="traffic-options">'+routeOption(t.tunnel,lang==='en'?'13.6':'13,6',19,t.toll)+routeOption(t.port,lang==='en'?'20.8':'20,8',34,t.free)+'</div><p class="traffic-note">'+t.reference+'</p></section>'
    +'</div>'+link('temps-recorregut',t.journey+' · Mobilitat')+'</div>'
    +'<p class="traffic-note">'+t.source+'</p>';
