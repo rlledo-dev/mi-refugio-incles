@@ -175,9 +175,14 @@ fr:['Carte du trafic en direct','Consulter les incidents','Caméras officielles'
 ca:['Mapa de trànsit en directe','Consulta les incidències','Càmeres oficials','Previsions de trànsit','Orientatiu · no és una dada en directe']};
 const officialPaths=['','totes-incidencies','totes-les-cameres','previsions'];
 const base='https://www.mobilitat.ad/';
-function render(root,lang=window.RefugeI18n.language){
+const pilotCopy={
+ es:['Vista de prueba privada','Imagen oficial de la cámara · Mobilitat','Vista de prueba · Los tiempos mostrados siguen siendo orientativos.'],
+ en:['Private preview','Official camera image · Mobilitat','Private preview · Journey times remain approximate.'],
+ fr:['Aperçu privé','Image officielle de la caméra · Mobilitat','Aperçu privé · Les temps affichés restent indicatifs.'],
+ ca:['Vista de prova privada','Imatge oficial de la càmera · Mobilitat','Vista de prova · Els temps mostrats continuen sent orientatius.']};
+function render(root,lang=window.RefugeI18n.language,pilot=null){
   const t=copy[lang]||copy.es; lang=copy[lang]?lang:'es'; const u=ui[lang]; dispose();
-  const el=document.createElement('section');el.className='refuge-traffic';el.lang=lang;el.setAttribute('data-i18n-fixed','');
+  const el=document.createElement('section');el.className='refuge-traffic';el.lang=lang;el.dataset.pilotState=pilot?(pilot.camera?'camera':'test'):'off';el.setAttribute('data-i18n-fixed','');
   const link=(path,label)=>'<a class="link traffic-link" href="'+base+path+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';
   const buttons='<div class="traffic-official-links" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px">'+officialPaths.map((path,i)=>'<a class="link traffic-link" style="display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;width:100%;min-height:52px;margin:0;padding:8px;line-height:1.24;overflow-wrap:anywhere" href="'+base+path+'" target="_blank" rel="noopener noreferrer">'+officialButtons[lang][i]+' ↗</a>').join('')+'</div>';
   const row=(label,value,note)=>'<div class="traffic-route"><div><strong>'+label+'</strong><small>'+note+'</small></div><b>'+value+'</b></div>';
@@ -190,7 +195,18 @@ function render(root,lang=window.RefugeI18n.language){
    +'<section class="traffic-option" style="align-content:start"><strong>🇫🇷 '+t.frIn+'</strong><div class="traffic-options">'+routeOption(t.tunnel,lang==='en'?'13.6':'13,6',19,t.toll)+routeOption(t.port,lang==='en'?'20.8':'20,8',34,t.free)+'</div><p class="traffic-note">'+t.reference+'</p></section>'
    +'</div>'+link('temps-recorregut',t.journey+' · Mobilitat')+'</div>'
    +'<p class="traffic-note">'+t.source+'</p>';
-  root.replaceChildren(el);mountMap(el,u);const select=el.querySelector('select');select.value=lang;select.addEventListener('change',()=>{render(root,select.value);root.querySelector('select').focus()});
+  if(pilot){
+    const labels=pilotCopy[lang];
+    const badge=document.createElement('p');badge.className='traffic-note';badge.textContent=labels[2];el.querySelector('header').after(badge);
+    if(pilot.camera===true){
+      const fig=el.querySelector('figure'),fallback=fig.querySelector('img'),caption=fig.querySelector('figcaption');
+      const live=new Image();live.alt=labels[1];live.referrerPolicy='no-referrer';live.width=680;live.height=236;live.style.cssText=fallback.style.cssText;
+      live.addEventListener('load',()=>{if(fig.isConnected){caption.textContent=labels[1];fallback.replaceWith(live)}},{once:true});
+      const official=el.querySelector('figure + a');
+      if(official)live.src=official.href;
+    }
+  }
+  root.replaceChildren(el);mountMap(el,u);const select=el.querySelector('select');select.value=lang;select.addEventListener('change',()=>{render(root,select.value,pilot);root.querySelector('select').focus()});
 }
 window.RefugeTraffic={render};
 })();
