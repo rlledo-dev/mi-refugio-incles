@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-19T09:15:00+01:00",
-  "retrieved_at": "2026-12-19T08:19:53.833166+00:00",
+  "source_last_updated": "2026-12-19T10:04:00+01:00",
+  "retrieved_at": "2026-12-19T09:22:15.154740+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -22,7 +22,7 @@
       "max": 50
     },
     "links": {
-      "open": 4,
+      "open": 6,
       "total": 14
     }
   },
@@ -1609,7 +1609,7 @@
     {
       "from": "Encamp",
       "to": "Grau Roig",
-      "status": "closed"
+      "status": "open"
     },
     {
       "from": "Encamp",
@@ -1659,7 +1659,7 @@
     {
       "from": "Grau Roig",
       "to": "Encamp",
-      "status": "closed"
+      "status": "open"
     },
     {
       "from": "Grau Roig",
