@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-19T11:17:00+01:00",
-  "retrieved_at": "2026-12-19T10:19:31.999085+00:00",
+  "source_last_updated": "2026-12-19T13:21:00+01:00",
+  "retrieved_at": "2026-12-19T12:23:11.056Z",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -55,7 +55,7 @@
       "name": "El Tarter",
       "status": "open",
       "lifts": {
-        "open": 7,
+        "open": 8,
         "total": 12
       },
       "runs": {
@@ -103,7 +103,7 @@
       "name": "Pas de la Casa",
       "status": "open",
       "lifts": {
-        "open": 7,
+        "open": 6,
         "total": 11
       },
       "runs": {
@@ -496,7 +496,7 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSD6 Llosada",
@@ -1462,7 +1462,7 @@
       "sector": "el-pas-de-la-casa",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TSD6 Font Negre",
