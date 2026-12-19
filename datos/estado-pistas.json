@@ -1,20 +1,20 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-19T13:21:00+01:00",
-  "retrieved_at": "2026-12-19T12:23:11.056Z",
+  "source_last_updated": "2026-12-19T15:59:00+01:00",
+  "retrieved_at": "2026-12-19T15:16:39.095975+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 32,
+      "open": 31,
       "total": 140
     },
     "lifts": {
-      "open": 36,
+      "open": 35,
       "total": 73
     },
     "skiable_km": {
-      "open": 40,
+      "open": 39,
       "total": 214
     },
     "snow_depth_cm": {
@@ -31,11 +31,11 @@
       "name": "Encamp",
       "status": "open",
       "lifts": {
-        "open": 4,
+        "open": 3,
         "total": 7
       },
       "runs": {
-        "open": 3,
+        "open": 2,
         "total": 16
       }
     },
@@ -153,7 +153,7 @@
       "sector": "encamp",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TSF4 Enradort",
@@ -195,7 +195,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Enllaç",
