@@ -1,20 +1,20 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-18T14:16:00+01:00",
-  "retrieved_at": "2026-12-18T20:52:10.302186+00:00",
+  "source_last_updated": "2026-12-19T08:22:00+01:00",
+  "retrieved_at": "2026-12-19T07:25:48.893981+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 26,
+      "open": 30,
       "total": 140
     },
     "lifts": {
-      "open": 30,
+      "open": 35,
       "total": 73
     },
     "skiable_km": {
-      "open": 32,
+      "open": 37,
       "total": 214
     },
     "snow_depth_cm": {
@@ -29,13 +29,13 @@
   "sectors": [
     {
       "name": "Encamp",
-      "status": "closed",
+      "status": "open",
       "lifts": {
-        "open": 0,
+        "open": 3,
         "total": 7
       },
       "runs": {
-        "open": 0,
+        "open": 3,
         "total": 16
       }
     },
@@ -91,11 +91,11 @@
       "name": "Grau Roig",
       "status": "open",
       "lifts": {
-        "open": 8,
+        "open": 9,
         "total": 15
       },
       "runs": {
-        "open": 7,
+        "open": 8,
         "total": 35
       }
     },
@@ -103,7 +103,7 @@
       "name": "Pas de la Casa",
       "status": "open",
       "lifts": {
-        "open": 6,
+        "open": 7,
         "total": 11
       },
       "runs": {
@@ -118,14 +118,14 @@
       "sector": "encamp",
       "kind": "lift",
       "category": "Telecabina",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Cortals",
       "sector": "encamp",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Cortals II",
@@ -153,21 +153,21 @@
       "sector": "encamp",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TSF4 Enradort",
       "sector": "encamp",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Cortals I",
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Cortals II",
@@ -195,7 +195,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Enllaç",
@@ -265,7 +265,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Riu Solanelles",
@@ -1091,7 +1091,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Montmalús",
@@ -1252,7 +1252,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Pastora",
@@ -1490,7 +1490,7 @@
       "sector": "el-pas-de-la-casa",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Abelletes",
