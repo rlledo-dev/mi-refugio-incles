@@ -5,6 +5,7 @@ const map=L.map('map').setView([42.55,1.67],12);
   try { if(window.top.location.origin===location.origin)host=window.top; } catch (_) {}
   var params=new URLSearchParams(location.search);
   if(params.get('modo')!=='tv'&&new URLSearchParams(host.location.search).get('modo')!=='tv')return;
+  var gated=params.get('tvGate')==='1'&&window.parent!==window;
   var lang=params.get('lang')||new URLSearchParams(host.location.search).get('lang')||'es';
   var t=({
     es:['Flechas: mover · OK: zoom','Flechas: elegir · OK: confirmar · Atrás: mover','Mover','Acercar','Alejar'],
@@ -27,14 +28,18 @@ const map=L.map('map').setView([42.55,1.67],12);
   var plus=button('+',t[3],function(){map.zoomIn();});
   var minus=button('−',t[4],function(){map.zoomOut();});
   var pan=button(t[2],t[2],leave);
-  var controls=[plus,minus,pan];
+  var exitLabel=({es:'Volver al parte',en:'Back to the report',ca:'Tornar al comunicat',fr:'Retour au bulletin'})[lang]||'Volver al parte';
+  function exitPart(){window.parent.postMessage({type:'refuge-tv-ski-close'},location.origin);}
+  var exitButton=gated?button(exitLabel,exitLabel,exitPart):null;
+  if(exitButton){bar.appendChild(exitButton);exitButton.style.marginTop='8px';}
+  var controls=gated?[plus,minus,pan,exitButton]:[plus,minus,pan];
   function render(){keys.hidden=!active;hint.textContent=t[active?1:0];}
   function focus(el){try{el.focus({preventScroll:true});}catch(_){el.focus();}}
   function ours(){return host.history.state&&host.history.state[stateKey]===marker;}
   function enter(){
     if(active)return;
     map.closePopup();
-    try { var state={};state[stateKey]=marker;host.history.pushState(state,''); } catch (_) {}
+    if(!gated)try { var state={};state[stateKey]=marker;host.history.pushState(state,''); } catch (_) {}
     active=true;render();focus(plus);
   }
   function leave(){
@@ -54,18 +59,22 @@ const map=L.map('map').setView([42.55,1.67],12);
   document.addEventListener('keydown',function(e){
     if(!box.contains(e.target))return;
     var k=e.key, step=steps[k], ok=k==='Enter'||k===' '||k==='Select'||k==='Accept';
-    if(active&&(k==='Escape'||k==='Backspace'||k==='BrowserBack'||k==='GoBack')){
-      stop(e);leave();return;
+    if((active||gated)&&(k==='Escape'||k==='Backspace'||k==='BrowserBack'||k==='GoBack')){
+      stop(e);if(gated)exitPart();else leave();return;
     }
     if(!step&&!ok)return;
     if(!active&&e.target!==box)return;
     stop(e);
     if(!active){if(step)map.panBy(step,{animate:false});else if(!e.repeat)enter();return;}
     var at=controls.indexOf(document.activeElement);
-    if(step)focus(controls[(Math.max(0,at)+(k==='ArrowLeft'||k==='ArrowUp'?2:1))%3]);
+    if(step)focus(controls[(Math.max(0,at)+(k==='ArrowLeft'||k==='ArrowUp'?controls.length-1:1))%controls.length]);
     else if(!e.repeat&&at>=0)controls[at].click();
   },true);
   render();
+  if(gated){
+    window.addEventListener('message',function(e){if(e.origin===location.origin&&e.source===window.parent&&e.data&&e.data.type==='refuge-tv-ski-focus')focus(box);});
+    window.parent.postMessage({type:'refuge-tv-ski-ready'},location.origin);
+  }
 })(map);
 const areaPane=map.createPane('skiAreas');areaPane.style.zIndex='390';areaPane.style.pointerEvents='none';map.createPane('skiUnnamed').style.zIndex='395';L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map);
 const points=[{name:'Mi Refugio en Incles',coords:[42.58060437357728,1.6607585617258758],glyph:'⌂',style:'refuge'},{name:'Ski locker · Sport Calbó Panini',coords:[42.57867400406187,1.6480697721328446],glyph:'🎿',style:'locker'}];for(const p of points){const icon=L.divIcon({className:'map-point '+p.style,html:p.glyph,iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-15]});const label=document.createElement('a');label.textContent=p.name+' · Cómo llegar';label.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p.coords.join(','));label.target='_blank';label.rel='noopener noreferrer';L.marker(p.coords,{icon,title:p.name,alt:p.name,zIndexOffset:1000}).addTo(map).bindPopup(label);}document.getElementById('places').onclick=()=>map.fitBounds(points.map(p=>p.coords),{padding:[42,42],maxZoom:16,animate:false});
