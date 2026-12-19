@@ -93,7 +93,7 @@ if(tvReport){(function tvPartMap(){
  if(new URLSearchParams(root.location.search).get('modo')!=='tv'&&new URLSearchParams(location.search).get('modo')!=='tv')return;
  var iframe=document.querySelector('.map-frame'), button=expandButton;
  var msg=({es:['Entrar al mapa','Volver al parte'],en:['Enter map','Back to the report'],ca:['Entrar al mapa','Tornar al comunicat'],fr:['Ouvrir la carte','Retour au bulletin']})[pageLanguage]||['Entrar al mapa','Volver al parte'];
- var src=new URL(iframe.dataset.mapSrc,location.href);src.searchParams.set('modo','tv');src.searchParams.set('tvGate','1');src.searchParams.set('v','39');
+ var src=new URL(iframe.dataset.mapSrc,location.href);src.searchParams.set('modo','tv');src.searchParams.set('tvGate','1');src.searchParams.set('v','40');
  var anchor=document.createComment('TV: cargar el mapa solo al entrar');iframe.replaceWith(anchor);
  var open=false,marker='part-'+Date.now()+'-'+Math.random(), key='refugeTvSkiPart';
  button.textContent=msg[0];button.style.minHeight='48px';
