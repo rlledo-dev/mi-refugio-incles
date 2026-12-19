@@ -1,12 +1,12 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-19T08:22:00+01:00",
-  "retrieved_at": "2026-12-19T07:25:48.893981+00:00",
+  "source_last_updated": "2026-12-19T09:15:00+01:00",
+  "retrieved_at": "2026-12-19T08:19:53.833166+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 30,
+      "open": 32,
       "total": 140
     },
     "lifts": {
@@ -14,7 +14,7 @@
       "total": 73
     },
     "skiable_km": {
-      "open": 37,
+      "open": 40,
       "total": 214
     },
     "snow_depth_cm": {
@@ -107,7 +107,7 @@
         "total": 11
       },
       "runs": {
-        "open": 3,
+        "open": 5,
         "total": 16
       }
     }
@@ -1532,7 +1532,7 @@
       "sector": "el-pas-de-la-casa",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Port",
@@ -1546,7 +1546,7 @@
       "sector": "el-pas-de-la-casa",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Directa I",
