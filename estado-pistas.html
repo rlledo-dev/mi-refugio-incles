@@ -105,7 +105,12 @@ if(tvReport){(function tvPartMap(){
  anchor.parentNode.insertBefore(preview,anchor);
  document.documentElement.classList.add('refuge-tv-map-report');
  button.dataset.hint=msg[0];preview.querySelector('.refuge-tv-map-stage').appendChild(button);
- function sendDock(){if(root!==window)window.parent.postMessage({type:'refuge-tv-pistes-dock'},location.origin);}
+ var lastReportControl=null;
+ function sendDock(){
+  if(root===window)return;
+  lastReportControl=document.activeElement;
+  window.parent.postMessage({type:'refuge-tv-pistes-dock'},location.origin);
+ }
  if(root!==window){
   var dockButton=document.createElement('button');dockButton.type='button';dockButton.className='refresh refuge-tv-map-dock-link';
   dockButton.textContent=({es:'Ir al menú inferior',en:'Go to bottom menu',ca:'Anar al menú inferior',fr:'Accéder au menu inférieur'})[pageLanguage]||'Ir al menú inferior';
@@ -146,6 +151,11 @@ if(tvReport){(function tvPartMap(){
    try{el.scrollIntoView({block:'center',inline:'nearest',behavior:'auto'});}catch(_){el.scrollIntoView();}
   }
   var index=controls.indexOf(document.activeElement);
+  if(edge==='resume'){
+   if(controls.indexOf(lastReportControl)>=0)focusQuiet(lastReportControl);
+   else{document.body.tabIndex=-1;focusQuiet(document.body);}
+   return;
+  }
   if(edge==='bottom'&&controls.length){go(controls[controls.length-1]);return;}
   if(edge==='top')index=-1;
   if(index<0&&direction>0&&controls.length){go(controls[0]);return;}
@@ -157,7 +167,9 @@ if(tvReport){(function tvPartMap(){
   if(direction>0)sendDock();
  }
  document.addEventListener('keydown',function(e){
-  if(open||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;
+  if(open)return;
+  if(e.key==='ArrowRight'&&root!==window){e.preventDefault();e.stopPropagation();sendDock();return;}
+  if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;
   e.preventDefault();e.stopPropagation();moveReport(e.key==='ArrowDown'?1:-1);
  },true);
  window.addEventListener('message',function(e){
