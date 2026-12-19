@@ -19,7 +19,7 @@ const map=L.map('map').setView([42.55,1.67],12);
   if(map.zoomControl)map.removeControl(map.zoomControl);
   if(map.keyboard)map.keyboard.disable();
   box.tabIndex=0;
-  style.textContent='.refuge-tv-map-bar{position:absolute;z-index:850;left:12px;bottom:30px;max-width:calc(100% - 24px);box-sizing:border-box;padding:10px 12px;border-radius:12px;background:#102d39;color:#fff;font:700 19px/1.35 system-ui}.refuge-tv-map-bar div+div{margin-top:8px}.refuge-tv-map-bar button{min-width:52px;margin:0 10px 0 0;background:#fff;color:#102d39;border:0;border-radius:6px;font:700 21px system-ui}.refuge-tv-map-bar button:focus{outline:3px solid #ffd051;outline-offset:3px}.refuge-tv-ski-map:focus{outline:3px solid #ffd051;outline-offset:-3px}';
+  style.textContent='.refuge-tv-map-bar{position:absolute;z-index:850;left:12px;top:12px;max-width:calc(100% - 24px);box-sizing:border-box;padding:10px 12px;border-radius:12px;background:#102d39;color:#fff;font:700 19px/1.35 system-ui}.refuge-tv-map-bar div+div{margin-top:8px}.refuge-tv-map-bar button{min-width:52px;margin:0 10px 0 0;background:#fff;color:#102d39;border:0;border-radius:6px;font:700 21px system-ui}.refuge-tv-map-bar button:focus{outline:3px solid #ffd051;outline-offset:3px}.refuge-tv-ski-map:focus{outline:3px solid #ffd051;outline-offset:-3px}';
   document.head.appendChild(style);bar.className='refuge-tv-map-bar';hint.setAttribute('aria-live','polite');bar.appendChild(hint);bar.appendChild(keys);box.appendChild(bar);
   function button(label,title,callback){
     var b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-label',title);
