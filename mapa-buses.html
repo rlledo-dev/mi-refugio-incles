@@ -6,6 +6,23 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script>
 const home=[42.58060437357728,1.6607585617258758],map=L.map('map').setView(home,12),info=document.getElementById('info');
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+
+if(new URLSearchParams(location.search).get('tv')==='1' && parent!==window){
+ document.documentElement.classList.add('bus-tv');
+ const css=document.createElement('style');
+ css.textContent='.bus-tv body,.bus-tv main.map-embedded{margin:0!important;padding:0!important;min-height:0!important;width:100%!important;height:100vh!important;max-width:none!important;overflow:hidden!important;background:#112732}.bus-tv main.map-embedded header,.bus-tv main.map-embedded nav,.bus-tv main.map-embedded footer{display:none!important}.bus-tv #map{height:100vh!important;max-height:none!important;margin:0!important;border:0!important;border-radius:0!important}.bus-tv .route-etas{position:absolute!important;z-index:1100;right:14px;bottom:15px;max-width:65vw;padding:0!important}.bus-tv .route-eta small,.bus-tv .moving-wave{display:none!important}.bus-tv .route-eta{padding:7px 10px!important}.bus-tv .leaflet-control-zoom{display:none!important}';
+ document.head.append(css);if(map.keyboard)map.keyboard.disable();
+ const ready=()=>parent.postMessage({type:'refuge-tv-bus-ready'},location.origin);
+ addEventListener('message',e=>{
+  if(e.origin!==location.origin||e.source!==parent||!e.data||e.data.type!=='refuge-tv-bus')return;
+  const c=e.data.command,v=e.data.value;
+  if(c==='hello'){map.invalidateSize({animate:false,pan:false});ready();}
+  else if(c==='resize')map.invalidateSize({animate:false,pan:false});
+  else if(c==='zoom'&&(v===-1||v===1))map.setZoom(map.getZoom()+v,{animate:false});
+  else if(c==='pan'&&Array.isArray(v)&&v.length===2&&Number.isInteger(v[0])&&Number.isInteger(v[1])&&Math.abs(v[0])+Math.abs(v[1])===1)map.panBy([v[0]*80,v[1]*80],{animate:false});
+ });
+ requestAnimationFrame(()=>{map.invalidateSize({animate:false,pan:false});ready();});
+}
 const skiLocker=[42.57867400406187,1.6480697721328446];
 const mapPoints=[{name:'Mi Refugio en Incles',coords:home,glyph:'⌂',style:'refuge'},{name:'Ski locker · Sport Calbó Panini',coords:skiLocker,glyph:'🎿',style:'locker'}];
 for(const p of mapPoints){const pulse='<svg class="poi-wave" viewBox="0 0 68 68" aria-hidden="true" focusable="false"><circle cx="34" cy="34" r="18.2" fill="none" stroke="#fff" stroke-width="4"/><circle cx="34" cy="34" r="18.2" fill="none" stroke="currentColor" stroke-width="2.1"/><circle class="moving-wave" cx="34" cy="34" r="17" fill="none" stroke="currentColor" stroke-width="2.8"><animate attributeName="r" values="17;31" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".9;.72;0" keyTimes="0;.56;1" dur="2.6s" repeatCount="indefinite"/></circle><circle class="moving-wave" cx="34" cy="34" r="17" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0"><animate attributeName="r" values="17;31" begin="1.3s" dur="2.6s" repeatCount="indefinite"/><animate attributeName="opacity" values=".65;.48;0" keyTimes="0;.56;1" begin="1.3s" dur="2.6s" repeatCount="indefinite"/></circle></svg>';const icon=L.divIcon({className:'map-point '+p.style,html:pulse+'<span class="poi-glyph">'+p.glyph+'</span>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-15]});const label=document.createElement('a');label.textContent=p.name+' · Cómo llegar';label.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(p.coords.join(','));label.target='_blank';label.rel='noopener noreferrer';L.marker(p.coords,{icon,title:p.name,alt:p.name,zIndexOffset:1000}).addTo(map).bindPopup(label);}
