@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-20T13:31:00+01:00",
-  "retrieved_at": "2026-12-20T12:33:39.543171+00:00",
+  "source_last_updated": "2026-12-20T13:35:00+01:00",
+  "retrieved_at": "2026-12-20T13:21:24.399320+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -10,7 +10,7 @@
       "total": 140
     },
     "lifts": {
-      "open": 39,
+      "open": 40,
       "total": 73
     },
     "skiable_km": {
@@ -91,7 +91,7 @@
       "name": "Grau Roig",
       "status": "open",
       "lifts": {
-        "open": 8,
+        "open": 9,
         "total": 15
       },
       "runs": {
@@ -1133,7 +1133,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSD4 Les Antenes",
