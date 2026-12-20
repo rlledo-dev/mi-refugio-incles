@@ -1,25 +1,25 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-19T15:59:00+01:00",
-  "retrieved_at": "2026-12-19T19:19:37.898754+00:00",
+  "source_last_updated": "2026-12-20T08:19:00+01:00",
+  "retrieved_at": "2026-12-20T07:20:31.094493+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 31,
+      "open": 32,
       "total": 140
     },
     "lifts": {
-      "open": 35,
+      "open": 37,
       "total": 73
     },
     "skiable_km": {
-      "open": 39,
+      "open": 40,
       "total": 214
     },
     "snow_depth_cm": {
       "min": 6,
-      "max": 50
+      "max": 60
     },
     "links": {
       "open": 6,
@@ -31,11 +31,11 @@
       "name": "Encamp",
       "status": "open",
       "lifts": {
-        "open": 3,
+        "open": 4,
         "total": 7
       },
       "runs": {
-        "open": 2,
+        "open": 3,
         "total": 16
       }
     },
@@ -103,7 +103,7 @@
       "name": "Pas de la Casa",
       "status": "open",
       "lifts": {
-        "open": 6,
+        "open": 7,
         "total": 11
       },
       "runs": {
@@ -153,7 +153,7 @@
       "sector": "encamp",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Enradort",
@@ -195,7 +195,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Enllaç",
@@ -1462,7 +1462,7 @@
       "sector": "el-pas-de-la-casa",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSD6 Font Negre",
