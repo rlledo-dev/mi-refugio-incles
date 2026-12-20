@@ -278,46 +278,15 @@ function renderPilotSnapshot(el,lang,snapshot){
   if(updated!==captured)add(box,'small',t[5]+': '+updated);
  }
 }
-function render(root,lang=window.RefugeI18n.language,pilot=null){
+function render(root,lang=window.RefugeI18n.language,access=null){
   const t=copy[lang]||copy.es; lang=copy[lang]?lang:'es'; const u=ui[lang]; dispose();
-  const el=document.createElement('section');el.className='refuge-traffic';el.lang=lang;el.dataset.pilotState=pilot?(pilot.camera?'camera':'test'):'off';el.setAttribute('data-i18n-fixed','');
+  const el=document.createElement('section');el.className='refuge-traffic';el.lang=lang;el.dataset.pilotState='off';el.dataset.trafficGuest=String(access?.confirmed===true);el.setAttribute('data-i18n-fixed','');
   const link=(path,label)=>'<a class="link traffic-link" href="'+base+path+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';
-  const buttons='<div class="traffic-official-links" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px">'+officialPaths.map((path,i)=>'<a class="link traffic-link" style="display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;width:100%;min-height:52px;margin:0;padding:8px;line-height:1.24;overflow-wrap:anywhere" href="'+base+path+'" target="_blank" rel="noopener noreferrer">'+officialButtons[lang][i]+' ↗</a>').join('')+'</div>';
-  const row=(label,value,note)=>'<div class="traffic-route"><div><strong>'+label+'</strong><small>'+note+'</small></div><b>'+value+'</b></div>';
-  const routeOption=(title,distance,time,cost)=>'<div class="traffic-option"><strong>'+title+'</strong><b>'+time+' min</b><span>'+distance+' km · '+cost+'</span></div>';
+  const buttons='<div class="traffic-official-links">'+link('',officialButtons[lang][0])+'</div>';
   el.innerHTML='<header class="traffic-header"><h2>🚗 '+t.heading+'</h2><label><span class="traffic-sr">'+t.language+'</span><select class="traffic-language" aria-label="'+t.language+'"><option value="es">ES</option><option value="en">EN</option><option value="fr">FR</option><option value="ca">CA</option></select></label></header>'
-   +'<div class="card traffic-card"><h3>'+t.incles+'</h3><figure style="margin:8px 0 12px"><figcaption style="margin-bottom:6px;padding:6px 9px;border-radius:8px;background:#fff0d0;color:#563c08;font-weight:700;font-size:.92em">'+simulatedCamera[lang]+'</figcaption><img src="./imagenes/actividades/camara-incles-simulada.svg?v=1" alt="" width="680" height="236" style="display:block;width:100%;height:auto;border-radius:12px"></figure><a class="link traffic-link" href="https://imgs.mobilitat.ad/prod/Incles.gif" target="_blank" rel="noopener noreferrer">'+t.inclesLink+' ↗</a></div>'
-   +'<div class="card traffic-card"><h3>'+u[0]+'</h3><p class="traffic-note">'+u[1]+'</p><div class="traffic-andorra-map" aria-label="'+u[0]+'" style="height:clamp(240px,50vh,420px);border:1px solid #d6e5e8;border-radius:12px;overflow:hidden;margin:10px 0"></div>'+buttons+'</div>'
-   +'<div class="card traffic-card"><h3>'+t.journey+'</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px">'
-   +'<section class="traffic-option traffic-spain-access" style="align-content:start">'+(pilot?.readSnapshot?'<strong>'+travelFlag('es')+t.esIn+'</strong><div class="traffic-option"><b>—</b><span>'+snapshotCopy[lang][4]+'</span></div>':'<strong>🇪🇸 '+t.esIn+'</strong><div class="traffic-option"><strong>'+u[5]+'</strong><b>54 min</b><span>'+officialButtons[lang][4]+'</span></div>')+'</section>'
-   +'<section class="traffic-option" style="align-content:start"><strong>'+(pilot?.readSnapshot?travelFlag('fr'):'🇫🇷 ')+t.frIn+'</strong><div class="traffic-options">'+routeOption(t.tunnel,lang==='en'?'13.6':'13,6',19,t.toll)+routeOption(t.port,lang==='en'?'20.8':'20,8',34,t.free)+'</div><p class="traffic-note">'+t.reference+'</p></section>'
-   +'</div>'+link('temps-recorregut',t.journey+' · Mobilitat')+'</div>'
-   +'<p class="traffic-note">'+t.source+'</p>';
-  if(pilot){
-    const labels=pilotCopy[lang];
-    const badge=document.createElement('p');badge.className='traffic-note';badge.textContent=labels[2];el.querySelector('header').after(badge);
-    if(pilot.camera===true){
-      const fig=el.querySelector('figure'),fallback=fig.querySelector('img'),caption=fig.querySelector('figcaption');
-      const live=new Image();live.alt=labels[1];live.referrerPolicy='no-referrer';live.width=680;live.height=236;live.style.cssText=fallback.style.cssText;
-      live.addEventListener('load',()=>{if(fig.isConnected){caption.textContent=labels[1];fallback.replaceWith(live)}},{once:true});
-      const official=el.querySelector('figure + a');
-      if(official){
-        const source=new URL(official.href);
-        const refresh=()=>{
-          source.searchParams.set('t',String(Math.floor(Date.now()/120000)*120000));
-          const current=source.href;
-          official.href=current;
-          if(live.src!==current)live.src=current;
-        };
-        refresh();
-        official.addEventListener('click',refresh);
-        official.addEventListener('auxclick',refresh);
-      }
-    }
-  }
+   +'<div class="card traffic-card"><h3>'+u[0]+'</h3><p class="traffic-note">'+u[1]+'</p><div class="traffic-andorra-map" aria-label="'+u[0]+'" style="height:clamp(240px,50vh,420px);border:1px solid #d6e5e8;border-radius:12px;overflow:hidden;margin:10px 0"></div>'+buttons+'</div>'+(access?.confirmed===true?'<div class="traffic-guest-status" hidden></div>':'');
   root.replaceChildren(el);mountMap(el,u);
-  if(pilot?.readSnapshot)pilot.readSnapshot().then(data=>renderPilotSnapshot(el,lang,data)).catch(()=>{});
-  const select=el.querySelector('select');select.value=lang;select.addEventListener('change',()=>{render(root,select.value,pilot);root.querySelector('select').focus()});
+  const select=el.querySelector('select');select.value=lang;select.addEventListener('change',()=>{render(root,select.value,access);root.querySelector('select').focus()});
 }
 window.RefugeTraffic={render};
 })();
