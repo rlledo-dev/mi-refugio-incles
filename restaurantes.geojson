@@ -2347,6 +2347,27 @@
         "website": "https://restaurantmanacor.com/es/",
         "phone": "+376 342 859"
       }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1.526104,
+          42.550933
+        ]
+      },
+      "properties": {
+        "name": "Restaurant Gaspà (El Mimoun)",
+        "description": "Recomendado por el anfitrión. Cocina casera andorrana y raciones generosas.",
+        "category": "Restaurante",
+        "subcategory": "Cocina casera andorrana",
+        "locality": "Ordino",
+        "address": "Carretera General d’Ordino, cruce de l’Aldosa",
+        "hostRating": 4,
+        "website": "https://www.visitordino.com/es/organiza-tu-viaje/@@place_view/restaurant-gaspa",
+        "googleMaps": "https://www.google.com/maps/search/?api=1&query=Bar+Restaurant+Gaspa%2C+Cru%C3%AFlla+de+l%27Aldosa%2C+Ordino%2C+Andorra"
+      }
     }
   ]
 }
