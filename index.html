@@ -262,7 +262,7 @@ function renderRestaurants(query){if(!restaurantMap)return;const words=normalize
  top.append(back,heading,hint,pager);
  const grid=make('div','camera-grid tv-webcam-grid');
  view.append(top,grid);root.append(view);document.body.classList.add('tv-webcam-open');
- let page=0,solo=-1,tiles=[];
+ let page=0,solo=-1,tiles=[],player=null;
  const archivePages={};
  function archivePage(n){
   if(!archivePages[n])archivePages[n]=fetch('./datos/camaras-tv-archivo-'+(n+1)+'.json?v=1').then(r=>{if(!r.ok)throw Error('archive unavailable');return r.json();}).catch(()=>{delete archivePages[n];return null;});
@@ -282,9 +282,11 @@ function renderRestaurants(query){if(!restaurantMap)return;const words=normalize
  back.addEventListener('focus',()=>select(back));pager.addEventListener('focus',()=>select(pager));
  const close=()=>{if(solo>=0){const prev=solo;solo=-1;render(prev%4);return;}show('explore');};
  function render(pos=0){
-  grid.replaceChildren();tiles=[];selected=null;back.classList.remove('tv-webcam-selected');pager.classList.remove('tv-webcam-selected');
+  grid.replaceChildren();tiles=[];player=null;selected=null;back.classList.remove('tv-webcam-selected');pager.classList.remove('tv-webcam-selected');
   grid.classList.toggle('tv-webcam-single',solo>=0);
   view.classList.toggle('tv-webcam-zoom',solo>=0);
+  const playHint=({es:'↓ Controles del vídeo',en:'↓ Video controls',fr:'↓ Commandes vidéo',ca:'↓ Controls del vídeo'})[RefugeI18n.language]||'↓ Controles del vídeo';
+  hint.textContent=(solo>=0?playHint:copy[4])+' · Grandvalira / Feratel';
   pager.textContent=solo>=0?'← '+copy[5]:(page+1)+'/'+pages+' · '+(page===0?copy[2]+' →':'← '+copy[3]);
   const photos=solo<0?archivePage(page):null;
   const indices=solo>=0?[solo]:cameras.slice(page*4,page*4+4).map((_,i)=>i+page*4);
@@ -292,12 +294,13 @@ function renderRestaurants(query){if(!restaurantMap)return;const words=normalize
    const [name,id]=cameras[index];
    const card=make('section','tv-webcam-card');
    if(solo>=0){
-    const frame=make('iframe');frame.title=name;frame.tabIndex=-1;frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';
+    const frame=make('iframe');frame.title=currentCopy[1]+': '+name;frame.tabIndex=0;frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';player=frame;
     const loading=make('span','tv-webcam-placeholder tv-webcam-loading',({es:'Abriendo directo…',en:'Opening live feed…',fr:'Ouverture du direct…',ca:'Obrint el directe…'})[RefugeI18n.language]||'Abriendo directo…');
     loading.setAttribute('role','status');
     frame.addEventListener('load',()=>{loading.hidden=true;},{once:true});
     frame.src='https://webtv.feratel.com/webtv/?c1=0&cam='+id+'&design=v5&sound=muted&lg='+encodeURIComponent(RefugeI18n.language);
-    card.append(frame,loading);
+    card.append(frame,loading);grid.append(card);
+    continue;
    }else{
     const img=make('img');img.alt='';img.decoding='async';img.hidden=true;
     const unavailable=({es:'Vista previa no disponible',en:'Preview unavailable',fr:'Aperçu indisponible',ca:'Vista prèvia no disponible'})[RefugeI18n.language]||'Vista previa no disponible';
@@ -319,7 +322,7 @@ function renderRestaurants(query){if(!restaurantMap)return;const words=normalize
    tag.addEventListener('click',()=>{if(solo>=0)close();else{solo=index;render();}});
    card.append(tag);grid.append(card);tiles.push(tag);
   }
-  focus(tiles[Math.min(pos,tiles.length-1)]);
+  focus(solo>=0?pager:tiles[Math.min(pos,tiles.length-1)]);
  }
  function nextPage(){if(solo>=0){close();return;}page=(page+1)%pages;render();}
  back.addEventListener('click',close);pager.addEventListener('click',nextPage);
@@ -327,6 +330,12 @@ function renderRestaurants(query){if(!restaurantMap)return;const words=normalize
   const k=e.key;if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Escape','Backspace','BrowserBack'].includes(k))return;
   e.preventDefault();e.stopImmediatePropagation();
   if(['Escape','Backspace','BrowserBack'].includes(k)){close();return;}
+  if(solo>=0){
+   if(k==='ArrowDown'&&player){select(player);player.focus();}
+   else if(k==='ArrowLeft')focus(back);
+   else if(k==='ArrowRight'||k==='ArrowUp')focus(pager);
+   return;
+  }
   const a=selected||document.activeElement,i=tiles.indexOf(a);
   if(i<0){
    if(k==='ArrowDown')focus(tiles[a===pager?1:0]||tiles[0]);
