@@ -60,7 +60,7 @@ document.getElementById('keyStops').onclick=()=>map.fitBounds([home,...stopMarke
 
 const date=t=>new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Andorra',hour:'2-digit',minute:'2-digit',second:'2-digit'}).format(t*1000);
 function shown(){const n=Date.now()/1000;return (data?.buses||[]).filter(b=>n-b.ts<300&&n-b.ts>-20&&(filter==='all'||filter===b.line))}
-function fit(){const list=shown().map(b=>[b.lat,b.lon]);if(list.length)map.fitBounds([home,...list],{padding:[35,35],maxZoom:14})}
+function fit(){const live=shown().map(b=>[b.lat,b.lon]);const list=live.length?live:stopMarkers.filter(x=>filter==='all'||x.lines.includes(filter)).map(x=>[x.lat,x.lon]);if(list.length)map.fitBounds([home,...list],{padding:[35,35],maxZoom:14})}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let frame=0;
 function heading(a,b){const r=Math.PI/180,u=a.lat*r,v=b.lat*r,w=(b.lon-a.lon)*r;return (Math.atan2(Math.sin(w)*Math.cos(v),Math.cos(u)*Math.sin(v)-Math.sin(u)*Math.cos(v)*Math.cos(w))/r+360)%360}
