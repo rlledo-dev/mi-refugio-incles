@@ -256,6 +256,7 @@ function renderRestaurants(query){if(!restaurantMap)return;const words=normalize
  const top=make('header','tv-webcam-toolbar');
  const back=make('button','', '← '+copy[1]);back.type='button';
  const heading=make('h2','',copy[0]);
+ heading.setAttribute('aria-live','polite');
  const hint=make('span','tv-webcam-hint',copy[4]+' · Grandvalira / Feratel');
  const pager=make('button','');pager.type='button';
  top.append(back,heading,hint,pager);
@@ -268,10 +269,20 @@ function renderRestaurants(query){if(!restaurantMap)return;const words=normalize
   return archivePages[n];
  }
  const pages=Math.ceil(cameras.length/4);
- const focus=el=>el?.focus({preventScroll:true});
+ let selected=null;
+ const currentCopy=({es:['Seleccionada','En directo'],en:['Selected','Live'],fr:['Sélection','En direct'],ca:['Seleccionada','En directe']})[RefugeI18n.language]||['Seleccionada','En directo'];
+ function select(el){
+  if(!el)return;
+  if(selected&&selected!==el)selected.classList.remove('tv-webcam-selected');
+  selected=el;el.classList.add('tv-webcam-selected');
+  const i=tiles.indexOf(el);
+  heading.textContent=solo>=0?currentCopy[1]+': '+cameras[solo][0]:i>=0?currentCopy[0]+': '+cameras[page*4+i][0]:copy[0];
+ }
+ const focus=el=>{if(el){select(el);el.focus({preventScroll:true});}};
+ back.addEventListener('focus',()=>select(back));pager.addEventListener('focus',()=>select(pager));
  const close=()=>{if(solo>=0){const prev=solo;solo=-1;render(prev%4);return;}show('explore');};
  function render(pos=0){
-  grid.replaceChildren();tiles=[];
+  grid.replaceChildren();tiles=[];selected=null;back.classList.remove('tv-webcam-selected');pager.classList.remove('tv-webcam-selected');
   grid.classList.toggle('tv-webcam-single',solo>=0);
   view.classList.toggle('tv-webcam-zoom',solo>=0);
   pager.textContent=solo>=0?'← '+copy[5]:(page+1)+'/'+pages+' · '+(page===0?copy[2]+' →':'← '+copy[3]);
@@ -282,8 +293,11 @@ function renderRestaurants(query){if(!restaurantMap)return;const words=normalize
    const card=make('section','tv-webcam-card');
    if(solo>=0){
     const frame=make('iframe');frame.title=name;frame.tabIndex=-1;frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';
+    const loading=make('span','tv-webcam-placeholder tv-webcam-loading',({es:'Abriendo directo…',en:'Opening live feed…',fr:'Ouverture du direct…',ca:'Obrint el directe…'})[RefugeI18n.language]||'Abriendo directo…');
+    loading.setAttribute('role','status');
+    frame.addEventListener('load',()=>{loading.hidden=true;},{once:true});
     frame.src='https://webtv.feratel.com/webtv/?c1=0&cam='+id+'&design=v5&sound=muted&lg='+encodeURIComponent(RefugeI18n.language);
-    card.append(frame);
+    card.append(frame,loading);
    }else{
     const img=make('img');img.alt='';img.decoding='async';img.hidden=true;
     const unavailable=({es:'Vista previa no disponible',en:'Preview unavailable',fr:'Aperçu indisponible',ca:'Vista prèvia no disponible'})[RefugeI18n.language]||'Vista previa no disponible';
@@ -301,6 +315,7 @@ function renderRestaurants(query){if(!restaurantMap)return;const words=normalize
    const tag=make('button','tv-webcam-pick');tag.type='button';tag.setAttribute('aria-label',(solo>=0?copy[5]:copy[6])+': '+name);
    const archive=({es:'Archivo',en:'Archive',fr:'Archive',ca:'Arxiu'})[RefugeI18n.language]||'Archivo';
    tag.append(make('span','',name+(solo<0?' · '+archive+' '+(id==='15056'?'22':'21')+'/10/2026':'')));
+   tag.addEventListener('focus',()=>select(tag));
    tag.addEventListener('click',()=>{if(solo>=0)close();else{solo=index;render();}});
    card.append(tag);grid.append(card);tiles.push(tag);
   }
@@ -312,7 +327,7 @@ function renderRestaurants(query){if(!restaurantMap)return;const words=normalize
   const k=e.key;if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Escape','Backspace','BrowserBack'].includes(k))return;
   e.preventDefault();e.stopImmediatePropagation();
   if(['Escape','Backspace','BrowserBack'].includes(k)){close();return;}
-  const a=document.activeElement,i=tiles.indexOf(a);
+  const a=selected||document.activeElement,i=tiles.indexOf(a);
   if(i<0){
    if(k==='ArrowDown')focus(tiles[a===pager?1:0]||tiles[0]);
    if(k==='ArrowLeft')focus(back);
@@ -1484,7 +1499,7 @@ RefugeI18n.render()})();</script><script src="./roat-mrz.js"></script><script sr
 .tv-webcam-card iframe,.tv-webcam-card img{width:100%;height:100%;border:0;display:block}.tv-webcam-card img{object-fit:contain}.tv-webcam-placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#ddd;padding:32px;text-align:center}.tv-webcam-card [hidden]{display:none}
 .tv-webcam-pick{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;width:100%;margin:0;padding:8px 10px;background:transparent;border:0;border-radius:6px;color:white;text-align:left}
 .tv-webcam-pick span{display:block;padding:4px 8px;border-radius:4px;background:#131415d9;color:#fff;font-size:clamp(13px,1.6vw,21px);font-weight:650}
-.tv-webcam-toolbar button:focus,.tv-webcam-pick:focus{outline:3px solid #ffe08d;outline-offset:-3px}
+.tv-webcam-toolbar button:focus,.tv-webcam-toolbar button.tv-webcam-selected{outline:4px solid #ffdf37;outline-offset:-4px}.tv-webcam-pick:focus,.tv-webcam-pick.tv-webcam-selected{z-index:2;outline:0;box-shadow:inset 0 0 0 6px #ffdf37,inset 0 0 0 9px #171409}.tv-webcam-pick:focus span,.tv-webcam-pick.tv-webcam-selected span{background:#ffdf37;color:#171409;font-weight:800}.tv-webcam-toolbar h2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tv-webcam-loading{z-index:1;background:#121416;color:#fff;pointer-events:none}
 .tv-webcam-zoom .tv-webcam-card{width:min(100%,calc((100vh - 62px) * 16 / 9));justify-self:center}
 @media(max-width:670px){.tv-webcam-hint{display:none}.tv-webcam-toolbar{grid-template-columns:auto minmax(0,1fr) auto}}
 </style><script src="./refuge-tv-maps.js?v=3"></script>
