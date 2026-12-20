@@ -89,6 +89,8 @@ def extract_connections(page, summary):
             status = "open"
         elif "badge--bg-color-red" in colors and "badge--bg-color-green" not in colors and state == "Cerrado":
             status = "closed"
+        elif "badge--bg-color-orange" in colors and not {"badge--bg-color-green", "badge--bg-color-red"} & colors and state == "Previsión de apertura":
+            status = "forecast"
         else:
             raise ValueError(f"Estado de enlace no reconocido: {pair}: {classes}, {state}")
         seen.add(pair)
