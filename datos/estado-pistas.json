@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-20T13:35:00+01:00",
-  "retrieved_at": "2026-12-20T13:21:24.399320+00:00",
+  "source_last_updated": "2026-12-20T15:02:00+01:00",
+  "retrieved_at": "2026-12-20T14:23:55.983283+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -1634,7 +1634,7 @@
     {
       "from": "El Tarter",
       "to": "Encamp",
-      "status": "forecast"
+      "status": "closed"
     },
     {
       "from": "El Tarter",
