@@ -298,7 +298,7 @@ function renderRestaurants(query){if(!restaurantMap)return;const words=normalize
     const loading=make('span','tv-webcam-placeholder tv-webcam-loading',({es:'Abriendo directo…',en:'Opening live feed…',fr:'Ouverture du direct…',ca:'Obrint el directe…'})[RefugeI18n.language]||'Abriendo directo…');
     loading.setAttribute('role','status');
     frame.addEventListener('load',()=>{loading.hidden=true;},{once:true});
-    frame.src='https://webtv.feratel.com/webtv/?c1=0&cam='+id+'&design=v5&sound=muted&lg='+encodeURIComponent(RefugeI18n.language);
+    frame.src='https://webtvfc.feratel.com/webtv/?cam='+id+'&design=v5&lg='+encodeURIComponent(RefugeI18n.language)+'&pg=DA7D2F22-8600-464D-9D4F-CDB04014A6C5&sound=muted';
     card.append(frame,loading);grid.append(card);
     continue;
    }else{
