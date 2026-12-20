@@ -42,7 +42,7 @@ html.integrado .box{box-shadow:none}
 @media(max-width:590px){.demo-pair{padding:10px 1px 12px}.demo-names{font-size:13px}.demo-route{height:58px}}
 
 .map-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px}.map-toolbar h2{margin:0;font-size:20px}.map-frame{display:block;width:100%;height:clamp(510px,72vh,730px);border:0;background:#eaf0f4}.map-actions{display:flex;gap:12px;flex-wrap:wrap;padding:10px 16px}.map-actions a{color:#17618b;font-weight:700;text-decoration:none;font-size:14px}.map-box:fullscreen{display:flex;flex-direction:column;background:white}.map-box:fullscreen .map-frame{flex:1;height:auto;min-height:0}
-.connection-group{padding:14px 0;border-bottom:1px solid #d6e0e7}.connection-group:last-of-type{border:0}.connection-group h3{font-size:15px;margin:0 0 8px;font-weight:750}.connection-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:45px;font-size:15px}.connection-badge{--badge-bg:#edf0f2;background:var(--badge-bg);color:#647481;border:1px solid #d2dbe0;border-radius:7px;width:34px;height:34px;display:grid;place-items:center;flex:none}.connection-badge.open{--badge-bg:#dcf8df;color:#125823;border-color:#b5dfbd}.connection-badge.closed{--badge-bg:#ffe1e2;color:#a11e27;border-color:#e8bfc2}.connection-badge.bus{--badge-bg:#dceefa;color:#175578;border-color:#b8d8ed}.connection-note{font-size:12px;color:#637987;margin:8px 0}
+.connection-group{padding:14px 0;border-bottom:1px solid #d6e0e7}.connection-group:last-of-type{border:0}.connection-group h3{font-size:15px;margin:0 0 8px;font-weight:750}.connection-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:45px;font-size:15px}.connection-badge{--badge-bg:#edf0f2;background:var(--badge-bg);color:#647481;border:1px solid #d2dbe0;border-radius:7px;width:34px;height:34px;display:grid;place-items:center;flex:none}.connection-badge.open{--badge-bg:#dcf8df;color:#125823;border-color:#b5dfbd}.connection-badge.closed{--badge-bg:#ffe1e2;color:#a11e27;border-color:#e8bfc2}.connection-badge.forecast{--badge-bg:#fff1ce;color:#79420d;border-color:#f7cc83}.connection-badge.bus{--badge-bg:#dceefa;color:#175578;border-color:#b8d8ed}.connection-note{font-size:12px;color:#637987;margin:8px 0}
 
 .sector-toggle{width:100%;border:0;border-bottom:1px solid #d6e0e7;background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer}.sector-toggle:focus-visible{outline:2px solid #176caa;outline-offset:-2px}.sector-toggle[aria-expanded="true"] .arrow{transform:rotate(90deg)}.sector-detail{padding:10px 12px 16px;background:#f8fafb;border-bottom:1px solid #d6e0e7}.sector-detail[hidden]{display:none}.sector-detail h3{font-size:15px;margin:12px 0 7px}.sector-detail h4{font-size:13px;margin:12px 0 5px;display:flex;align-items:center;gap:7px}.difficulty-dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}.difficulty-dot.green{background:#159447}.difficulty-dot.blue{background:#2478ce}.difficulty-dot.red{background:#d53c42}.difficulty-dot.black{background:#18232c}.ski-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #e3e9ed;font-size:13px}.ski-item:last-child{border-bottom:0}.ski-state{font-size:12px;font-weight:650;white-space:normal;text-align:right;color:#647481}.ski-state.open{color:#087047}.ski-state.partial,.ski-state.forecast{color:#986000}.ski-state.closed{color:#b12b38}.sector-detail .detail-date{font-size:12px;color:#637987;margin:4px 0 10px}
 html.map-expanded,html.map-expanded body{overflow:hidden}html.map-expanded #officialMap{position:fixed;inset:0;margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-sizing:border-box;z-index:10000;display:flex;flex-direction:column;background:#fff;border-radius:0;max-width:none}html.map-expanded .map-frame{flex:1 1 0;height:auto;min-height:0}html.map-expanded .map-toolbar,html.map-expanded .map-actions{flex:0 0 auto}html.map-expanded #expandMap{min-height:44px}
@@ -246,7 +246,7 @@ function update(d){
  const routes=[...pairs.flatMap(([a,b])=>[[a,b],[b,a]]),['El Tarter','Encamp'],['Grau Roig','Peretol']];
  const box=$('connections');const focusedRoute=tvReport?document.activeElement?.closest('#connections .connection-row')?.dataset.routeKey:null;let restoreRow=null;$('more').hidden=true;box.className='';box.replaceChildren();
  const data=Array.isArray(d.connections)?d.connections:[];
- const verified=known&&data.length===routes.length&&routes.every(([a,b])=>data.filter(x=>x.from===a&&x.to===b&&['open','closed','bus'].includes(x.status)).length===1)&&data.filter(x=>x.status==='open').length===Number(sum.links?.open);
+ const verified=known&&data.length===routes.length&&routes.every(([a,b])=>data.filter(x=>x.from===a&&x.to===b&&['open','closed','bus','forecast'].includes(x.status)).length===1)&&data.filter(x=>x.status==='open').length===Number(sum.links?.open);
  const order=['Encamp','Canillo','El Tarter','Soldeu','Peretol','Grau Roig','Pas de la Casa'];
  if(known&&sum.links&&sum.links.open!=null)box.append(el('p','connection-note',fmt(sum.links.open)+' / '+fmt(sum.links.total)+' · '+snowT('Abierto')));
  const note=el('p','connection-note',verified?(fresh?snowT("Estado según el parte disponible.") : snowT("Estos son los últimos valores guardados, no una comprobación en directo. Antes de salir, consulta el parte oficial."))+' · '+dateLabel(d.source_last_updated):snowT("Estado individual sin confirmar. Consulta el mapa o el parte oficial."));
@@ -256,8 +256,8 @@ function update(d){
   const group=el('section','connection-group');group.append(el('h3','',origin.toUpperCase()));
   for(const [a,b] of entries){
    const item=data.find(x=>x.from===a&&x.to===b);
-   const state=verified&&item&&['open','closed','bus'].includes(item.status)?item.status:'unknown';
-   const label=({open:snowT("Abierto"),closed:snowT("Cerrado"),bus:snowT("Por carretera"),unknown:snowT("Sin confirmar")})[state];
+   const state=verified&&item&&['open','closed','bus','forecast'].includes(item.status)?item.status:'unknown';
+   const label=({open:snowT("Abierto"),closed:snowT("Cerrado"),bus:snowT("Por carretera"),forecast:dtl('Previsto'),unknown:snowT("Sin confirmar")})[state];
    const row=el('div','connection-row');row.append(el('span','',a+' – '+b));
    if(tvReport){row.tabIndex=0;row.dataset.routeKey=a+'|'+b;row.setAttribute('aria-label',a+' – '+b+' · '+label);if(row.dataset.routeKey===focusedRoute)restoreRow=row;}
    const badge=el('span','connection-badge '+state);badge.title=label;badge.setAttribute('aria-label',label);badge.setAttribute('role','img');
@@ -265,7 +265,7 @@ function update(d){
    row.append(badge);group.append(row);
   }box.append(group);
  }
- const legend=el('div','connection-note',snowT("Verde: abierto · Rojo: cerrado · Azul: por carretera · Gris: sin confirmar"));box.append(legend);
+ const legend=el('div','connection-note',snowT("Verde: abierto · Rojo: cerrado · Azul: por carretera · Gris: sin confirmar"));const forecastLegend=({es:'Naranja: previsión de apertura',en:'Orange: expected to open',fr:'Orange : ouverture prévue',ca:'Taronja: previsió d’obertura'})[pageLanguage];if(forecastLegend)legend.append(document.createTextNode(' · '+forecastLegend));box.append(legend);
  if(restoreRow){try{restoreRow.focus({preventScroll:true});}catch(_){restoreRow.focus();}}
 
 }
