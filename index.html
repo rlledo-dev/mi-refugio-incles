@@ -323,7 +323,10 @@ function renderRestaurants(query){if(!restaurantMap)return;const words=normalize
     const cameraId=String(id);
     if(!/^\d{5}$/.test(cameraId))return;
     try{sessionStorage.setItem('refugeTvCameraReturnId',cameraId);}catch(_){}
-    window.location.assign('https://webtvfc.feratel.com/webtv/?cam='+cameraId+'&design=v5&lg='+encodeURIComponent(RefugeI18n.language)+'&pg=DA7D2F22-8600-464D-9D4F-CDB04014A6C5&sound=muted');
+    const cameraUrl=cameraId==='15045'
+     ? 'https://webtvfc.feratel.com/webtv/?c0=0&c2=1&c45=1&cam=15045&design=v5&lg=en&pg=DA7D2F22-8600-464D-9D4F-CDB04014A6C5&s=0&sound=0'
+     : 'https://webtvfc.feratel.com/webtv/?cam='+cameraId+'&design=v5&lg='+encodeURIComponent(RefugeI18n.language)+'&pg=DA7D2F22-8600-464D-9D4F-CDB04014A6C5&sound=muted';
+    window.location.assign(cameraUrl);
    });
    card.append(tag);grid.append(card);tiles.push(tag);
   }
