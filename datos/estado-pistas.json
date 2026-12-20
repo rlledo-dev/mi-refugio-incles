@@ -1,16 +1,16 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-20T11:14:00+01:00",
-  "retrieved_at": "2026-12-20T10:19:38.216491+00:00",
+  "source_last_updated": "2026-12-20T13:31:00+01:00",
+  "retrieved_at": "2026-12-20T12:33:39.543171+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 34,
+      "open": 39,
       "total": 140
     },
     "lifts": {
-      "open": 38,
+      "open": 39,
       "total": 73
     },
     "skiable_km": {
@@ -22,7 +22,7 @@
       "max": 60
     },
     "links": {
-      "open": 6,
+      "open": 8,
       "total": 14
     }
   },
@@ -35,7 +35,7 @@
         "total": 7
       },
       "runs": {
-        "open": 3,
+        "open": 7,
         "total": 16
       }
     },
@@ -55,7 +55,7 @@
       "name": "El Tarter",
       "status": "open",
       "lifts": {
-        "open": 7,
+        "open": 8,
         "total": 12
       },
       "runs": {
@@ -67,11 +67,11 @@
       "name": "Soldeu",
       "status": "open",
       "lifts": {
-        "open": 11,
+        "open": 12,
         "total": 17
       },
       "runs": {
-        "open": 10,
+        "open": 11,
         "total": 35
       }
     },
@@ -91,7 +91,7 @@
       "name": "Grau Roig",
       "status": "open",
       "lifts": {
-        "open": 9,
+        "open": 8,
         "total": 15
       },
       "runs": {
@@ -202,14 +202,14 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "La Burna",
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Les deveses",
@@ -237,7 +237,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Xicoia",
@@ -258,7 +258,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Enradort",
@@ -496,7 +496,7 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Previsión de apertura"
+      "status": "Abierto"
     },
     {
       "name": "TSD6 Llosada",
@@ -762,7 +762,7 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Previsión de apertura"
+      "status": "Abierto"
     },
     {
       "name": "TSD6 Soldeu",
@@ -860,7 +860,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Abierto"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Marmota",
@@ -881,7 +881,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Ós",
@@ -1133,7 +1133,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TSD4 Les Antenes",
@@ -1619,7 +1619,7 @@
     {
       "from": "Encamp",
       "to": "Soldeu",
-      "status": "closed"
+      "status": "open"
     },
     {
       "from": "Canillo",
@@ -1649,7 +1649,7 @@
     {
       "from": "Soldeu",
       "to": "Encamp",
-      "status": "forecast"
+      "status": "open"
     },
     {
       "from": "Peretol",
