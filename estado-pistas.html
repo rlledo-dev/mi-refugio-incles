@@ -50,6 +50,7 @@ html.map-expanded,html.map-expanded body{overflow:hidden}html.map-expanded #offi
 .snow-map-3d{margin-top:16px;padding:0;overflow:hidden}.snow-map-3d summary{min-height:44px;padding:12px 16px;cursor:pointer;font-weight:700}.snow-map-3d summary:focus-visible{outline:2px solid #176a86;outline-offset:-3px}.snow-map-3d-content{padding:0 16px 14px}.snow-map-3d-content p{margin:0 0 8px;color:#415568}.snow-map-3d-content a{display:inline-flex;align-items:center;min-height:44px;color:#17618b;font-weight:700}
 .snow-map-3d-content iframe:not([hidden]){display:block;width:100%;height:520px;margin:6px 0 0;background:#eaf0f4;border:0;border-radius:10px}@media (min-width:680px){.snow-map-3d-content iframe:not([hidden]){height:660px}}
 .report-check-note{margin:16px 0 0;padding:0 4px;color:#415568;font-size:13px;line-height:1.45}
+ .connection-row[tabindex="0"]{border-radius:8px;scroll-margin-block:18px}.connection-row[tabindex="0"]:focus{outline:2px solid #176a86;outline-offset:2px;background:#e6f4fb}
 </style></head><body><main><div class="top"><a class="back" href="./index.html">‹ Mi Refugio en Incles</a><button class="refresh" id="refresh" type="button">↻ Actualizar</button></div>
 
 <section class="box"><div class="banner"><div class="status-dot" id="stationDot">?</div><div><h1 id="stationTitle">Estado de Grandvalira</h1><p id="stationSubtitle">Consultando el parte oficial…</p></div></div><div class="stats" id="stats"><div class="stat"><span class="icon">⛷</span><div><strong>—</strong><small>Pistas abiertas</small></div></div><div class="stat"><span class="icon">🚡</span><div><strong>—</strong><small>Remontes abiertos</small></div></div><div class="stat"><span class="icon">↗</span><div><strong>—</strong><small>Esquiables</small></div></div><div class="stat"><span class="icon">❄</span><div><strong>—</strong><small>Espesor de nieve</small></div></div></div></section>
@@ -137,7 +138,7 @@ if(tvReport){(function tvPartMap(){
  function moveReport(direction,edge){
   if(open||![-1,1].includes(direction))return;
   var doc=root.document;
-  var controls=Array.from(document.querySelectorAll('main button:not([disabled]),main a[href],main summary,main input:not([disabled])')).filter(function(el){
+  var controls=Array.from(document.querySelectorAll('main button:not([disabled]),main a[href],main summary,main input:not([disabled]),main .connection-row[tabindex="0"]')).filter(function(el){
    for(var details=el.closest('details');details;details=details.parentElement?.closest('details')){
     if(!details.open){
      var summary=Array.from(details.children).find(function(x){return x.tagName==='SUMMARY';});
@@ -243,7 +244,7 @@ function update(d){
  $('sectors').replaceChildren(...sectorOrder.map(name=>{const s=byName.get(name)||{},allClosed=known&&Number(runs.open)===0,state=allClosed?'closed':(known?s.status:'unknown'),total=s.runs&&s.runs.total!=null?s.runs.total:sectorTotals[name],opened=allClosed?0:(s.runs&&s.runs.open!=null?s.runs.open:null),row=el('button','sector sector-toggle'+(['Soldeu','El Tarter'].includes(name)?' featured':'')),title=el('div','sector-name'),nameNode=el('span','',name),symbol=el('span','sector-symbol '+(state==='open'||state==='partial'?'open':state==='closed'?'closed':'unknown'),state==='open'?'✓':state==='partial'?'◐':state==='closed'?'✕':'?'),count=el('span','count',known&&opened!=null&&total!=null?fmt(opened)+' / '+fmt(total)+snowT(" pistas"):'—'),arrow=el('span','arrow','›');symbol.setAttribute('aria-label',labelStatus(state));symbol.title=labelStatus(state);title.append(nameNode);row.append(title,symbol,count,arrow);row.type='button';const panel=sectorDetail(d,ids[name],known);panel.id='sector-detail-'+ids[name];row.setAttribute('aria-controls',panel.id);const sync=()=>{const open=expandedSectors.has(name);row.setAttribute('aria-expanded',String(open));panel.hidden=!open};row.addEventListener('click',()=>{if(expandedSectors.has(name))expandedSectors.delete(name);else expandedSectors.add(name);sync()});sync();const wrapper=el('div','sector-wrapper');wrapper.append(row,panel);return wrapper}));
  const pairs=[['Encamp','Grau Roig'],['Encamp','Peretol'],['Encamp','Soldeu'],['Canillo','El Tarter'],['El Tarter','Soldeu'],['Grau Roig','Pas de la Casa']];
  const routes=[...pairs.flatMap(([a,b])=>[[a,b],[b,a]]),['El Tarter','Encamp'],['Grau Roig','Peretol']];
- const box=$('connections');$('more').hidden=true;box.className='';box.replaceChildren();
+ const box=$('connections');const focusedRoute=tvReport?document.activeElement?.closest('#connections .connection-row')?.dataset.routeKey:null;let restoreRow=null;$('more').hidden=true;box.className='';box.replaceChildren();
  const data=Array.isArray(d.connections)?d.connections:[];
  const verified=known&&data.length===routes.length&&routes.every(([a,b])=>data.filter(x=>x.from===a&&x.to===b&&['open','closed','bus'].includes(x.status)).length===1)&&data.filter(x=>x.status==='open').length===Number(sum.links?.open);
  const order=['Encamp','Canillo','El Tarter','Soldeu','Peretol','Grau Roig','Pas de la Casa'];
@@ -258,12 +259,14 @@ function update(d){
    const state=verified&&item&&['open','closed','bus'].includes(item.status)?item.status:'unknown';
    const label=({open:snowT("Abierto"),closed:snowT("Cerrado"),bus:snowT("Por carretera"),unknown:snowT("Sin confirmar")})[state];
    const row=el('div','connection-row');row.append(el('span','',a+' – '+b));
+   if(tvReport){row.tabIndex=0;row.dataset.routeKey=a+'|'+b;row.setAttribute('aria-label',a+' – '+b+' · '+label);if(row.dataset.routeKey===focusedRoute)restoreRow=row;}
    const badge=el('span','connection-badge '+state);badge.title=label;badge.setAttribute('aria-label',label);badge.setAttribute('role','img');
    badge.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="10" rx="3"/><rect x="8" y="9" width="13" height="10" rx="3" fill="var(--badge-bg)"/></svg>';
    row.append(badge);group.append(row);
   }box.append(group);
  }
  const legend=el('div','connection-note',snowT("Verde: abierto · Rojo: cerrado · Azul: por carretera · Gris: sin confirmar"));box.append(legend);
+ if(restoreRow){try{restoreRow.focus({preventScroll:true});}catch(_){restoreRow.focus();}}
 
 }
 async function load(){const stamp=Date.now();const read=async(url)=>{try{const rs=await fetch(url,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(6000):undefined});return rs.ok?await rs.json():null}catch{return null}};const feeds=await Promise.all([read('./datos/estado-pistas.json?t='+stamp),read('https://raw.githubusercontent.com/rlledo-dev/mi-refugio-incles/main/datos/estado-pistas.json?t='+stamp)]);const fresh=feeds.filter(p=>p?.live===true&&Array.isArray(p.items)&&Number.isFinite(Date.parse(p.source_last_updated))&&Date.parse(p.source_last_updated)<=Date.now()).sort((a,b)=>Date.parse(b.source_last_updated)-Date.parse(a.source_last_updated)||(Date.parse(b.retrieved_at)||0)-(Date.parse(a.retrieved_at)||0))[0];update(fresh||feeds.find(p=>p?.live===false)||{live:false,sectors:[]});}
