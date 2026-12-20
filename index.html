@@ -250,7 +250,7 @@ function matchesRestaurantSearch(properties, words) {
 function renderRestaurants(query){if(!restaurantMap)return;const words=normalizeRestaurantSearch(query).trim().split(/\s+/).filter(Boolean);const filtered=restaurantData.filter(f=>matchesRestaurantSearch(f.properties,words));restaurantLayer.clearLayers();const list=document.getElementById('restaurantList');list.replaceChildren();const bounds=[];for(const f of filtered){const [lon,lat]=f.geometry.coordinates;const name=f.properties.name;const desc=f.properties.description||'';const url='https://www.google.com/maps/dir/?api=1&destination='+lat+','+lon;const ficha=f.properties.googleMaps||'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name+', Andorra');const icon=L.divIcon({className:'restaurant-pin',html:'<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1c6474" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v7a3 3 0 0 0 6 0V3M7 3v18M18 21V3c-4 3-5 8-5 12h5"/></svg>',iconSize:[32,36],iconAnchor:[16,34],popupAnchor:[0,-30]});const marker=L.marker([lat,lon],{icon}).addTo(restaurantLayer);const stars=hostStars(f.properties);marker.bindPopup(mapPopupContent(name,desc,[{label:'Cómo llegar ↗',url},{label:'Ver ficha en Google Maps ↗',url:ficha}],stars?stars+' · Valoración del anfitrión':''));bounds.push([lat,lon]);if(filtered.length<=35){const btn=document.createElement('button');btn.className='restaurant-item';btn.textContent=stars?name+' · '+stars:name;btn.onclick=()=>{restaurantMap.setView([lat,lon],15);marker.openPopup()};list.append(btn)}}document.getElementById('restaurantCount').textContent=(filtered.length===1?'1 ubicación encontrada':filtered.length+' ubicaciones encontradas')+(filtered.length>35?' · Escribe para filtrar':'');if(!filtered.length)list.textContent='No hay restaurantes que coincidan con la búsqueda.';if(bounds.length)restaurantMap.fitBounds(bounds,{padding:[22,22],maxZoom:query?14:12});requestAnimationFrame(()=>restaurantMap.invalidateSize(true));}function tvCamerasView(cameras){
  window.refugeTvCameraCleanup?.();
  const root=document.getElementById('detailContent');root.replaceChildren();show('detail');
- const copy=({es:['Cámaras en pistas','Volver','Más cámaras','Primeras cámaras','OK: ampliar','Volver al mosaico','Ampliar cámara'],en:['Slope webcams','Back','More webcams','First webcams','OK: enlarge','Back to mosaic','Enlarge webcam'],fr:['Webcams des pistes','Retour','Autres webcams','Premières webcams','OK : agrandir','Retour à la mosaïque','Agrandir la webcam'],ca:['Càmeres a pistes','Tornar','Més càmeres','Primeres càmeres','OK: ampliar','Tornar al mosaic','Ampliar càmera']})[RefugeI18n.language]||['Cámaras en pistas','Volver','Más cámaras','Primeras cámaras','OK: ampliar','Volver al mosaico','Ampliar cámara'];
+ const copy=({es:['Cámaras en pistas','Volver','Más cámaras','Primeras cámaras','OK: directo','Volver al mosaico','Ampliar cámara'],en:['Slope webcams','Back','More webcams','First webcams','OK: live','Back to mosaic','Enlarge webcam'],fr:['Webcams des pistes','Retour','Autres webcams','Premières webcams','OK : direct','Retour à la mosaïque','Agrandir la webcam'],ca:['Càmeres a pistes','Tornar','Més càmeres','Primeres càmeres','OK: directe','Tornar al mosaic','Ampliar càmera']})[RefugeI18n.language]||['Cámaras en pistas','Volver','Más cámaras','Primeras cámaras','OK: directo','Volver al mosaico','Ampliar cámara'];
  const make=(tag,cl,label)=>{const el=document.createElement(tag);if(cl)el.className=cl;if(label)el.textContent=label;return el;};
  const view=make('div','tv-webcam-view');view.setAttribute('aria-label',copy[0]);
  const top=make('header','tv-webcam-toolbar');
@@ -261,26 +261,48 @@ function renderRestaurants(query){if(!restaurantMap)return;const words=normalize
  top.append(back,heading,hint,pager);
  const grid=make('div','camera-grid tv-webcam-grid');
  view.append(top,grid);root.append(view);document.body.classList.add('tv-webcam-open');
- let page=0,solo=-1,frames=[],tiles=[],timer=0;
+ let page=0,solo=-1,tiles=[];
+ const archivePages={};
+ function archivePage(n){
+  if(!archivePages[n])archivePages[n]=fetch('./datos/camaras-tv-archivo-'+(n+1)+'.json?v=1').then(r=>{if(!r.ok)throw Error('archive unavailable');return r.json();}).catch(()=>{delete archivePages[n];return null;});
+  return archivePages[n];
+ }
  const pages=Math.ceil(cameras.length/4);
  const focus=el=>el?.focus({preventScroll:true});
  const close=()=>{if(solo>=0){const prev=solo;solo=-1;render(prev%4);return;}show('explore');};
  function render(pos=0){
-  grid.replaceChildren();frames=[];tiles=[];
+  grid.replaceChildren();tiles=[];
   grid.classList.toggle('tv-webcam-single',solo>=0);
   view.classList.toggle('tv-webcam-zoom',solo>=0);
   pager.textContent=solo>=0?'← '+copy[5]:(page+1)+'/'+pages+' · '+(page===0?copy[2]+' →':'← '+copy[3]);
+  const photos=solo<0?archivePage(page):null;
   const indices=solo>=0?[solo]:cameras.slice(page*4,page*4+4).map((_,i)=>i+page*4);
   for(const index of indices){
    const [name,id]=cameras[index];
    const card=make('section','tv-webcam-card');
-   const frame=make('iframe');frame.title=name;frame.tabIndex=-1;frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';
-   const url='https://webtv.feratel.com/webtv/?c1=0&cam='+id+'&design=v5&sound=muted&lg='+encodeURIComponent(RefugeI18n.language);
-   frame.src=url;
+   if(solo>=0){
+    const frame=make('iframe');frame.title=name;frame.tabIndex=-1;frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';
+    frame.src='https://webtv.feratel.com/webtv/?c1=0&cam='+id+'&design=v5&sound=muted&lg='+encodeURIComponent(RefugeI18n.language);
+    card.append(frame);
+   }else{
+    const img=make('img');img.alt='';img.decoding='async';img.hidden=true;
+    const unavailable=({es:'Vista previa no disponible',en:'Preview unavailable',fr:'Aperçu indisponible',ca:'Vista prèvia no disponible'})[RefugeI18n.language]||'Vista previa no disponible';
+    const note=make('span','tv-webcam-placeholder','…');
+    img.addEventListener('load',()=>{img.hidden=false;note.hidden=true;});
+    img.addEventListener('error',()=>{img.hidden=true;note.hidden=false;note.textContent=unavailable;});
+    card.append(img,note);
+    photos.then(data=>{
+     if(!card.isConnected)return;
+     const photo=data&&data[id]&&data[id].photo;
+     if(typeof photo==='string'&&photo.startsWith('data:image/jpeg;base64,'))img.src=photo;
+     else note.textContent=unavailable;
+    });
+   }
    const tag=make('button','tv-webcam-pick');tag.type='button';tag.setAttribute('aria-label',(solo>=0?copy[5]:copy[6])+': '+name);
-   tag.append(make('span','',name));
+   const archive=({es:'Archivo',en:'Archive',fr:'Archive',ca:'Arxiu'})[RefugeI18n.language]||'Archivo';
+   tag.append(make('span','',name+(solo<0?' · '+archive+' '+(id==='15056'?'22':'21')+'/10/2026':'')));
    tag.addEventListener('click',()=>{if(solo>=0)close();else{solo=index;render();}});
-   card.append(frame,tag);grid.append(card);tiles.push(tag);frames.push({frame,url});
+   card.append(tag);grid.append(card);tiles.push(tag);
   }
   focus(tiles[Math.min(pos,tiles.length-1)]);
  }
@@ -303,9 +325,8 @@ function renderRestaurants(query){if(!restaurantMap)return;const words=normalize
   if(k==='ArrowRight'){if(i%2===0&&tiles[i+1])focus(tiles[i+1]);else focus(pager);}
  }
  document.addEventListener('keydown',key,true);
- window.refugeTvCameraCleanup=()=>{clearInterval(timer);document.removeEventListener('keydown',key,true);document.body.classList.remove('tv-webcam-open');view.remove();window.refugeTvCameraCleanup=null;};
+ window.refugeTvCameraCleanup=()=>{document.removeEventListener('keydown',key,true);document.body.classList.remove('tv-webcam-open');view.remove();window.refugeTvCameraCleanup=null;};
  render();
- timer=setInterval(()=>{if(document.hidden)return;const stamp=Date.now();frames.forEach(({frame,url},i)=>{frame.src=url+'&_refresh='+stamp+'_'+i;});},180000);
 }
 function camerasView(){const root=document.getElementById('detailContent');root.replaceChildren();const h=document.createElement('h2');h.textContent='📷 Cámaras en pistas';const p=document.createElement('p');p.className='muted';p.textContent='Grandvalira en directo · actualización cada 3 minutos';root.append(h,p);const cams=[['El Tarter','15045'],['Soldeu · Espiolets','15060'],['Soldeu · Estadi Creand','15061'],['Canillo','15065'],['Encamp','15090'],['Grau Roig','15050'],['Pas de la Casa · 2540 m','15056'],['Pas de la Casa · 2100 m','15055']];if(refugeTvMode()){tvCamerasView(cams);return;}const cameraGrid=document.createElement('div');cameraGrid.className='camera-grid';root.append(cameraGrid);const frames=[];for(const [name,id] of cams){const card=document.createElement('section');card.style.cssText='margin:15px 0 22px;background:#102233;border-radius:12px;overflow:hidden;color:#fff';const title=document.createElement('div');title.textContent=name;title.style.cssText='padding:10px 13px;font-weight:700;font-size:15px';const frame=document.createElement('iframe');frame.title='Cámara en directo: '+name;frame.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';frame.loading='lazy';frame.style.cssText='display:block;width:100%;height:225px;border:0;background:#17283b';const url='https://webtv.feratel.com/webtv/?c1=0&cam='+id+'&design=v5&lg='+encodeURIComponent(RefugeI18n.language);frame.src=url;const link=document.createElement('a');
 link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.className='link';
@@ -1460,7 +1481,7 @@ RefugeI18n.render()})();</script><script src="./roat-mrz.js"></script><script sr
 .tv-webcam-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;height:100%;min-height:0}
 .tv-webcam-grid.tv-webcam-single{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 .tv-webcam-card{position:relative;min-width:0;min-height:0;margin:0;overflow:hidden;background:#181a1c;border-radius:6px}
-.tv-webcam-card iframe{width:100%;height:100%;border:0;display:block}
+.tv-webcam-card iframe,.tv-webcam-card img{width:100%;height:100%;border:0;display:block}.tv-webcam-card img{object-fit:contain}.tv-webcam-placeholder{position:absolute;inset:0;display:grid;place-items:center;color:#ddd;padding:32px;text-align:center}.tv-webcam-card [hidden]{display:none}
 .tv-webcam-pick{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;width:100%;margin:0;padding:8px 10px;background:transparent;border:0;border-radius:6px;color:white;text-align:left}
 .tv-webcam-pick span{display:block;padding:4px 8px;border-radius:4px;background:#131415d9;color:#fff;font-size:clamp(13px,1.6vw,21px);font-weight:650}
 .tv-webcam-toolbar button:focus,.tv-webcam-pick:focus{outline:3px solid #ffe08d;outline-offset:-3px}
