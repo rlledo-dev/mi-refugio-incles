@@ -1,20 +1,20 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-20T08:19:00+01:00",
-  "retrieved_at": "2026-12-20T07:20:31.094493+00:00",
+  "source_last_updated": "2026-12-20T10:03:00+01:00",
+  "retrieved_at": "2026-12-20T09:18:57.161728+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 32,
+      "open": 31,
       "total": 140
     },
     "lifts": {
-      "open": 37,
+      "open": 35,
       "total": 73
     },
     "skiable_km": {
-      "open": 40,
+      "open": 37,
       "total": 214
     },
     "snow_depth_cm": {
@@ -55,7 +55,7 @@
       "name": "El Tarter",
       "status": "open",
       "lifts": {
-        "open": 8,
+        "open": 7,
         "total": 12
       },
       "runs": {
@@ -67,11 +67,11 @@
       "name": "Soldeu",
       "status": "open",
       "lifts": {
-        "open": 9,
+        "open": 8,
         "total": 17
       },
       "runs": {
-        "open": 8,
+        "open": 7,
         "total": 35
       }
     },
@@ -496,7 +496,7 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TSD6 Llosada",
@@ -755,14 +755,14 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TSD6 Solana",
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TSD6 Soldeu",
@@ -776,7 +776,7 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TSF4 Planell de la Font",
@@ -790,7 +790,7 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "Bassots",
@@ -853,14 +853,14 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "Gall de Bosc",
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Parcialmente abierto"
+      "status": "Previsión de apertura"
     },
     {
       "name": "Marmota",
@@ -874,7 +874,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "Obaga",
@@ -1634,7 +1634,7 @@
     {
       "from": "El Tarter",
       "to": "Encamp",
-      "status": "closed"
+      "status": "forecast"
     },
     {
       "from": "El Tarter",
@@ -1649,7 +1649,7 @@
     {
       "from": "Soldeu",
       "to": "Encamp",
-      "status": "closed"
+      "status": "forecast"
     },
     {
       "from": "Peretol",
