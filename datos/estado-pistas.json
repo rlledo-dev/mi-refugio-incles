@@ -1,20 +1,20 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-21T10:09:00+01:00",
-  "retrieved_at": "2026-12-21T09:18:47.415747+00:00",
+  "source_last_updated": "2026-12-21T11:18:00+01:00",
+  "retrieved_at": "2026-12-21T10:22:02.440184+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 45,
+      "open": 47,
       "total": 140
     },
     "lifts": {
-      "open": 41,
+      "open": 42,
       "total": 73
     },
     "skiable_km": {
-      "open": 56,
+      "open": 58,
       "total": 214
     },
     "snow_depth_cm": {
@@ -31,11 +31,11 @@
       "name": "Encamp",
       "status": "open",
       "lifts": {
-        "open": 4,
+        "open": 5,
         "total": 7
       },
       "runs": {
-        "open": 7,
+        "open": 8,
         "total": 16
       }
     },
@@ -59,7 +59,7 @@
         "total": 12
       },
       "runs": {
-        "open": 12,
+        "open": 13,
         "total": 21
       }
     },
@@ -132,7 +132,7 @@
       "sector": "encamp",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Cortals III",
@@ -174,7 +174,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Baladre",
@@ -650,7 +650,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Àliga",
