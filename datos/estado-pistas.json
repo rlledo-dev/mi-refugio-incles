@@ -1,25 +1,25 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-21T08:14:00+01:00",
-  "retrieved_at": "2026-12-21T07:16:40.791021+00:00",
+  "source_last_updated": "2026-12-21T09:13:00+01:00",
+  "retrieved_at": "2026-12-21T08:25:57.464509+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 39,
+      "open": 44,
       "total": 140
     },
     "lifts": {
-      "open": 40,
+      "open": 42,
       "total": 73
     },
     "skiable_km": {
-      "open": 50,
+      "open": 54,
       "total": 214
     },
     "snow_depth_cm": {
       "min": 10,
-      "max": 60
+      "max": 70
     },
     "links": {
       "open": 8,
@@ -31,11 +31,11 @@
       "name": "Encamp",
       "status": "open",
       "lifts": {
-        "open": 4,
+        "open": 5,
         "total": 7
       },
       "runs": {
-        "open": 7,
+        "open": 8,
         "total": 16
       }
     },
@@ -55,11 +55,11 @@
       "name": "El Tarter",
       "status": "open",
       "lifts": {
-        "open": 8,
+        "open": 9,
         "total": 12
       },
       "runs": {
-        "open": 8,
+        "open": 12,
         "total": 21
       }
     },
@@ -132,7 +132,7 @@
       "sector": "encamp",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Cortals III",
@@ -174,7 +174,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Baladre",
@@ -503,7 +503,7 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSD6 Tosa Espiolets",
@@ -545,14 +545,14 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Enllaç Esquirol",
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Parcialmente abierto"
+      "status": "Abierto"
     },
     {
       "name": "Esquirol",
@@ -566,14 +566,14 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Oreneta",
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Pi de Migdia",
@@ -594,7 +594,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Accés Miquel",
@@ -853,7 +853,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Parcialmente abierto"
+      "status": "Abierto"
     },
     {
       "name": "Gall de Bosc",
@@ -986,7 +986,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "Tritó",
