@@ -1,20 +1,20 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-21T11:18:00+01:00",
-  "retrieved_at": "2026-12-21T10:22:02.440184+00:00",
+  "source_last_updated": "2026-12-21T12:18:00+01:00",
+  "retrieved_at": "2026-12-21T11:20:41.669025+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 47,
+      "open": 48,
       "total": 140
     },
     "lifts": {
-      "open": 42,
+      "open": 43,
       "total": 73
     },
     "skiable_km": {
-      "open": 58,
+      "open": 65,
       "total": 214
     },
     "snow_depth_cm": {
@@ -67,11 +67,11 @@
       "name": "Soldeu",
       "status": "open",
       "lifts": {
-        "open": 12,
+        "open": 13,
         "total": 17
       },
       "runs": {
-        "open": 13,
+        "open": 14,
         "total": 35
       }
     },
@@ -531,7 +531,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Parcialmente abierto"
+      "status": "Abierto"
     },
     {
       "name": "Riba I",
@@ -692,7 +692,7 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Tapiz",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Bassots",
@@ -832,7 +832,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Astoret",
@@ -888,7 +888,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Parcialmente abierto"
+      "status": "Abierto"
     },
     {
       "name": "Paniquera",
