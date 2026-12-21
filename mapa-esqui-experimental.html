@@ -20,8 +20,8 @@ const map=L.map('map').setView([42.55,1.67],12);
   if(map.zoomControl)map.removeControl(map.zoomControl);
   if(map.keyboard)map.keyboard.disable();
   box.tabIndex=0;
-  style.textContent='.refuge-tv-map-bar{position:absolute;z-index:850;left:12px;top:12px;max-width:calc(100% - 24px);box-sizing:border-box;padding:10px 12px;border-radius:12px;background:#102d39;color:#fff;font:700 19px/1.35 system-ui}.refuge-tv-map-bar div+div{margin-top:8px}.refuge-tv-map-bar button{min-width:52px;margin:0 10px 0 0;background:#fff;color:#102d39;border:0;border-radius:6px;font:700 21px system-ui}.refuge-tv-map-bar button:focus{outline:3px solid #ffd051;outline-offset:3px}.refuge-tv-ski-map:focus{outline:3px solid #ffd051;outline-offset:-3px}';
-  document.head.appendChild(style);bar.className='refuge-tv-map-bar';hint.setAttribute('aria-live','polite');bar.appendChild(hint);bar.appendChild(keys);box.appendChild(bar);
+  style.textContent='.refuge-tv-map-bar{position:absolute;z-index:850;left:12px;top:12px;max-width:calc(100% - 24px);box-sizing:border-box;padding:10px 12px;border-radius:12px;background:#102d39;color:#fff;font:700 19px/1.35 system-ui}.refuge-tv-map-bar div+div{margin-top:8px}.refuge-tv-map-bar .refuge-tv-map-keys:not([hidden]){display:flex;align-items:center;gap:10px}.refuge-tv-map-bar .refuge-tv-map-keys button{margin:0;white-space:nowrap}@media(max-width:520px){.refuge-tv-map-bar .refuge-tv-map-keys:not([hidden]){gap:6px}.refuge-tv-map-bar .refuge-tv-map-keys button{min-width:36px;font-size:16px}}.refuge-tv-map-bar button{min-width:52px;margin:0 10px 0 0;background:#fff;color:#102d39;border:0;border-radius:6px;font:700 21px system-ui}.refuge-tv-map-bar button:focus{outline:3px solid #ffd051;outline-offset:3px}.refuge-tv-ski-map:focus{outline:3px solid #ffd051;outline-offset:-3px}';
+  document.head.appendChild(style);bar.className='refuge-tv-map-bar';hint.setAttribute('aria-live','polite');bar.appendChild(hint);keys.className='refuge-tv-map-keys';bar.appendChild(keys);box.appendChild(bar);
   function button(label,title,callback){
     var b=document.createElement('button');b.type='button';b.textContent=label;b.setAttribute('aria-label',title);
     b.addEventListener('click',callback);keys.appendChild(b);return b;
@@ -32,9 +32,8 @@ const map=L.map('map').setView([42.55,1.67],12);
   var exitLabel=({es:'Volver al parte',en:'Back to the report',ca:'Tornar al comunicat',fr:'Retour au bulletin'})[lang]||'Volver al parte';
   function exitPart(){window.parent.postMessage({type:'refuge-tv-ski-close'},location.origin);}
   var exitButton=gated?button(exitLabel,exitLabel,exitPart):null;
-  if(exitButton){bar.appendChild(exitButton);exitButton.style.marginTop='8px';}
   var controls=gated?[plus,minus,pan,exitButton]:[plus,minus,pan];
-  function render(){keys.hidden=!active;hint.textContent=t[active?1:0];}
+  function render(){keys.hidden=!active&&!gated;[plus,minus,pan].forEach(function(b){b.hidden=!active;});hint.textContent=t[active?1:0];}
   function focus(el){try{el.focus({preventScroll:true});}catch(_){el.focus();}}
   function ours(){return host.history.state&&host.history.state[stateKey]===marker;}
   function enter(){
