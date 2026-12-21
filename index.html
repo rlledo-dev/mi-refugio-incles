@@ -886,7 +886,7 @@ function openRefugeRoatTest(){
  if(photo.disabled||!(refugeGuest.roatCheckin.completedSlots||[]).includes(activeSlot)){status.textContent=tr('Completa los campos obligatorios del huésped.');return;}
  const slot=activeSlot,file=pendingPhotos.get(slot);
  if(!file){
- const input=document.createElement('input');input.type='file';input.accept='image/jpeg,image/png,image/webp';input.setAttribute('capture','environment');
+ const input=document.createElement('input');input.type='file';input.accept='image/jpeg,image/png,image/webp';
  input.onchange=()=>{
  const selected=input.files?.[0];if(!selected||!d.open||activeSlot!==slot||refugeToken()!==token)return;
  if(selected.size>15000000||!['image/jpeg','image/png','image/webp'].includes(selected.type)){photoStatus.textContent=label('Imagen no compatible o demasiado grande','Unsupported or oversized image','Image non compatible ou trop volumineuse','Imatge incompatible o massa gran');return;}
