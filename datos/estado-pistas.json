@@ -1,20 +1,20 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-22T08:17:00+01:00",
-  "retrieved_at": "2026-12-22T07:17:43.926470+00:00",
+  "source_last_updated": "2026-12-22T09:07:00+01:00",
+  "retrieved_at": "2026-12-22T08:22:12.932459+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 50,
+      "open": 60,
       "total": 140
     },
     "lifts": {
-      "open": 43,
+      "open": 53,
       "total": 73
     },
     "skiable_km": {
-      "open": 67,
+      "open": 81,
       "total": 214
     },
     "snow_depth_cm": {
@@ -22,7 +22,7 @@
       "max": 70
     },
     "links": {
-      "open": 8,
+      "open": 10,
       "total": 14
     }
   },
@@ -31,7 +31,7 @@
       "name": "Encamp",
       "status": "open",
       "lifts": {
-        "open": 5,
+        "open": 6,
         "total": 7
       },
       "runs": {
@@ -41,13 +41,13 @@
     },
     {
       "name": "Canillo",
-      "status": "closed",
+      "status": "open",
       "lifts": {
-        "open": 0,
+        "open": 7,
         "total": 9
       },
       "runs": {
-        "open": 0,
+        "open": 5,
         "total": 15
       }
     },
@@ -71,7 +71,7 @@
         "total": 17
       },
       "runs": {
-        "open": 16,
+        "open": 17,
         "total": 35
       }
     },
@@ -91,11 +91,11 @@
       "name": "Grau Roig",
       "status": "open",
       "lifts": {
-        "open": 9,
+        "open": 11,
         "total": 15
       },
       "runs": {
-        "open": 8,
+        "open": 11,
         "total": 35
       }
     },
@@ -107,7 +107,7 @@
         "total": 11
       },
       "runs": {
-        "open": 5,
+        "open": 6,
         "total": 16
       }
     }
@@ -146,7 +146,7 @@
       "sector": "encamp",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Colibrí",
@@ -237,7 +237,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Parcialmente abierto"
+      "status": "Abierto"
     },
     {
       "name": "Xicoia",
@@ -279,21 +279,21 @@
       "sector": "canillo",
       "kind": "lift",
       "category": "Telecabina",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Tapís Jardí Forn",
       "sector": "canillo",
       "kind": "lift",
       "category": "Tapiz",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Tapís Tubbing",
       "sector": "canillo",
       "kind": "lift",
       "category": "Tapiz",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Encampadana",
@@ -307,28 +307,28 @@
       "sector": "canillo",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSD4 Portella",
       "sector": "canillo",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Clots",
       "sector": "canillo",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Júnior Canillo",
       "sector": "canillo",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Seig",
@@ -342,21 +342,21 @@
       "sector": "canillo",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Forn I",
       "sector": "canillo",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Forn II",
       "sector": "canillo",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Jardí Forn",
@@ -384,7 +384,7 @@
       "sector": "canillo",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Geneta",
@@ -412,7 +412,7 @@
       "sector": "canillo",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "La Font",
@@ -720,7 +720,7 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TK Gall de Bosc",
@@ -972,7 +972,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Serrat de la Posa",
@@ -1070,7 +1070,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Tapiz",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Clot",
@@ -1091,7 +1091,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TK Montmalús",
@@ -1126,7 +1126,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSD4 Cubil",
@@ -1161,7 +1161,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Xavi",
@@ -1175,7 +1175,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Pessons",
@@ -1189,14 +1189,14 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Valira 2",
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Bosc",
@@ -1518,7 +1518,7 @@
       "sector": "el-pas-de-la-casa",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Isards",
@@ -1624,12 +1624,12 @@
     {
       "from": "Canillo",
       "to": "El Tarter",
-      "status": "closed"
+      "status": "open"
     },
     {
       "from": "El Tarter",
       "to": "Canillo",
-      "status": "closed"
+      "status": "open"
     },
     {
       "from": "El Tarter",
