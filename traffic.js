@@ -278,15 +278,54 @@ function renderPilotSnapshot(el,lang,snapshot){
   if(updated!==captured)add(box,'small',t[5]+': '+updated);
  }
 }
+// Links only until an authorized live feed is available. Never show a stale phase as current.
+const ownerCopy={
+ es:['Control privado · movilidad','Tráfico','Nieve en carretera','Estado en directo no disponible en la guía. Consulta Mobilitat antes de viajar.','Abrir mapa oficial de tráfico ↗','Ver tiempos de recorrido ↗','Ver fases e incidencias vigentes ↗','Abrir mapa oficial y elegir Mapa neu ↗','Significado de los colores de nieve ↗'],
+ en:['Private mobility control','Traffic','Road snow','Live status unavailable in this guide. Check Mobilitat before travelling.','Open official traffic map ↗','View journey times ↗','View current phases and incidents ↗','Open official map and select Mapa neu ↗','Snow phase colour guide ↗'],
+ fr:['Contrôle privé · mobilité','Trafic','Neige sur les routes','État en direct indisponible dans ce guide. Consultez Mobilitat avant de voyager.','Ouvrir la carte officielle du trafic ↗','Voir les temps de trajet ↗','Voir les phases et incidents en cours ↗','Ouvrir la carte officielle et choisir Mapa neu ↗','Signification des couleurs de neige ↗'],
+ ca:['Control privat · mobilitat','Trànsit','Neu a la carretera','Estat en directe no disponible a la guia. Consulta Mobilitat abans de sortir.','Obrir mapa oficial de trànsit ↗','Veure temps de recorregut ↗','Veure fases i incidències vigents ↗','Obrir mapa oficial i triar Mapa neu ↗','Significat dels colors de la neu ↗']
+};
+const ownerStatusCopy={
+ es:['Última lectura de Mobilitat','Actualización antigua · NO utilizar como estado actual','Sin dato válido para esta categoría'],
+ en:['Last reading from Mobilitat','Stale update · NOT current conditions','No valid data for this category'],
+ fr:['Dernier relevé de Mobilitat','Relevé ancien · NE PAS utiliser comme état actuel','Aucune donnée valide pour cette catégorie'],
+ ca:['Darrera lectura de Mobilitat','Dada antiga · NO utilitzar com a estat actual','Sense dada vàlida per a aquesta categoria']};
+function validOwnerSnapshot(s){
+ const at=Date.parse(s?.capturedAt);
+ return s?.v===1&&s.source==='Mobilitat'&&Number.isFinite(at)&&at<=Date.now()+30000&&
+ typeof s.fresh==='boolean'&&[s.trafficSummary,s.snowSummary].every(x=>x===null||(typeof x==='string'&&x.length<=4000));
+}
+function ownerFresh(s){return validOwnerSnapshot(s)&&s.fresh===true&&Date.now()-Date.parse(s.capturedAt)<=900000;}
+function snapshotKey(s){return validOwnerSnapshot(s)?JSON.stringify([s.capturedAt,ownerFresh(s),s.trafficSummary,s.snowSummary]):'';}
+function renderOwnerPanel(el,lang,snapshot,initial=0) {
+ const t=ownerCopy[lang]||ownerCopy.es;
+ const card=document.createElement('section');card.className='card traffic-owner-panel';
+ const heading=document.createElement('h3');heading.textContent=t[0];card.append(heading);
+ const tabs=document.createElement('div');tabs.className='traffic-official-links';
+ const status=document.createElement('p');status.className='traffic-note';status.setAttribute('role','status');status.textContent=t[3];
+ const links=document.createElement('div');links.className='traffic-official-links';
+ const buttons=[1,2].map(n=>{const b=document.createElement('button');b.type='button';b.className='link traffic-link';b.textContent=t[n];tabs.append(b);return b;});
+ const add=(path,label)=>{const a=document.createElement('a');a.className='link traffic-link';a.href=base+path;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;links.append(a);};
+ function select(n){el.dataset.ownerSelected=String(n);buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));links.replaceChildren();
+  const c=ownerStatusCopy[lang]||ownerStatusCopy.es;
+  if(validOwnerSnapshot(snapshot)){const stamp=new Intl.DateTimeFormat(lang,{timeZone:'Europe/Andorra',dateStyle:'short',timeStyle:'short'}).format(new Date(snapshot.capturedAt));const summary=n===0?snapshot.trafficSummary:snapshot.snowSummary;status.textContent=c[0]+': '+stamp+' · '+(ownerFresh(snapshot)?(summary||c[2]):c[1]);}
+  else status.textContent=t[3];
+  if(n===0){add('',t[4]);add('temps-recorregut',t[5]);add('totes-incidencies',t[6]);}
+  else {add('totes-incidencies',t[6]);add('',t[7]);add('colors-neu',t[8]);}
+ }
+ buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
+ card.append(tabs,status,links);el.append(card);select(initial===1?1:0);
+}
 function render(root,lang=window.RefugeI18n.language,access=null){
   const t=copy[lang]||copy.es; lang=copy[lang]?lang:'es'; const u=ui[lang]; dispose();
-  const el=document.createElement('section');el.className='refuge-traffic';el.lang=lang;el.dataset.pilotState='off';el.dataset.trafficGuest=String(access?.confirmed===true);el.setAttribute('data-i18n-fixed','');
+  const el=document.createElement('section');el.className='refuge-traffic';el.lang=lang;el.dataset.pilotState='off';el.dataset.trafficGuest=String(access?.confirmed===true);el.dataset.ownerTraffic=String(access?.ownerTraffic===true);el.setAttribute('data-i18n-fixed','');
   const link=(path,label)=>'<a class="link traffic-link" href="'+base+path+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>';
   const buttons='<div class="traffic-official-links">'+link('',officialButtons[lang][0])+'</div>';
   el.innerHTML='<header class="traffic-header"><h2>🚗 '+t.heading+'</h2><label><span class="traffic-sr">'+t.language+'</span><select class="traffic-language" aria-label="'+t.language+'"><option value="es">ES</option><option value="en">EN</option><option value="fr">FR</option><option value="ca">CA</option></select></label></header>'
    +'<div class="card traffic-card"><h3>'+u[0]+'</h3><p class="traffic-note">'+u[1]+'</p><div class="traffic-andorra-map" aria-label="'+u[0]+'" style="height:clamp(240px,50vh,420px);border:1px solid #d6e5e8;border-radius:12px;overflow:hidden;margin:10px 0"></div>'+buttons+'</div>'+(access?.confirmed===true?'<div class="traffic-guest-status" hidden></div>':'');
+  if(access?.ownerTraffic===true){el.dataset.ownerSnapshot=snapshotKey(access.snapshot);renderOwnerPanel(el,lang,access.snapshot,access.selected);}
   root.replaceChildren(el);mountMap(el,u);
   const select=el.querySelector('select');select.value=lang;select.addEventListener('change',()=>{render(root,select.value,access);root.querySelector('select').focus()});
 }
-window.RefugeTraffic={render};
+window.RefugeTraffic={render,snapshotKey};
 })();
