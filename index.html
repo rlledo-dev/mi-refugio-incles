@@ -174,7 +174,7 @@ let stored;try{stored=localStorage.getItem("refuge.language")}catch{}
 let language=multilingualEnabled?(valid(new URL(location.href).searchParams.get("lang"))||valid(stored)||(navigator.languages||[navigator.language]).map(valid).find(Boolean)||"es"):"es";
 const dictionaries={"es":{"quick.label":"Accesos rápidos","quick.uber":"Pedir un viaje","quick.xerpa":"Comida a domicilio, supermercado y taxi","quick.luclic":"Bus a demanda","city.0":"Volver","city.1":"Comida, supermercado y taxis en Andorra.","city.2":"Comida a domicilio","city.3":"Pide en los restaurantes de la app y come en casa.","city.4":"Supermercados","city.5":"Haz la compra y recíbela en casa.","city.6":"Transportes","city.7":"Reserva un taxi para moverte por Andorra o un coche con conductor con Move para ir a España.","city.8":"Para pedir, necesitas instalar CityXerpa. Introduce la dirección del alojamiento en la app para ver qué llega, cuánto cuesta y cuándo.","city.9":"Instalar CityXerpa","luclic.0":"Volver","luclic.1":"Bus a demanda","luclic.2":"L’Uclic es el bus con reserva previa de la parroquia de Canillo.","luclic.3":"Marca en el mapa la parada de salida y la de llegada.","luclic.4":"Usa las paradas de autobús que salen en el mapa. Las dos de Les Moles están delante del apartamento.","luclic.5":"Indica la hora y cuántas personas viajáis. Luego confirma la reserva.","luclic.6":"El billete sencillo se puede pagar a bordo.","luclic.7":"Reservar en la web","luclic.8":"Selecciona la zona de Canillo.","luclic.9":"Les Moles 162 · Baixada: hacia El Tarter, Canillo y Meritxell.","luclic.10":"Les Moles 161 · Pujada: hacia Soldeu y Bordes d’Envalira.","luclic.11":"¿Hasta dónde llega?","luclic.12":"Dentro de la parroquia de Canillo, entre Meritxell y Bordes d’Envalira. Puedes ir a pistas en El Tarter o Soldeu, a comprar en Canillo o a visitar el santuario de Meritxell. No llega a Encamp.","luclic.fare":"Precio mostrado en L’Uclic: 1,05 € por persona y trayecto. Consultado el 14/12/2026; confirma el importe al reservar.","city.foodFee":"Envío orientativo: 3,39–5,49 €.","city.groceryFee":"Envío orientativo: 4,99–6,50 €.","city.feeNote":"Precios de envío observados el 14/12/2026. Pueden variar según el comercio y tu dirección; comprueba el importe en la app."},"en":{"quick.label":"Quick links","quick.uber":"Request a ride","quick.xerpa":"Food delivery, groceries and taxis","quick.luclic":"On-demand bus","city.0":"Back","city.1":"Food, groceries and taxis in Andorra.","city.2":"Food delivery","city.3":"Order from the restaurants in the app and eat at home.","city.4":"Supermarkets","city.5":"Get your groceries delivered to your door.","city.6":"Transport","city.7":"Book a taxi to get around Andorra, or a car with a driver via Move for trips to Spain.","city.8":"To place an order, install CityXerpa. Enter your accommodation address in the app to check availability, prices and delivery times.","city.9":"Install CityXerpa","luclic.0":"Back","luclic.1":"On-demand bus","luclic.2":"L’Uclic is Canillo parish’s pre-booked bus service.","luclic.3":"Choose your pickup and drop-off stops on the map.","luclic.4":"Use the bus stops shown on the map. Both Les Moles stops are outside the apartment.","luclic.5":"Choose a time and the number of passengers, then confirm your booking.","luclic.6":"You can pay for a single ticket on board.","luclic.7":"Book on the website","luclic.8":"Select the Canillo area.","luclic.9":"Les Moles 162 · Baixada: towards El Tarter, Canillo and Meritxell.","luclic.10":"Les Moles 161 · Pujada: towards Soldeu and Bordes d’Envalira.","luclic.11":"Where does it go?","luclic.12":"Within Canillo parish, between Meritxell and Bordes d’Envalira. Use it for the slopes in El Tarter or Soldeu, shopping in Canillo or a visit to Meritxell Sanctuary. It does not go to Encamp.","luclic.fare":"Fare shown in L’Uclic: €1.05 per person, one way. Checked on 14 December 2026; confirm the fare when booking.","city.foodFee":"Estimated delivery: €3.39–€5.49.","city.groceryFee":"Estimated delivery: €4.99–€6.50.","city.feeNote":"Delivery fees observed on 14 December 2026. They may vary by store and address; check the fee in the app."},"fr":{"quick.label":"Accès rapides","quick.uber":"Commander une course","quick.xerpa":"Repas livrés, supermarché et taxis","quick.luclic":"Bus à la demande","city.0":"Retour","city.1":"Repas, supermarché et taxis en Andorre.","city.2":"Livraison de repas","city.3":"Commandez auprès des restaurants de l’application et mangez à la maison.","city.4":"Supermarchés","city.5":"Faites livrer vos courses à domicile.","city.6":"Transports","city.7":"Réservez un taxi pour vous déplacer en Andorre ou une voiture avec chauffeur via Move pour aller en Espagne.","city.8":"Pour commander, installez CityXerpa. Indiquez l’adresse de votre hébergement dans l’application pour vérifier la disponibilité, les prix et les délais.","city.9":"Installer CityXerpa","luclic.0":"Retour","luclic.1":"Bus à la demande","luclic.2":"L’Uclic est le bus sur réservation de la paroisse de Canillo.","luclic.3":"Choisissez sur la carte les arrêts de départ et d’arrivée.","luclic.4":"Utilisez les arrêts affichés sur la carte. Les deux arrêts Les Moles sont devant l’appartement.","luclic.5":"Indiquez l’heure et le nombre de voyageurs, puis confirmez la réservation.","luclic.6":"Le billet simple peut être payé à bord.","luclic.7":"Réserver sur le site","luclic.8":"Sélectionnez la zone de Canillo.","luclic.9":"Les Moles 162 · Baixada : vers El Tarter, Canillo et Meritxell.","luclic.10":"Les Moles 161 · Pujada : vers Soldeu et Bordes d’Envalira.","luclic.11":"Jusqu’où va le bus ?","luclic.12":"Dans la paroisse de Canillo, entre Meritxell et Bordes d’Envalira. Prenez-le pour skier à El Tarter ou Soldeu, faire vos courses à Canillo ou visiter le sanctuaire de Meritxell. Il ne dessert pas Encamp.","luclic.fare":"Tarif affiché dans L’Uclic : 1,05 € par personne et par trajet. Consulté le 14/12/2026 ; confirmez le prix lors de la réservation.","city.foodFee":"Livraison indicative : 3,39–5,49 €.","city.groceryFee":"Livraison indicative : 4,99–6,50 €.","city.feeNote":"Frais de livraison relevés le 14/12/2026. Ils peuvent varier selon le commerce et l’adresse ; vérifiez le montant dans l’application."},"ca":{"quick.label":"Accessos ràpids","quick.uber":"Demanar un viatge","quick.xerpa":"Menjar a domicili, supermercat i taxi","quick.luclic":"Bus a demanda","city.0":"Torna","city.1":"Menjar, supermercat i taxis a Andorra.","city.2":"Menjar a domicili","city.3":"Demana als restaurants de l’app i menja a casa.","city.4":"Supermercats","city.5":"Fes la compra i rep-la a casa.","city.6":"Transports","city.7":"Reserva un taxi per moure’t per Andorra o un cotxe amb conductor amb Move per anar a Espanya.","city.8":"Per fer una comanda, cal instal·lar CityXerpa. Introdueix l’adreça de l’allotjament a l’app per veure la disponibilitat, els preus i els terminis.","city.9":"Instal·la CityXerpa","luclic.0":"Torna","luclic.1":"Bus a demanda","luclic.2":"L’Uclic és el bus amb reserva prèvia de la parròquia de Canillo.","luclic.3":"Marca al mapa la parada de sortida i la d’arribada.","luclic.4":"Fes servir les parades que surten al mapa. Les dues parades de Les Moles són davant de l’apartament.","luclic.5":"Indica l’hora i quantes persones viatgeu. Després confirma la reserva.","luclic.6":"El bitllet senzill es pot pagar a bord.","luclic.7":"Reservar al web","luclic.8":"Selecciona la zona de Canillo.","luclic.9":"Les Moles 162 · Baixada: cap a El Tarter, Canillo i Meritxell.","luclic.10":"Les Moles 161 · Pujada: cap a Soldeu i Bordes d’Envalira.","luclic.11":"Fins on arriba?","luclic.12":"Dins la parròquia de Canillo, entre Meritxell i Bordes d’Envalira. Pots anar a pistes a El Tarter o Soldeu, a comprar a Canillo o a visitar el santuari de Meritxell. No arriba a Encamp.","luclic.fare":"Preu mostrat a L’Uclic: 1,05 € per persona i trajecte. Consultat el 14/12/2026; confirma l’import en fer la reserva.","city.foodFee":"Enviament orientatiu: 3,39–5,49 €.","city.groceryFee":"Enviament orientatiu: 4,99–6,50 €.","city.feeNote":"Preus d’enviament observats el 14/12/2026. Poden variar segons el comerç i l’adreça; comprova l’import a l’app."}};
 function t(key,fallback=key,values={}){return (dictionaries[language][key]??dictionaries.es[key]??fallback).replace(/\{([\w]+)\}/g,(m,k)=>Object.hasOwn(values,k)?String(values[k]):m)}
-function render(){document.documentElement.lang=language;document.querySelectorAll("[data-i18n]").forEach(el=>{el.dataset.i18nFallback??=el.textContent;el.textContent=t(el.dataset.i18n,el.dataset.i18nFallback)});document.querySelectorAll("[data-i18n-label]").forEach(el=>{el.setAttribute("aria-label",t(el.dataset.i18nLabel));el.title=t(el.dataset.i18nLabel)});document.querySelectorAll(".refuge-version").forEach(el=>{el.textContent="v1.4.78 · "+language.toUpperCase();el.setAttribute("aria-label",language==="en"?"App version":"Versión de la aplicación")});document.dispatchEvent(new CustomEvent("refuge:language",{detail:{language}}))}
+function render(){document.documentElement.lang=language;document.querySelectorAll("[data-i18n]").forEach(el=>{el.dataset.i18nFallback??=el.textContent;el.textContent=t(el.dataset.i18n,el.dataset.i18nFallback)});document.querySelectorAll("[data-i18n-label]").forEach(el=>{el.setAttribute("aria-label",t(el.dataset.i18nLabel));el.title=t(el.dataset.i18nLabel)});document.querySelectorAll(".refuge-version").forEach(el=>{el.textContent="v1.4.79 · "+language.toUpperCase();el.setAttribute("aria-label",language==="en"?"App version":"Versión de la aplicación")});document.dispatchEvent(new CustomEvent("refuge:language",{detail:{language}}))}
 function setLanguage(value){if(!multilingualEnabled)return;const next=valid(value);if(!next)return;language=next;try{localStorage.setItem("refuge.language",next)}catch{}const url=new URL(location.href);url.searchParams.set("lang",next);history.replaceState(history.state,"",url);render()}
 window.RefugeI18n={multilingualEnabled,locale:()=>({es:"es-ES",en:"en-GB",fr:"fr-FR",ca:"ca-ES"}[language]),t,setLanguage,get language(){return language},register(locale,entries){if(supported.includes(locale))Object.assign(dictionaries[locale],entries)},render};
 })();
@@ -183,7 +183,7 @@ window.RefugeI18n={multilingualEnabled,locale:()=>({es:"es-ES",en:"en-GB",fr:"fr
 <button type="button" data-dock-panel="explore" data-i18n-label="search" aria-label="Buscar en la guía" title="Buscar" onclick="openGuideSearch()"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.4 4.4"/></svg></button>
 <button type="button" data-dock-panel="stay" data-i18n-label="stay" aria-label="Mi estancia" title="Mi estancia" onclick="show('stay')"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v2M7.5 10v7M16.5 10v7"/></svg></button>
 <a id="refugeHostContact" href="mailto:mi.refugio.incles@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a>
-<span class="refuge-version" aria-label="Versión de la aplicación">v1.4.78</span></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="./wifi-qr.js"></script><script>
+<span class="refuge-version" aria-label="Versión de la aplicación">v1.4.79</span></nav><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script><script src="./wifi-qr.js"></script><script>
 let refugeLiveHostPhone='';
 function refugeContactLabel(){return refugeLiveHostPhone?'WhatsApp':'Email'}
 function refugeContactHref(message=''){return refugeLiveHostPhone?'https://wa.me/'+refugeLiveHostPhone+(message?'?text='+encodeURIComponent(message):''):'mailto:mi.refugio.incles@gmail.com'+(message?'?subject='+encodeURIComponent('Mi Refugio en Incles')+'&body='+encodeURIComponent(message):'')}
@@ -559,16 +559,26 @@ const REFUGE_SKI_LOCKERS=Object.freeze({
 });
 let refugeArrivalMap=null,refugeStayKey=null;
 let refugeGuest=null,refugePaymentDataFresh=false,refugeExpiryTimer,refugeRefreshTimer,refugeRequest=null,refugeRequestVersion=0,skiLockerMap=null;
+let refugeSessionToken='',refugeSessionWallDeadline=0,refugeSessionMonoDeadline=0,refugeKnownExpired=false,refugeStorageTimer,refugeStorageSweepVersion=0,refugeRoatSession=null;
 // La instalación usa la URL del documento; solo la PWA instalada conserva una credencial validada.
 const REFUGE_TOKEN_KEY='refuge-installed-reservation-v1';
 function refugeStandalone(){return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}
-function refugeForgetToken(){try{localStorage.removeItem(REFUGE_TOKEN_KEY)}catch(_){}}
+function refugeForgetToken(token){
+ try{const raw=localStorage.getItem(REFUGE_TOKEN_KEY);if(token){if(!raw)return;try{if(JSON.parse(raw)?.token!==token)return}catch(_){}}localStorage.removeItem(REFUGE_TOKEN_KEY)}catch(_){}
+}
+function refugeForgetConsent(token){
+ if(!/^[a-f0-9]{64}$/.test(token||''))return;
+ try{localStorage.removeItem('refuge.activity.consent.v2.'+token.slice(-16))}catch(_){}
+}
+function refugeReadStoredToken(){
+ try{const saved=JSON.parse(localStorage.getItem(REFUGE_TOKEN_KEY)||'null');if(saved&&/^[a-f0-9]{64}$/.test(saved.token)&&Number.isFinite(saved.expiresAt)&&Date.now()<saved.expiresAt)return saved;if(saved){refugeForgetConsent(saved.token);refugeForgetToken()}}catch(_){refugeForgetToken()}
+ return null;
+}
 function refugeToken(){
  const params=new URLSearchParams(location.search);
  if(params.has('reserva'))return params.get('reserva')||'';
  if(!refugeStandalone())return '';
- try{const saved=JSON.parse(localStorage.getItem(REFUGE_TOKEN_KEY)||'null');if(saved&&/^[a-f0-9]{64}$/.test(saved.token)&&Number.isFinite(saved.expiresAt)&&Date.now()<saved.expiresAt)return saved.token;refugeForgetToken()}catch(_){}
- return '';
+ return refugeReadStoredToken()?.token||'';
 }
 function refugeRememberToken(token,expiresAt){if(refugeStandalone())try{localStorage.setItem(REFUGE_TOKEN_KEY,JSON.stringify({token,expiresAt}))}catch(_){}}
 // Instantánea privada cifrada en el dispositivo. La clave deriva del enlace secreto de la reserva.
@@ -576,10 +586,72 @@ function refugeRememberToken(token,expiresAt){if(refugeStandalone())try{localSto
 const REFUGE_OFFLINE_DB='refuge-private-v1';
 function refugeOfflineDb(){return new Promise((resolve,reject)=>{const req=indexedDB.open(REFUGE_OFFLINE_DB,1);req.onupgradeneeded=()=>req.result.createObjectStore('bookings');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
 async function refugeOfflineKey(token){const raw=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('refuge-offline-v1:'+token));return crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['encrypt','decrypt'])}
-async function refugeOfflineStore(token,data){if(!validateRefugeGuest(data)||!crypto?.subtle||!('indexedDB'in window))return;const key=await refugeOfflineKey(token),iv=crypto.getRandomValues(new Uint8Array(12));const payload=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify({...data,guest:{...data.guest,hostWhatsApp:undefined}})));const db=await refugeOfflineDb();try{await new Promise((resolve,reject)=>{const tx=db.transaction('bookings','readwrite');tx.objectStore('bookings').put({iv:Array.from(iv),payload:Array.from(new Uint8Array(payload)),expiresAt:data.expiresAt},token);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}finally{db.close()}}
-async function refugeOfflineDelete(token){if(!('indexedDB'in window))return;const db=await refugeOfflineDb();try{await new Promise((resolve,reject)=>{const tx=db.transaction('bookings','readwrite');tx.objectStore('bookings').delete(token);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}finally{db.close()}}
-async function refugeOfflineLoad(token){if(!crypto?.subtle||!('indexedDB'in window))return null;const db=await refugeOfflineDb();let entry;try{entry=await new Promise((resolve,reject)=>{const tx=db.transaction('bookings','readonly');const req=tx.objectStore('bookings').get(token);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}finally{db.close()}if(!entry)return null;if(!Number.isFinite(entry.expiresAt)||Date.now()>=entry.expiresAt){await refugeOfflineDelete(token);return null}try{const key=await refugeOfflineKey(token);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(entry.iv)},key,new Uint8Array(entry.payload));const data=JSON.parse(new TextDecoder().decode(plain));return validateRefugeGuest(data)&&Date.now()<data.expiresAt?data:null}catch(_){await refugeOfflineDelete(token);return null}}
-function refugeApplyOffline(data){clearTimeout(refugeExpiryTimer);refugeGuest=data.guest;refugePaymentDataFresh=false;refugeSyncBusAccess();refugeSyncTrafficAccess();refugeUpdateContact();renderRefugeWelcome();renderRefugeWifi();renderRefugeStay();renderRefugeExtras();refreshVisibleSkiLocker();setRefugeConnectionStatus('Sin conexión: mostrando la última copia guardada de tu reserva. Puede contener datos desactualizados.');refugeExpiryTimer=setTimeout(()=>{clearRefugeGuest();refreshVisibleSkiLocker()},Math.min(data.expiresAt-Date.now(),2147483647))}
+// No se borra el enlace almacenado en el historial/URL ni la reserva del servidor.
+async function refugePurgeExpiredStorage(){
+ const version=++refugeStorageSweepVersion,now=Date.now();clearTimeout(refugeStorageTimer);
+ let next=Infinity;
+ try{
+  localStorage.removeItem('refuge-reservation-token'); // clave obsoleta sin caducidad verificable
+  const raw=localStorage.getItem(REFUGE_TOKEN_KEY);
+  if(raw){let saved;try{saved=JSON.parse(raw)}catch(_){}if(!saved||!Number.isFinite(saved.expiresAt)||!/^[a-f0-9]{64}$/.test(saved.token||'')||saved.expiresAt<=now){refugeForgetConsent(saved?.token);refugeForgetToken()}else next=saved.expiresAt}
+ }catch(_){}
+ if('indexedDB'in window)try{
+  const db=await refugeOfflineDb();const expired=[];
+  try{await new Promise((resolve,reject)=>{
+   const tx=db.transaction('bookings','readwrite'),req=tx.objectStore('bookings').openCursor();
+   req.onsuccess=()=>{const cursor=req.result;if(!cursor)return;const expiry=cursor.value?.expiresAt;
+    if(!Number.isFinite(expiry)||expiry<=now){expired.push(String(cursor.primaryKey));cursor.delete()}else next=Math.min(next,expiry);
+    cursor.continue();
+   };
+   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+  })}finally{db.close()}
+  for(const token of expired)refugeForgetConsent(token)
+ }catch(_){}
+ if(version===refugeStorageSweepVersion&&Number.isFinite(next))refugeStorageTimer=setTimeout(()=>refugePurgeExpiredStorage(),Math.max(1,Math.min(next-Date.now(),2147483647)));
+}
+async function refugeOfflineStore(token,data,version){
+ if(!validateRefugeGuest(data)||!crypto?.subtle||!('indexedDB'in window)||data.expiresAt<=Date.now())return;
+ const key=await refugeOfflineKey(token),iv=crypto.getRandomValues(new Uint8Array(12));const payload=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify({...data,guest:{...data.guest,hostWhatsApp:undefined}})));
+ if(version!==refugeRequestVersion||refugeSessionToken!==token||refugeSessionRemaining()<=0||data.expiresAt<=Date.now())return;
+ const db=await refugeOfflineDb();try{
+  if(version!==refugeRequestVersion||refugeSessionToken!==token||refugeSessionRemaining()<=0||data.expiresAt<=Date.now())return;
+  await new Promise((resolve,reject)=>{const tx=db.transaction('bookings','readwrite');tx.objectStore('bookings').put({iv:Array.from(iv),payload:Array.from(new Uint8Array(payload)),expiresAt:data.expiresAt},token);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)});
+ }finally{db.close()}
+ refugePurgeExpiredStorage().catch(()=>{});
+}
+async function refugeOfflineDelete(token){refugeForgetConsent(token);if(!('indexedDB'in window))return;const db=await refugeOfflineDb();try{await new Promise((resolve,reject)=>{const tx=db.transaction('bookings','readwrite');tx.objectStore('bookings').delete(token);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error)})}finally{db.close()}}
+async function refugeOfflineLoad(token){
+ if(!crypto?.subtle||!('indexedDB'in window))return null;const db=await refugeOfflineDb();let entry;
+ try{entry=await new Promise((resolve,reject)=>{const tx=db.transaction('bookings','readonly');const req=tx.objectStore('bookings').get(token);req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}finally{db.close()}
+ if(!entry)return null;if(!Number.isFinite(entry.expiresAt)||Date.now()>=entry.expiresAt){refugeForgetToken(token);await refugeOfflineDelete(token);return null}
+ try{const key=await refugeOfflineKey(token);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(entry.iv)},key,new Uint8Array(entry.payload));const data=JSON.parse(new TextDecoder().decode(plain));if(validateRefugeGuest(data)&&Date.now()<data.expiresAt)return data;refugeForgetToken(token);await refugeOfflineDelete(token);return null}catch(_){await refugeOfflineDelete(token);return null}
+}
+function refugeSessionRemaining(){
+ return refugeSessionToken?Math.min(refugeSessionWallDeadline-Date.now(),refugeSessionMonoDeadline-performance.now()):0;
+}
+function refugeEndSession(token,{expired=false}={}){
+ ++refugeRequestVersion;refugeRequest?.abort();refugeRequest=null;clearTimeout(refugeRefreshTimer);clearTimeout(refugeExpiryTimer);
+ if(expired)refugeKnownExpired=true;refugeSessionToken='';refugeSessionWallDeadline=0;refugeSessionMonoDeadline=0;
+ refugeForgetToken(token);refugeOfflineDelete(token).catch(()=>{});refugePurgeExpiredStorage().catch(()=>{});
+ clearRefugeGuest();refreshVisibleSkiLocker();setRefugeConnectionStatus('');
+}
+function refugeExpireIfDue(){
+ if(refugeSessionToken&&refugeSessionRemaining()<=0){refugeEndSession(refugeSessionToken,{expired:true});return true}
+ return false;
+}
+function refugeScheduleExpiry(token,expiresAt,remaining){
+ clearTimeout(refugeExpiryTimer);refugeSessionToken=token;
+ refugeSessionWallDeadline=Date.now()+remaining;refugeSessionMonoDeadline=performance.now()+remaining;
+ const tick=()=>{if(refugeSessionToken!==token)return;if(!refugeExpireIfDue())refugeExpiryTimer=setTimeout(tick,Math.max(1,Math.min(refugeSessionRemaining(),2147483647)))};
+ refugeExpiryTimer=setTimeout(tick,Math.max(1,Math.min(remaining,2147483647)));
+}
+function refugeApplyOffline(token,data){
+ const remaining=data.expiresAt-Date.now();if(remaining<=0){refugeEndSession(token,{expired:true});return}
+ // No ampliar jamás una sesión cuyo límite ya fue verificado con la hora del servidor.
+ const bounded=refugeSessionToken===token?Math.min(remaining,refugeSessionRemaining()):remaining;
+ if(bounded<=0){refugeEndSession(token,{expired:true});return}
+ refugeScheduleExpiry(token,data.expiresAt,bounded);refugeGuest=data.guest;refugePaymentDataFresh=false;refugeSyncBusAccess();refugeSyncTrafficAccess();refugeUpdateContact();renderRefugeWelcome();renderRefugeWifi();renderRefugeStay();renderRefugeExtras();refreshVisibleSkiLocker();refugeRoatSession?.resume();setRefugeConnectionStatus('Sin conexión: mostrando la última copia guardada de tu reserva. Puede contener datos desactualizados.');
+}
 function formatRefugeDate(s){const a=String(s||'').split('-');if(a.length!==3)return s;if(RefugeI18n.language==='en')return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(s+'T00:00:00Z'));return a[2]+'/'+a[1]+'/'+a[0]}
 function setRefugeConnectionStatus(message){
  document.querySelectorAll('.refuge-connection-status').forEach(n=>n.remove());
@@ -608,9 +680,10 @@ function refugeSyncBusAccess(){
  frame?.contentWindow?.postMessage({type:'refuge-bus-access',allowed:refugeHasConfirmedOnlineBooking(),language:document.documentElement.lang},location.origin);
 }
 window.addEventListener('message',e=>{const frame=document.getElementById('ownBusFrame');if(e.origin===location.origin&&frame&&e.source===frame.contentWindow&&e.data?.type==='refuge-bus-ready')refugeSyncBusAccess();});
-function clearRefugeGuest(){
+function clearRefugeGuest({preserveRoat=false}={}){
  closeRefugeServiceVoucher();
- clearTimeout(refugeExpiryTimer);refugeGuest=null;refugePaymentDataFresh=false;refugeSyncBusAccess();refugeSyncTrafficAccess();refugeUpdateContact();renderRefugeWelcome();renderRefugeWifi();renderRefugeStay();renderRefugeExtras();
+ if(preserveRoat)refugeRoatSession?.suspend();else refugeRoatSession?.close();
+ refugeGuest=null;refugePaymentDataFresh=false;refugeSyncBusAccess();refugeSyncTrafficAccess();refugeUpdateContact();renderRefugeWelcome();renderRefugeWifi();renderRefugeStay();renderRefugeExtras();
  document.querySelectorAll('.ski-private').forEach(n=>n.remove());
  closeLockerPass();
 }
@@ -664,32 +737,45 @@ async function loadRefugeTv(){
 }
 async function loadRefugeGuest(){
  if(refugeTvMode())return loadRefugeTv();
+ refugePurgeExpiredStorage().catch(()=>{});
+ if(refugeKnownExpired||refugeExpireIfDue())return;
  const version=++refugeRequestVersion;
  if(refugeRequest)refugeRequest.abort();
  clearTimeout(refugeRefreshTimer);
  const token=refugeToken();
- if(!/^[a-f0-9]{64}$/.test(token)||!REFUGE_RESERVATION_API||document.hidden){clearRefugeGuest();setRefugeConnectionStatus('');return}
+ if(!/^[a-f0-9]{64}$/.test(token)||!REFUGE_RESERVATION_API||document.hidden){clearRefugeGuest({preserveRoat:document.hidden});setRefugeConnectionStatus('');return}
  if(!refugeGuest)setRefugeConnectionStatus('Conectando con el servidor de reservas…');
  const controller=new AbortController();refugeRequest=controller;
  const timeout=setTimeout(()=>controller.abort(),15000),started=performance.now();
  try{
   const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token}),signal:controller.signal});
+  if(version!==refugeRequestVersion)return;
+  if([401,403,410].includes(response.status)){refugeEndSession(token);return}
   if(!response.ok)throw Error('Consulta no disponible');
   const data=await response.json();
   if(version!==refugeRequestVersion)return;
-  // Mantener la tarjeta de recogida abierta durante una revalidación correcta.
-  const remaining=validateRefugeGuest(data)?data.expiresAt-data.serverNow-(performance.now()-started):0;
+  const valid=validateRefugeGuest(data),remaining=valid?data.expiresAt-data.serverNow-(performance.now()-started):0;
   if(!document.hidden&&remaining>0){
-   clearTimeout(refugeExpiryTimer);
-   refugeRememberToken(token,data.expiresAt);refugeGuest=data.guest;refugePaymentDataFresh=true;refugeSyncBusAccess();refugeSyncTrafficAccess();refugeUpdateContact(data.guest.hostWhatsApp);setRefugeConnectionStatus('');refugeOfflineStore(token,data).catch(()=>{});renderRefugeWelcome();renderRefugeWifi();renderRefugeStay();renderRefugeExtras();
+   refugeScheduleExpiry(token,data.expiresAt,remaining);
+   refugeRememberToken(token,data.expiresAt);refugeGuest=data.guest;refugePaymentDataFresh=true;refugeSyncBusAccess();refugeSyncTrafficAccess();refugeUpdateContact(data.guest.hostWhatsApp);setRefugeConnectionStatus('');refugeOfflineStore(token,data,version).catch(()=>{});renderRefugeWelcome();renderRefugeWifi();renderRefugeStay();renderRefugeExtras();
    refreshVisibleSkiLocker();
    if(document.getElementById('lockerPass')?.open)renderLockerPass();
-   refugeExpiryTimer=setTimeout(()=>{clearRefugeGuest();refreshVisibleSkiLocker()},Math.min(remaining,2147483647));
-  }else {if(refugeStandalone())refugeForgetToken();refugeOfflineDelete(token).catch(()=>{});clearRefugeGuest();setRefugeConnectionStatus('No hemos podido cargar la reserva. Reconectando con el servidor… Se reintentará automáticamente.');}
- }catch(_){if(version===refugeRequestVersion){const cached=await refugeOfflineLoad(token).catch(()=>null);if(version!==refugeRequestVersion)return;if(cached&&!document.hidden)refugeApplyOffline(cached);else{clearRefugeGuest();setRefugeConnectionStatus('Conexión temporalmente no disponible. Reconectando con el servidor… Se reintentará automáticamente.');}}}
- finally{
+   refugeRoatSession?.resume();
+  }else if(!document.hidden){
+   if(valid&&remaining<=0){refugeEndSession(token,{expired:true});return}
+   // Una denegación del servidor nunca debe recuperar una copia privada offline.
+   const wasActive=refugeSessionToken===token;refugeEndSession(token);
+   if(!wasActive&&!refugeKnownExpired){setRefugeConnectionStatus('No hemos podido cargar la reserva. Reconectando con el servidor… Se reintentará automáticamente.');refugeRefreshTimer=setTimeout(loadRefugeGuest,30000)}
+  }
+ }catch(_){
+  if(version!==refugeRequestVersion||refugeExpireIfDue())return;
+  const cached=await refugeOfflineLoad(token).catch(()=>null);
+  if(version!==refugeRequestVersion||refugeExpireIfDue())return;
+  if(cached&&!document.hidden)refugeApplyOffline(token,cached);
+  else{clearRefugeGuest({preserveRoat:document.hidden});setRefugeConnectionStatus('Conexión temporalmente no disponible. Reconectando con el servidor… Se reintentará automáticamente.');}
+ }finally{
   clearTimeout(timeout);
-  if(version===refugeRequestVersion&&!document.hidden)refugeRefreshTimer=setTimeout(loadRefugeGuest,30000);
+  if(version===refugeRequestVersion&&!document.hidden&&!refugeKnownExpired)refugeRefreshTimer=setTimeout(loadRefugeGuest,30000);
  }
 }
 
@@ -702,12 +788,14 @@ function refugeVoucherLabels(){
  const lang=String(RefugeI18n.language||'es').toLowerCase().slice(0,2);
  return ({es:['Bono de servicios','Cargando bono…','No se ha podido abrir el bono. Vuelve a intentarlo.','Cerrar'],en:['Service voucher','Loading voucher…','Could not open the voucher. Please try again.','Close'],fr:['Bon de services','Chargement du bon…','Impossible d’ouvrir le bon. Réessayez.','Fermer'],ca:['Bo de serveis','Carregant el bo…','No s’ha pogut obrir el bo. Torna-ho a provar.','Tancar']})[lang]||['Bono de servicios','Cargando bono…','No se ha podido abrir el bono. Vuelve a intentarlo.','Cerrar'];
 }
+let refugeVoucherController=null;
 function closeRefugeServiceVoucher(){
+ refugeVoucherController?.abort();refugeVoucherController=null;
  const d=document.getElementById('refugeServiceVoucherDialog');
  if(d){if(d.open)d.close();d.remove();}
 }
 async function openRefugeServiceVoucher(){
- if(refugeTvMode()||refugeGuest?.voucherAvailable!==true)return;
+ if(refugeTvMode()||refugeGuest?.voucherAvailable!==true||refugeSessionRemaining()<=0)return;
  const token=refugeToken(),code=refugeGuest.bookingCode;
  if(!token||!code)return;
  closeRefugeServiceVoucher();
@@ -716,13 +804,13 @@ async function openRefugeServiceVoucher(){
  const title=document.createElement('h2');title.textContent=labels[0];title.style.margin='0 0 10px';
  const close=document.createElement('button');close.type='button';close.className='link';close.textContent=labels[3];close.style.cssText='display:block;margin:10px auto;cursor:pointer';close.onclick=closeRefugeServiceVoucher;
  const content=document.createElement('div');content.setAttribute('role','status');content.textContent=labels[1];
- d.append(title,content,close);document.body.append(d);d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();
- let timer;const controller=new AbortController();
+ d.append(title,content,close);document.body.append(d);d.addEventListener('close',()=>{if(refugeVoucherController===controller){controller.abort();refugeVoucherController=null}d.remove()},{once:true});d.showModal();
+ let timer;const controller=new AbortController();refugeVoucherController=controller;
  try{
   timer=setTimeout(()=>controller.abort(),15000);
   const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({mode:'serviceVoucher',token}),signal:controller.signal});
   const data=await response.json();
-  if(!d.isConnected||refugeGuest?.bookingCode!==code||refugeToken()!==token){d.remove();return;}
+  if(!d.isConnected||refugeGuest?.bookingCode!==code||refugeToken()!==token||refugeSessionRemaining()<=0){d.remove();return;}
   if(!response.ok||data.ok!==true||!Array.isArray(data.vouchers)||data.vouchers.length<1||data.vouchers.length>8)throw Error('voucher unavailable');
   const seen=new Set();const cards=[];
   for(const v of data.vouchers){
@@ -730,7 +818,7 @@ async function openRefugeServiceVoucher(){
    seen.add(v.page);const img=document.createElement('img');img.alt=labels[0]+' '+v.page;img.style.cssText='display:block;width:100%;height:auto;margin:8px 0 18px;border:1px solid #dce5e7;border-radius:4px';img.src='data:image/png;base64,'+v.data;cards.push(img);
   }
   content.replaceChildren(...cards);
- }catch(_){if(d.isConnected)content.textContent=labels[2];}finally{clearTimeout(timer);}
+ }catch(_){if(d.isConnected)content.textContent=labels[2];}finally{clearTimeout(timer);if(refugeVoucherController===controller)refugeVoucherController=null;}
 }
 function renderRefugeExtras(){
  const card=document.getElementById('extrasCard'),box=document.getElementById('refugeExtras');if(!card||!box)return;
@@ -806,7 +894,8 @@ function renderRefugeCheckin(){
  button.onclick=()=>openRefugeRoatTest();
 }
 function openRefugeRoatTest(){
- if(refugeGuest?.roatCheckin?.enabled!==true)return;
+ if(refugeGuest?.roatCheckin?.enabled!==true||refugeSessionRemaining()<=0)return;
+ refugeRoatSession?.close();
  const bookingCode=refugeGuest.bookingCode, fictional=bookingCode==='CODETEST';
  const dictionary={"Prueba de registro de viajeros · CODETEST":["Guest registration test · CODETEST","Test d’enregistrement des voyageurs · CODETEST","Prova de registre de viatgers · CODETEST"],"Nombre":["Name","Prénom","Nom"],"Apellidos":["Surname","Nom de famille","Cognoms"],"Nacionalidad":["Nationality","Nationalité","Nacionalitat"],"Fecha de nacimiento":["Date of birth","Date de naissance","Data de naixement"],"Lugar de nacimiento":["Place of birth","Lieu de naissance","Lloc de naixement"],"País de residencia":["Country of residence","Pays de résidence","País de residència"],"Cerrar":["Close","Fermer","Tancar"],"Revisión de datos ficticios":["Review fictional data","Vérification des données fictives","Revisió de dades fictícies"],"Probar escáner (documento ficticio)":["Test scanner (fictional document)","Tester le scanner (document fictif)","Provar escàner (document fictici)"],"CODETEST · Solo datos ficticios. No introduzcas documentos reales.":["CODETEST · Fictional data only. Do not enter real documents.","CODETEST · Données fictives uniquement. Ne saisissez pas de documents réels.","CODETEST · Només dades fictícies. No introduïu documents reals."],"Huésped a revisar":["Guest to review","Voyageur à vérifier","Hoste a revisar"],"Pendiente · Registrar":["Pending · Register","En attente · Enregistrer","Pendent · Registrar"],"Completado · Revisar":["Completed · Review","Terminé · Vérifier","Completat · Revisar"],"Huésped ":["Guest ","Voyageur ","Hoste "]};
  Object.assign(dictionary,{"Los campos son editables. Confirma el año de nacimiento completo; el documento no siempre identifica el siglo.":["Fields are editable. Confirm the full birth year; the document may not identify the century.","Les champs sont modifiables. Confirmez l’année de naissance complète ; le document ne précise pas toujours le siècle.","Els camps són editables. Confirmeu l’any de naixement complet; el document no sempre indica el segle."],"Motor OCR todavía no instalado":["OCR engine not installed yet","Moteur OCR pas encore installé","Motor OCR encara no instal·lat"],"Fecha leída (AAMMDD): ":["Detected date (YYMMDD): ","Date lue (AAMMJJ) : ","Data llegida (AAMMDD): "],". Introduce la fecha completa y revisa los demás campos.":[". Enter the full date and review the other fields.",". Saisissez la date complète et vérifiez les autres champs.",". Introduïu la data completa i reviseu els altres camps."],"MRZ válida. Revisa los campos; no se han guardado datos.":["Valid MRZ. Review the fields; no data saved.","MRZ valide. Vérifiez les champs ; aucune donnée enregistrée.","MRZ vàlida. Reviseu els camps; no s’han desat dades."],"No se ha podido validar la MRZ. Puedes rellenar los campos manualmente.":["MRZ could not be validated. Enter the fields manually.","MRZ non validée. Vous pouvez remplir les champs manuellement.","No s’ha pogut validar la MRZ. Podeu emplenar els camps manualment."],"Lectura no disponible. Reintenta con una imagen ficticia.":["Scan unavailable. Retry with a fictional image.","Lecture indisponible. Réessayez avec une image fictive.","Lectura no disponible. Torneu-ho a provar amb una imatge fictícia."]," de ":[" of "," sur "," de "],"Revisa los datos de este huésped.":["Review this guest’s data.","Vérifiez les données de ce voyageur.","Reviseu les dades d’aquest hoste."]," · Registrar datos ficticios":[" · Register fictional data"," · Enregistrer les données fictives"," · Registrar dades fictícies"],"Selecciona primero el huésped ":["First select guest ","Sélectionnez d’abord le voyageur ","Seleccioneu primer l’hoste "]," y revisa sus datos.":[" and review their data."," et vérifiez ses données."," i reviseu-ne les dades."],"Comprueba la fecha de nacimiento y la fecha de llegada.":["Check the birth and arrival dates.","Vérifiez les dates de naissance et d’arrivée.","Comproveu les dates de naixement i arribada."],"Completa los campos obligatorios del huésped.":["Complete the required guest fields.","Remplissez les champs obligatoires du voyageur.","Empleneu els camps obligatoris de l’hoste."],"Registro no disponible":["Registration unavailable","Enregistrement indisponible","Registre no disponible"],"Registrados: ":["Registered: ","Enregistrés : ","Registrats: "],"No se ha podido confirmar el registro. Reintenta.":["Registration could not be confirmed. Retry.","Impossible de confirmer l’enregistrement. Réessayez.","No s’ha pogut confirmar el registre. Torneu-ho a provar."]});
@@ -814,7 +903,9 @@ function openRefugeRoatTest(){
  Object.assign(dictionary,{'Posible exención por edad':['Possible age exemption','Exonération possible liée à l’âge','Possible exempció per edat'],'Posible exención por residencia, pendiente de acreditar':['Possible residence exemption, proof pending','Exonération de résidence possible, justificatif requis','Possible exempció per residència, pendent d’acreditar'],'Sin exención identificada':['No exemption identified','Aucune exonération identifiée','Cap exempció identificada']});
  const tr=x=>dictionary[x]?.[['en','fr','ca'].indexOf(RefugeI18n.language)]||x;
  const token=refugeToken();
- const d=document.createElement('dialog');d.style.cssText='width:min(90vw,440px);border:0;border-radius:16px;padding:20px;max-height:85vh;overflow:auto';
+ const d=document.createElement('dialog');d.id='refugeRoatDialog';d.style.cssText='width:min(90vw,440px);border:0;border-radius:16px;padding:20px;max-height:85vh;overflow:auto';
+ let closed=false,suspended=false,requests=new AbortController(),fileInput=null,readPending=false;
+ const live=(signal=requests.signal)=>!closed&&!suspended&&d.open&&!signal.aborted&&refugeGuest?.bookingCode===bookingCode&&refugeToken()===token&&refugeSessionRemaining()>0;
  const title=document.createElement('h2');title.textContent=fictional?tr('Prueba de registro de viajeros · CODETEST'):"Check-in digital Govern d’Andorra";d.append(title);
  const note=document.createElement('p');note.textContent=fictional?tr("CODETEST · Solo datos ficticios. No introduzcas documentos reales."):({en:"Data collected for mandatory guest registration and tourist tax.",fr:"Données collectées pour le registre obligatoire des voyageurs et la taxe de séjour.",ca:"Dades recollides per al registre obligatori de viatgers i l’impost turístic."})[RefugeI18n.language]||"Datos recogidos para el registro obligatorio de viajeros y el impuesto turístico.";d.append(note);
  if(!fictional){
@@ -858,32 +949,35 @@ function openRefugeRoatTest(){
  const stay=document.createElement('p');stay.textContent=refugeGuest.checkin+' → '+refugeGuest.checkout;d.insertBefore(stay,form.parentNode===d?form:null);
 
  const hint=document.createElement('p');hint.textContent=tr("Los campos son editables. Confirma el año de nacimiento completo; el documento no siempre identifica el siglo.");form.append(hint);d.append(form);
- d.addEventListener('close',()=>Object.values(fields).forEach(f=>f.value=''),{once:true});
+ 
  const count=refugeGuest.people;
  const selector=document.createElement('div');selector.style.cssText='display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0';selector.setAttribute('aria-label',tr('Huésped a revisar'));
  const drafts=new Map(),reviews=new Map();const progress=document.createElement('p');progress.style.fontWeight='700';d.insertBefore(progress,form);const label=(es,en,fr,ca)=>({en,fr,ca})[RefugeI18n.language]||es;const isMinor=birth=>{const arrival=String(refugeGuest.checkin||'').slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(birth||'')&&Number(arrival.slice(0,4))-Number(birth.slice(0,4))-(arrival.slice(5)<birth.slice(5)?1:0)<16;};const isManual=birth=>{const a=String(refugeGuest.checkin||'').slice(0,10);return /^\d{4}-\d{2}-\d{2}$/.test(birth||'')&&Number(a.slice(0,4))-Number(birth.slice(0,4))-(a.slice(5)<birth.slice(5)?1:0)===16;};let activeSlot=1,readFailed=false,busy=false,uploading=false;let photo,photoStatus;const pendingPhotos=new Map();
- function saveDraft(){drafts.set(activeSlot,Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f.value])))}
+ function saveDraft(){if(!closed)drafts.set(activeSlot,Object.fromEntries(Object.entries(fields).map(([k,f])=>[k,f.value])))}
  async function selectSlot(slot,initial=false){
+ if(!live())return;
  if(!initial&&!readFailed)saveDraft();activeSlot=slot;readFailed=false;confirm.checked=false;updateSaveState();status.textContent='';
  const draft=drafts.get(slot);for(const [k,f] of Object.entries(fields))f.value=draft?.[k]||'';
  updateTax();refreshSlots();
  if(draft){refreshPhoto();return;}
  const controls=[...d.querySelectorAll('button,input,select')];controls.forEach(c=>c.disabled=true);
+ const signal=requests.signal;readPending=true;
  try{
- const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestRead',slot})});
- const result=await response.json();if(!response.ok||!result.ok||!d.open||refugeToken()!==token||activeSlot!==slot)throw Error('Read failed');
+ const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestRead',slot}),signal});
+ const result=await response.json();if(!live(signal)||activeSlot!==slot)return;if(!response.ok||!result.ok)throw Error('Read failed');
  const values=result.data||{};
  for(const [k,f] of Object.entries(fields))f.value=['nationality','residence'].includes(k)?String(values[k]||'').toUpperCase():values[k]||'';reviews.set(slot,isManual(fields.birth.value)?'manual_review':isMinor(fields.birth.value)?'not_required':(refugeGuest.roatCheckin.documentSlots||[]).includes(slot)?'received':'pending');saveDraft();updateTax();refreshSlots();
  if(result.prefilled)status.textContent=tr('Datos precargados por el propietario. Revísalos, corrige lo necesario y confirma.');
- }catch(_){readFailed=true;status.textContent=tr('Registro no disponible');}
- finally{controls.forEach(c=>c.disabled=false);updateSaveState();refreshPhoto();}
+ }catch(_){if(live(signal)){readFailed=true;status.textContent=tr('Registro no disponible');}}
+ finally{if(signal===requests.signal&&!suspended)readPending=false;if(live(signal)){controls.forEach(c=>c.disabled=false);updateSaveState();refreshPhoto();}}
  }
 
  d.insertBefore(selector,form);
- d.addEventListener('close',()=>{drafts.clear();pendingPhotos.clear();},{once:true});
+ 
  const slotButtons=new Map();
- function refreshPhoto(){if(!photo)return;const done=(refugeGuest.roatCheckin.completedSlots||[]).includes(activeSlot),received=(refugeGuest.roatCheckin.documentSlots||[]).includes(activeSlot),minor=isMinor(fields.birth.value);const manual=isManual(fields.birth.value);const ready=pendingPhotos.has(activeSlot);photo.textContent=uploading?label('Subiendo fotografía…','Uploading photo…','Envoi de la photo…','Pujant fotografia…'):ready?label('Subir fotografía del documento','Upload document photo','Envoyer la photo du document','Pujar fotografia del document'):label('Elegir o hacer foto del documento','Choose or take a document photo','Choisir ou prendre une photo du document','Tria o fes una foto del document');photo.hidden=minor||received||manual;photo.disabled=uploading||busy||readFailed||!done||received||minor||manual||!fields.birth.value;photo.style.background=ready?'#167443':'#fff1d6';photo.style.color=ready?'#fff':'#523700';photo.style.opacity=photo.disabled&&!uploading?'0.65':'1';photo.style.cursor=photo.disabled?'not-allowed':'pointer';photoStatus.textContent=manual?label('Revisión manual','Manual review','Vérification manuelle','Revisió manual'):minor?label('✓ No es necesario adjuntar una fotografía del documento de identidad','✓ No document photo required','✓ Photo non requise','✓ No cal fotografia del document'):received?label('✓ Fotografía recibida','✓ Photo received','✓ Photo reçue','✓ Fotografia rebuda'):!done?label('Guarda primero los datos','Save guest data first','Enregistrez les données','Desa primer les dades'):uploading?'':ready?label('Foto seleccionada. Pulsa el botón verde para enviarla.','Photo selected. Tap the green button to send it.','Photo sélectionnée. Appuyez sur le bouton vert pour l’envoyer.','Foto seleccionada. Prem el botó verd per enviar-la.'):label('Fotografía pendiente','Photo pending','Photo en attente','Fotografia pendent');updateSaveState();}
+ function refreshPhoto(){if(!photo||closed||suspended||!refugeGuest)return;const done=(refugeGuest.roatCheckin.completedSlots||[]).includes(activeSlot),received=(refugeGuest.roatCheckin.documentSlots||[]).includes(activeSlot),minor=isMinor(fields.birth.value);const manual=isManual(fields.birth.value);const ready=pendingPhotos.has(activeSlot);photo.textContent=uploading?label('Subiendo fotografía…','Uploading photo…','Envoi de la photo…','Pujant fotografia…'):ready?label('Subir fotografía del documento','Upload document photo','Envoyer la photo du document','Pujar fotografia del document'):label('Elegir o hacer foto del documento','Choose or take a document photo','Choisir ou prendre une photo du document','Tria o fes una foto del document');photo.hidden=minor||received||manual;photo.disabled=uploading||busy||readFailed||!done||received||minor||manual||!fields.birth.value;photo.style.background=ready?'#167443':'#fff1d6';photo.style.color=ready?'#fff':'#523700';photo.style.opacity=photo.disabled&&!uploading?'0.65':'1';photo.style.cursor=photo.disabled?'not-allowed':'pointer';photoStatus.textContent=manual?label('Revisión manual','Manual review','Vérification manuelle','Revisió manual'):minor?label('✓ No es necesario adjuntar una fotografía del documento de identidad','✓ No document photo required','✓ Photo non requise','✓ No cal fotografia del document'):received?label('✓ Fotografía recibida','✓ Photo received','✓ Photo reçue','✓ Fotografia rebuda'):!done?label('Guarda primero los datos','Save guest data first','Enregistrez les données','Desa primer les dades'):uploading?'':ready?label('Foto seleccionada. Pulsa el botón verde para enviarla.','Photo selected. Tap the green button to send it.','Photo sélectionnée. Appuyez sur le bouton vert pour l’envoyer.','Foto seleccionada. Prem el botó verd per enviar-la.'):label('Fotografía pendiente','Photo pending','Photo en attente','Fotografia pendent');updateSaveState();}
  function refreshSlots(){
+ if(closed||suspended||!refugeGuest)return;
  const done=new Set(refugeGuest.roatCheckin.completedSlots||[]),received=new Set(refugeGuest.roatCheckin.documentSlots||[]);let complete=0;
  for(const [slot,b] of slotButtons){const minor=(refugeGuest.roatCheckin.exemptDocumentSlots||[]).includes(slot)||reviews.get(slot)==='not_required',ok=done.has(slot)&&(minor||received.has(slot));if(ok)complete++;b.style.background=ok?'#167443':done.has(slot)?'#fff1d6':'#e5e7eb';b.style.color=ok?'#fff':'#374151';b.style.border=slot===activeSlot?'3px solid #2563eb':'3px solid transparent';b.setAttribute('aria-pressed',String(slot===activeSlot));b.querySelector('span').textContent=String(slot);b.querySelector('small').textContent=done.has(slot)?label('✓ Datos','✓ Data','✓ Données','✓ Dades'):label('Datos pendientes','Data pending','Données en attente','Dades pendents');b.querySelector('em').textContent=reviews.get(slot)==='manual_review'?label('Revisión manual','Manual review','Vérification manuelle','Revisió manual'):minor?label('✓ No requerida','✓ Not required','✓ Non requise','✓ No requerida'):received.has(slot)?label('✓ Foto','✓ Photo','✓ Photo','✓ Foto'):label('Foto pendiente','Photo pending','Photo en attente','Foto pendent');}
  progress.textContent=label('Check-in completo: ','Check-in complete: ','Check-in complet : ','Check-in complet: ')+complete+'/'+count;
@@ -895,8 +989,7 @@ function openRefugeRoatTest(){
  function updateSaveState(){save.disabled=busy||readFailed||!confirm.checked;save.style.background=save.disabled?'#d1d5db':'#164e63';save.style.color=save.disabled?'#4b5563':'white';save.style.cursor=save.disabled?'not-allowed':'pointer';}
  confirm.addEventListener('change',updateSaveState);Object.values(fields).forEach(f=>{const reset=()=>{confirm.checked=false;updateSaveState()};f.addEventListener('input',reset);f.addEventListener('change',reset)});updateSaveState();
  save.onclick=async()=>{const slot=activeSlot;
-   if(busy||readFailed||!confirm.checked)return;
-   if(refugeToken()!==token||refugeGuest?.bookingCode!==bookingCode){d.close();return}
+   if(busy||readFailed||!confirm.checked||!live())return;
    if(slot!==activeSlot){status.textContent=tr("Selecciona primero el huésped ")+slot+tr(" y revisa sus datos.");return}
    const birth=fields.birth.value, arrival=String(refugeGuest.checkin||'').slice(0,10);
    if(!/^\d{4}-\d{2}-\d{2}$/.test(birth)||!/^\d{4}-\d{2}-\d{2}$/.test(arrival)||birth>arrival){status.textContent=tr("Comprueba la fecha de nacimiento y la fecha de llegada.");return}
@@ -904,45 +997,60 @@ function openRefugeRoatTest(){
    if(age>120||!['givenNames','surname','nationality'].every(k=>fields[k].value.trim())||(age>=16&&!['birthplace','residence'].every(k=>fields[k].value.trim()))){status.textContent=tr("Completa los campos obligatorios del huésped.");return}
    if(!confirm.checked){status.textContent=tr('Confirma que los datos son correctos');return;}
    saveDraft();
-   busy=true;confirm.disabled=true;updateSaveState();const buttons=[...d.querySelectorAll('button')];buttons.forEach(x=>x.disabled=true);selector.disabled=true;Object.values(fields).forEach(f=>f.disabled=true);
+   const signal=requests.signal;busy=true;confirm.disabled=true;updateSaveState();const buttons=[...d.querySelectorAll('button')];buttons.forEach(x=>x.disabled=true);selector.disabled=true;Object.values(fields).forEach(f=>f.disabled=true);
    try{
     const data=Object.fromEntries(Object.entries(fields).map(([key,field])=>[key,field.value.trim()]));
     data.nationality=data.nationality.toUpperCase();data.residence=data.residence.toUpperCase();data.documentNumber=data.documentNumber.toUpperCase();if(data.residence!=='AND')data.nia='';
-    const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestSave',slot,data,prefillConfirmed:confirm.checked===true})});
+    const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestSave',slot,data,prefillConfirmed:confirm.checked===true}),signal});
     const result=await response.json();
-    if(!response.ok||result.ok!==true||refugeToken()!==token||refugeGuest?.bookingCode!==bookingCode)throw Error(tr("Registro no disponible"));
+    if(!live(signal))return;if(!response.ok||result.ok!==true)throw Error(tr("Registro no disponible"));
     refugeGuest.roatCheckin=result.roatCheckin;drafts.delete(slot);reviews.set(slot,isManual(data.birth)?'manual_review':isMinor(data.birth)?'not_required':'pending');renderRefugeCheckin();refreshSlots();
     confirm.checked=false;updateSaveState();status.textContent=tr("Registrados: ")+result.roatCheckin.completed+'/'+count;
-   }catch(_){status.textContent=tr("No se ha podido confirmar el registro. Reintenta.")}
-   finally{busy=false;confirm.disabled=false;buttons.forEach(x=>x.disabled=false);selector.disabled=false;Object.values(fields).forEach(f=>f.disabled=false);refreshPhoto()}
+   }catch(_){if(live(signal))status.textContent=tr("No se ha podido confirmar el registro. Reintenta.")}
+   finally{if(live(signal)){busy=false;confirm.disabled=false;buttons.forEach(x=>x.disabled=false);selector.disabled=false;Object.values(fields).forEach(f=>f.disabled=false);refreshPhoto()}}
   };
  refreshSlots();
  photo=document.createElement('button');photo.type='button';photo.style.cssText='width:100%;min-height:44px;padding:12px;margin:8px 0;border:1px solid #967441;border-radius:10px;font:inherit;font-weight:700';d.append(photo);photoStatus=document.createElement('p');photo.disabled=true;photoStatus.setAttribute('role','status');photoStatus.style.cssText='padding:8px;font-weight:600;overflow-wrap:anywhere';d.append(photoStatus);
  photo.onclick=async()=>{
- if(photo.disabled||!(refugeGuest.roatCheckin.completedSlots||[]).includes(activeSlot)){status.textContent=tr('Completa los campos obligatorios del huésped.');return;}
+ if(!live()||photo.disabled||!(refugeGuest.roatCheckin.completedSlots||[]).includes(activeSlot)){status.textContent=tr('Completa los campos obligatorios del huésped.');return;}
  const slot=activeSlot,file=pendingPhotos.get(slot);
  if(!file){
- const input=document.createElement('input');input.type='file';input.accept='image/jpeg,image/png,image/webp';
+ const input=document.createElement('input');fileInput=input;input.type='file';input.accept='image/jpeg,image/png,image/webp';
  input.onchange=()=>{
- const selected=input.files?.[0];if(!selected||!d.open||activeSlot!==slot||refugeToken()!==token)return;
+ const selected=input.files?.[0];input.value='';input.onchange=null;if(fileInput===input)fileInput=null;
+ if(!selected||closed||!d.open||activeSlot!==slot||refugeToken()!==token||refugeSessionRemaining()<=0)return;
  if(selected.size>15000000||!['image/jpeg','image/png','image/webp'].includes(selected.type)){photoStatus.textContent=label('Imagen no compatible o demasiado grande','Unsupported or oversized image','Image non compatible ou trop volumineuse','Imatge incompatible o massa gran');return;}
- pendingPhotos.set(slot,selected);input.value='';refreshPhoto();
+ pendingPhotos.set(slot,selected);if(!suspended)refreshPhoto();
  };input.click();return;
  }
- uploading=true;refreshPhoto();
+ const signal=requests.signal;uploading=true;refreshPhoto();
  const controls=[...d.querySelectorAll('button,input,select')];controls.forEach(c=>c.disabled=true);
  let bitmap,canvas,uploadError;
  try{
- bitmap=await createImageBitmap(file);canvas=document.createElement('canvas');const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
- const image=canvas.toDataURL('image/jpeg',0.75).split(',')[1];if(!image||image.length>1333336||!d.open||refugeToken()!==token)throw Error('Upload unavailable');
- const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestDocument',slot,image,fictional})});const result=await response.json();if(!response.ok||!result.ok)throw Error(/^[A-Z_]{3,50}$/.test(result.diagnostic||'')?result.diagnostic:'API_REJECTED');
- pendingPhotos.delete(slot);if(!d.open||refugeToken()!==token)return;
+ bitmap=await createImageBitmap(file);if(!live(signal))return;canvas=document.createElement('canvas');const scale=Math.min(1,1600/Math.max(bitmap.width,bitmap.height));canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+ const image=canvas.toDataURL('image/jpeg',0.75).split(',')[1];if(!image||image.length>1333336||!live(signal))throw Error('Upload unavailable');
+ const response=await fetch(REFUGE_RESERVATION_API,{method:'POST',mode:'cors',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({token,action:'roatTestDocument',slot,image,fictional}),signal});const result=await response.json();if(!live(signal))return;if(!response.ok||!result.ok)throw Error(/^[A-Z_]{3,50}$/.test(result.diagnostic||'')?result.diagnostic:'API_REJECTED');
+ pendingPhotos.delete(slot);if(!live(signal))return;
  refugeGuest.roatCheckin.documentSlots=[...new Set([...(refugeGuest.roatCheckin.documentSlots||[]),slot])];refreshSlots();renderRefugeCheckin();
  photoStatus.textContent=fictional?({en:'Fictional photo received',fr:'Photo fictive reçue',ca:'Foto fictícia rebuda'})[RefugeI18n.language]||'Fotografía ficticia recibida ✓':label('Fotografía recibida ✓','Photo received ✓','Photo reçue ✓','Fotografia rebuda ✓');
- }catch(error){uploadError=label('No se ha podido guardar la fotografía. Reintenta.','Could not upload the photo. Try again.','Impossible d’envoyer la photo. Réessayez.','No s’ha pogut pujar la foto. Torna-ho a provar.')+' ['+(/^[A-Z_]{3,50}$/.test(error.message||'')?error.message:'CLIENT_UPLOAD_ERROR')+']';}finally{bitmap?.close();if(canvas){canvas.width=0;canvas.height=0;}uploading=false;controls.forEach(c=>c.disabled=false);if(d.open){refreshPhoto();if(uploadError)photoStatus.textContent=uploadError;}}
+ }catch(error){uploadError=label('No se ha podido guardar la fotografía. Reintenta.','Could not upload the photo. Try again.','Impossible d’envoyer la photo. Réessayez.','No s’ha pogut pujar la foto. Torna-ho a provar.')+' ['+(/^[A-Z_]{3,50}$/.test(error.message||'')?error.message:'CLIENT_UPLOAD_ERROR')+']';}finally{bitmap?.close();if(canvas){canvas.width=0;canvas.height=0;}if(live(signal)){uploading=false;controls.forEach(c=>c.disabled=false);refreshPhoto();if(uploadError)photoStatus.textContent=uploadError;}}
  };
- const close=document.createElement('button');close.type='button';close.textContent=tr("Cerrar");close.onclick=()=>d.close();d.append(close);
- d.addEventListener('close',()=>d.remove(),{once:true});document.body.append(d);d.showModal();refreshPhoto();selectSlot(1,true);
+ const close=document.createElement('button');close.type='button';close.textContent=tr("Cerrar");close.onclick=wipe;d.append(close);
+ const session={
+  close:wipe,
+  suspend(){if(closed||suspended)return;suspended=true;d.style.visibility='hidden';d.inert=true;requests.abort();},
+  resume(){
+   if(closed)return;if(refugeGuest?.bookingCode!==bookingCode||refugeToken()!==token||refugeSessionRemaining()<=0){wipe();return}
+   if(!suspended)return;suspended=false;requests=new AbortController();const interruptedRead=readPending;readPending=false;busy=false;uploading=false;d.inert=false;d.style.visibility='';d.querySelectorAll('button,input,select').forEach(x=>x.disabled=false);confirm.checked=false;
+   if(interruptedRead&&!drafts.has(activeSlot)){selectSlot(activeSlot,true);return}refreshSlots();refreshPhoto();updateSaveState();
+  }
+ };
+ function wipe(){
+  if(closed)return;closed=true;requests.abort();if(fileInput){fileInput.onchange=null;fileInput.value='';fileInput=null}
+  for(const f of Object.values(fields))f.value='';confirm.checked=false;drafts.clear();reviews.clear();pendingPhotos.clear();status.textContent='';if(photoStatus)photoStatus.textContent='';
+  if(refugeRoatSession===session)refugeRoatSession=null;if(d.open)d.close();d.replaceChildren();d.remove();
+ }
+ d.addEventListener('close',wipe,{once:true});document.body.append(d);refugeRoatSession=session;d.showModal();refreshPhoto();selectSlot(1,true);
 }
 function renderRefugeStay(){
  renderRefugeCheckin();
@@ -1144,9 +1252,14 @@ function renderRefugeWelcome(){
   else target.prepend(box);
  }
 }
-window.addEventListener('pagehide',()=>{++refugeRequestVersion;refugeRequest?.abort();clearTimeout(refugeRefreshTimer);clearRefugeGuest();setRefugeConnectionStatus('')});
-window.addEventListener('pageshow',()=>{clearRefugeGuest();loadRefugeGuest()});
-document.addEventListener('visibilitychange',()=>{clearRefugeGuest();loadRefugeGuest()});
+function refugePauseGuest(preserveRoat){
+ ++refugeRequestVersion;refugeRequest?.abort();clearTimeout(refugeRefreshTimer);
+ if(!refugeExpireIfDue())clearRefugeGuest({preserveRoat});
+ setRefugeConnectionStatus('');refugePurgeExpiredStorage().catch(()=>{});
+}
+window.addEventListener('pagehide',()=>{if(!refugeTvMode())refugePauseGuest(false)});
+window.addEventListener('pageshow',()=>{if(refugeTvMode()){clearRefugeGuest();loadRefugeGuest();return}refugePauseGuest(false);if(!refugeKnownExpired)loadRefugeGuest()});
+document.addEventListener('visibilitychange',()=>{if(refugeTvMode()){clearRefugeGuest();loadRefugeGuest();return}refugePauseGuest(true);if(!document.hidden&&!refugeKnownExpired)loadRefugeGuest()});
 function renderLockerPass(){
  const number=document.getElementById('lockerPassNumber'),guest=document.getElementById('lockerPassGuest');
  if(number)number.textContent=refugeGuest?.lockerNumber||'';
@@ -1483,7 +1596,7 @@ function detail(i){if(i===10){show('detail');refugeRenderTraffic();return}if(i==
     if(next>=0&&next<tiles.length){e.preventDefault();tiles[next].focus();}
   });
 })();
-if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=171').catch(()=>{}));
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=172').catch(()=>{}));
 // El contenido general funciona offline; los datos de reserva requieren validación online.
 (function(){
  function showOffline(){
