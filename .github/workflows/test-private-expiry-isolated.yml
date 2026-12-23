@@ -1,0 +1,17 @@
+name: Private expiry isolated regression
+on:
+  push:
+    branches: [fix/private-expiry-cleanup]
+permissions:
+  contents: read
+jobs:
+  browser-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: npm install --no-save --ignore-scripts playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          export CHROMIUM="$(node -p "require('playwright').chromium.executablePath()")"
+          node tests/private-expiry-browser.cjs
