@@ -1,12 +1,12 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-23T10:07:00+01:00",
-  "retrieved_at": "2026-12-23T09:18:45.098892+00:00",
+  "source_last_updated": "2026-12-23T10:53:00+01:00",
+  "retrieved_at": "2026-12-23T10:17:26.692790+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 71,
+      "open": 75,
       "total": 140
     },
     "lifts": {
@@ -14,7 +14,7 @@
       "total": 73
     },
     "skiable_km": {
-      "open": 101,
+      "open": 108,
       "total": 214
     },
     "snow_depth_cm": {
@@ -35,7 +35,7 @@
         "total": 7
       },
       "runs": {
-        "open": 10,
+        "open": 11,
         "total": 16
       }
     },
@@ -71,7 +71,7 @@
         "total": 17
       },
       "runs": {
-        "open": 19,
+        "open": 22,
         "total": 35
       }
     },
@@ -181,7 +181,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Cortalets",
@@ -867,7 +867,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Previsión de apertura"
+      "status": "Abierto"
     },
     {
       "name": "Obac de la Solana",
@@ -881,7 +881,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Parcialmente abierto"
+      "status": "Abierto"
     },
     {
       "name": "Ós",
@@ -902,7 +902,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Previsión de apertura"
+      "status": "Abierto"
     },
     {
       "name": "Variant ós",
@@ -1035,7 +1035,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Negra",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Bordes",
