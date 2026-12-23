@@ -1,20 +1,20 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-23T09:17:00+01:00",
-  "retrieved_at": "2026-12-23T08:22:26.570281+00:00",
+  "source_last_updated": "2026-12-23T10:07:00+01:00",
+  "retrieved_at": "2026-12-23T09:18:45.098892+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 67,
+      "open": 71,
       "total": 140
     },
     "lifts": {
-      "open": 52,
+      "open": 55,
       "total": 73
     },
     "skiable_km": {
-      "open": 99,
+      "open": 101,
       "total": 214
     },
     "snow_depth_cm": {
@@ -43,11 +43,11 @@
       "name": "Canillo",
       "status": "open",
       "lifts": {
-        "open": 5,
+        "open": 7,
         "total": 9
       },
       "runs": {
-        "open": 6,
+        "open": 9,
         "total": 15
       }
     },
@@ -67,11 +67,11 @@
       "name": "Soldeu",
       "status": "open",
       "lifts": {
-        "open": 15,
+        "open": 16,
         "total": 17
       },
       "runs": {
-        "open": 18,
+        "open": 19,
         "total": 35
       }
     },
@@ -300,7 +300,7 @@
       "sector": "canillo",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Previsión de apertura"
+      "status": "Abierto"
     },
     {
       "name": "TK Forn",
@@ -321,7 +321,7 @@
       "sector": "canillo",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Previsión de apertura"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Júnior Canillo",
@@ -377,7 +377,7 @@
       "sector": "canillo",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Previsión de apertura"
+      "status": "Abierto"
     },
     {
       "name": "Daina",
@@ -391,21 +391,21 @@
       "sector": "canillo",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Previsión de apertura"
+      "status": "Abierto"
     },
     {
       "name": "Perdiu",
       "sector": "canillo",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Previsión de apertura"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Picot",
       "sector": "canillo",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Previsión de apertura"
+      "status": "Cerrado"
     },
     {
       "name": "Rossinyol",
@@ -769,7 +769,7 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Previsión de apertura"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Assaladors",
@@ -916,7 +916,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Previsión de apertura"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Duc",
