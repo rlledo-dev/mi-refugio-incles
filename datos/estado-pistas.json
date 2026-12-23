@@ -1,12 +1,12 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-23T10:53:00+01:00",
-  "retrieved_at": "2026-12-23T10:17:26.692790+00:00",
+  "source_last_updated": "2026-12-23T12:41:00+01:00",
+  "retrieved_at": "2026-12-23T12:10:56.595518+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 75,
+      "open": 76,
       "total": 140
     },
     "lifts": {
@@ -14,7 +14,7 @@
       "total": 73
     },
     "skiable_km": {
-      "open": 108,
+      "open": 109,
       "total": 214
     },
     "snow_depth_cm": {
@@ -59,7 +59,7 @@
         "total": 12
       },
       "runs": {
-        "open": 13,
+        "open": 14,
         "total": 21
       }
     },
@@ -636,7 +636,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Previsión de apertura"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Mussol",
