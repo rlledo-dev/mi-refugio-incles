@@ -1,12 +1,12 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-23T08:14:00+01:00",
-  "retrieved_at": "2026-12-23T07:18:52.621470+00:00",
+  "source_last_updated": "2026-12-23T09:17:00+01:00",
+  "retrieved_at": "2026-12-23T08:22:26.570281+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 61,
+      "open": 67,
       "total": 140
     },
     "lifts": {
@@ -14,12 +14,12 @@
       "total": 73
     },
     "skiable_km": {
-      "open": 81,
+      "open": 99,
       "total": 214
     },
     "snow_depth_cm": {
-      "min": 10,
-      "max": 70
+      "min": 40,
+      "max": 100
     },
     "links": {
       "open": 10,
@@ -35,7 +35,7 @@
         "total": 7
       },
       "runs": {
-        "open": 9,
+        "open": 10,
         "total": 16
       }
     },
@@ -43,7 +43,7 @@
       "name": "Canillo",
       "status": "open",
       "lifts": {
-        "open": 6,
+        "open": 5,
         "total": 9
       },
       "runs": {
@@ -67,11 +67,11 @@
       "name": "Soldeu",
       "status": "open",
       "lifts": {
-        "open": 14,
+        "open": 15,
         "total": 17
       },
       "runs": {
-        "open": 17,
+        "open": 18,
         "total": 35
       }
     },
@@ -95,7 +95,7 @@
         "total": 15
       },
       "runs": {
-        "open": 11,
+        "open": 13,
         "total": 35
       }
     },
@@ -107,7 +107,7 @@
         "total": 11
       },
       "runs": {
-        "open": 5,
+        "open": 7,
         "total": 16
       }
     }
@@ -223,7 +223,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Previsión de apertura"
+      "status": "Abierto"
     },
     {
       "name": "Riu Cubil",
@@ -300,7 +300,7 @@
       "sector": "canillo",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TK Forn",
@@ -321,7 +321,7 @@
       "sector": "canillo",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TSF4 Júnior Canillo",
@@ -377,7 +377,7 @@
       "sector": "canillo",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "Daina",
@@ -391,21 +391,21 @@
       "sector": "canillo",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "Perdiu",
       "sector": "canillo",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "Picot",
       "sector": "canillo",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "Rossinyol",
@@ -559,7 +559,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Parcialmente abierto"
+      "status": "Abierto"
     },
     {
       "name": "Guineu",
@@ -636,7 +636,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "Mussol",
@@ -748,7 +748,7 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telecuerda",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSD6 Pla de les Pedres",
@@ -769,7 +769,7 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TSF4 Assaladors",
@@ -846,7 +846,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Parcialmente abierto"
+      "status": "Abierto"
     },
     {
       "name": "Fura",
@@ -860,14 +860,14 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Parcialmente abierto"
+      "status": "Abierto"
     },
     {
       "name": "Marmota",
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "Obac de la Solana",
@@ -902,7 +902,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "Variant ós",
@@ -916,7 +916,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "Duc",
@@ -965,14 +965,14 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Serra de les Solanelles",
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Parcialmente abierto"
+      "status": "Abierto"
     },
     {
       "name": "Serrat de la Posa",
@@ -1280,7 +1280,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Aigües Tortes",
@@ -1350,7 +1350,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Perdiu Blanca",
@@ -1511,14 +1511,14 @@
       "sector": "el-pas-de-la-casa",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Fletxa",
       "sector": "el-pas-de-la-casa",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Isards",
