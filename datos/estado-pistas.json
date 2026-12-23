@@ -1,12 +1,12 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-22T12:58:00+01:00",
-  "retrieved_at": "2026-12-22T19:38:02.688693+00:00",
+  "source_last_updated": "2026-12-23T08:14:00+01:00",
+  "retrieved_at": "2026-12-23T07:18:52.621470+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 62,
+      "open": 61,
       "total": 140
     },
     "lifts": {
@@ -14,7 +14,7 @@
       "total": 73
     },
     "skiable_km": {
-      "open": 82,
+      "open": 81,
       "total": 214
     },
     "snow_depth_cm": {
@@ -107,7 +107,7 @@
         "total": 11
       },
       "runs": {
-        "open": 6,
+        "open": 5,
         "total": 16
       }
     }
@@ -223,7 +223,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "Riu Cubil",
@@ -1091,7 +1091,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Montmalús",
@@ -1161,7 +1161,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TSF4 Xavi",
@@ -1518,7 +1518,7 @@
       "sector": "el-pas-de-la-casa",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Isards",
