@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow">
+<title>Mi Refugio · iPad</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e8f4f6;background:#102d39;font:18px/1.45 system-ui,-apple-system,sans-serif}
+main{max-width:1300px;margin:auto;padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}h1{font-size:clamp(28px,4vw,48px);margin:0}h2{font-size:24px;margin:0 0 10px}.eyebrow{font-size:14px;color:#a6d7dc;text-transform:uppercase;letter-spacing:1.6px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{background:#1b4352;padding:22px;border:1px solid #577b85;border-radius:20px;min-width:0}.reservation{grid-column:1/-1;background:linear-gradient(120deg,#1d5664,#154050)}.value{font-size:clamp(22px,3vw,34px);font-weight:700;overflow-wrap:anywhere}.sub{color:#c6dde1;margin:8px 0}.notice{font-size:15px;display:block;padding:10px 0;color:#f7d197}.links{display:flex;gap:12px;flex-wrap:wrap}.links a,button{display:inline-block;background:#d7e9ed;color:#173643;text-decoration:none;padding:12px 16px;border:0;border-radius:12px;font-weight:650;font-size:17px;min-height:44px;cursor:pointer}
+input{display:block;width:100%;margin:12px 0;padding:13px;font:inherit;border:1px solid #9db8c0;border-radius:12px}.incidents{grid-column:1/-1}li{margin:8px 0}.status{font-size:15px;color:#b9dbe0}.lock{max-width:660px;margin:40px auto}.hidden,[hidden]{display:none!important}@media(max-width:700px){.cards{grid-template-columns:1fr}main{padding:18px}.card{padding:17px}}@media(orientation:portrait){.cards{grid-template-columns:1fr}}
+</style></head>
+<body><main>
+<header><div><div class="eyebrow">Mi Refugio en Incles · vista privada</div><h1>Mi Refugio TV</h1></div><div class="links"><button id="refresh" hidden>Actualizar</button><button id="logout" hidden>Bloquear</button></div></header>
+<section class="card lock" id="lock"><h2>Acceso personal</h2><form id="login"><label for="key">Clave privada del iPad</label><input id="key" type="password" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" required><button type="submit">Entrar</button></form></section>
+<p role="status" id="status" class="status"></p>
+<div id="dashboard" class="cards" hidden>
+<section class="card reservation"><div class="eyebrow">Reserva activa · hora de Andorra</div><p class="value" id="reservationName"></p><p class="sub" id="reservationDates"></p><p class="sub" id="reservationPeople"></p></section>
+<section class="card"><h2>🚦 Estado del tráfico</h2><p class="value" id="traffic"></p><p class="sub" id="trafficTime"></p><div class="links"><a href="https://www.mobilitat.ad/" target="_blank" rel="noopener noreferrer">Mapa oficial</a></div></section>
+<section class="card"><h2>❄️ Nieve en carreteras</h2><p class="value" id="snow"></p><p class="sub" id="snowTime"></p><div class="links"><a href="https://www.mobilitat.ad/totes-incidencies" target="_blank" rel="noopener noreferrer">Restricciones oficiales</a></div></section>
+<section class="card incidents"><h2>Incidencias publicadas</h2><p class="notice" id="incidentNote"></p><ul id="incidentList"></ul></section>
+</div></main><script src="./owner-ipad-tv.js"></script></body></html>
