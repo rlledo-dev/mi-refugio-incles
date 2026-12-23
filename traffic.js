@@ -304,17 +304,19 @@ function renderOwnerPanel(el,lang,snapshot,initial=0) {
  const tabs=document.createElement('div');tabs.className='traffic-official-links';
  const status=document.createElement('p');status.className='traffic-note';status.setAttribute('role','status');status.textContent=t[3];
  const links=document.createElement('div');links.className='traffic-official-links';
+ const incidents=document.createElement('ul');incidents.className='traffic-note';
  const buttons=[1,2].map(n=>{const b=document.createElement('button');b.type='button';b.className='link traffic-link';b.textContent=t[n];tabs.append(b);return b;});
  const add=(path,label)=>{const a=document.createElement('a');a.className='link traffic-link';a.href=base+path;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;links.append(a);};
  function select(n){el.dataset.ownerSelected=String(n);buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===n));b.style.background=i===n?'#173342':'';b.style.color=i===n?'#fff':'';});links.replaceChildren();
   const c=ownerStatusCopy[lang]||ownerStatusCopy.es;
   if(validOwnerSnapshot(snapshot)){const stamp=new Intl.DateTimeFormat(lang,{timeZone:'Europe/Andorra',dateStyle:'short',timeStyle:'short'}).format(new Date(snapshot.capturedAt));const summary=n===0?snapshot.trafficSummary:snapshot.snowSummary;status.textContent=c[0]+': '+stamp+' · '+(ownerFresh(snapshot)?(summary||c[2]):c[1]);}
   else status.textContent=t[3];
+  incidents.replaceChildren();if(ownerFresh(snapshot)&&Array.isArray(snapshot.incidents)){for(const p of snapshot.incidents.slice(0,60)){if(typeof p?.title!=='string'||typeof p.category!=='string'||p.title.length>1000||p.category.length>200)continue;if(n===1&&!winterIncident(p))continue;const li=document.createElement('li');li.textContent=p.category+': '+p.title;incidents.append(li);}}
   if(n===0){add('',t[4]);add('temps-recorregut',t[5]);add('totes-incidencies',t[6]);}
   else {add('totes-incidencies',t[6]);add('',t[7]);add('colors-neu',t[8]);}
  }
  buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
- card.append(tabs,status,links);const baseCard=el.querySelector('.traffic-card');if(baseCard)el.insertBefore(card,baseCard);else el.append(card);select(initial===1?1:0);
+ card.append(tabs,status,links,incidents);const baseCard=el.querySelector('.traffic-card');if(baseCard)el.insertBefore(card,baseCard);else el.append(card);select(initial===1?1:0);
 }
 function render(root,lang=window.RefugeI18n.language,access=null){
   const t=copy[lang]||copy.es; lang=copy[lang]?lang:'es'; const u=ui[lang]; dispose();
