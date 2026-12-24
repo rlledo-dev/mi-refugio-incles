@@ -92,13 +92,13 @@ test('Only snow and closures produce blue/black road paths, projected from point
 });
 
 test('map draws only road polylines, black over blue, and clears on stale data',()=>{
- const shapes=[];let cleared=0;const fakeMap={invalidateSize(){},fitBounds(){}};
- const layer={clearLayers(){cleared++;shapes.length=0;},addTo(){return this}};
- const L={layerGroup:()=>layer,polyline:(points,options)=>({addTo(){shapes.push({points,options});return this},bindPopup(){return this}})};
+ const shapes=[],markers=[];let cleared=0;const fakeMap={invalidateSize(){},fitBounds(){}};
+ const layer={clearLayers(){cleared++;shapes.length=0;markers.length=0;},addTo(){return this}};
+ const L={divIcon:o=>o,marker:(point,options)=>({addTo(){markers.push({point,options});return this},bindPopup(){return this}}),layerGroup:()=>layer,polyline:(points,options)=>({addTo(){shapes.push({points,options});return this},bindPopup(){return this}})};
  const ctx={L,window:{L,RefugeI18n:{register(){},language:'es'}},document:{createElement:t=>new El(t)}};vm.createContext(ctx);
  const code=fs.readFileSync('traffic.js','utf8').replace('window.RefugeTraffic={render,snapshotKey};','window.RefugeTraffic={render,snapshotKey,mountOwnerMarkers,setTestMap:x=>{map=x}};');vm.runInContext(code,ctx);
  const R=ctx.window.RefugeTraffic;R.setTestMap(fakeMap);
  const s={v:1,source:'Mobilitat',capturedAt:new Date().toISOString(),fresh:true,trafficSummary:'x',snowSummary:'y',incidents:[{title:'FASE NEGRA CG4- Accés al Port de Cabús',category:'Color de la neu Negra',lat:42.5471860431847,lng:1.4526846539229155},{title:"FASE GROGA CG2 - A partir del Port d'Envalira",category:'Color de la neu groc',lat:42.54001776083412,lng:1.719275976635255},{title:'Obres CG2',category:'Obres',lat:42.54001776083412,lng:1.719275976635255}]};
- R.mountOwnerMarkers(s);assert.deepEqual(shapes.map(x=>x.options.color),['#ffffff','#0564c8','#ffffff','#111111']);assert.ok(shapes.every(x=>x.points.length>100));
- R.mountOwnerMarkers({...s,fresh:false});assert.equal(cleared,1);assert.equal(shapes.length,0);
+ R.mountOwnerMarkers(s);assert.deepEqual(shapes.map(x=>x.options.color),['#ffffff','#0564c8','#ffffff','#111111']);assert.ok(shapes.every(x=>x.points.length>100));assert.equal(markers.length,1);assert.deepEqual(markers[0].point,shapes[1].points[0]);assert.match(markers[0].options.icon.html,/<svg/);assert.match(markers[0].options.title,/FASE GROGA/);
+ R.mountOwnerMarkers({...s,fresh:false});assert.equal(cleared,1);assert.equal(shapes.length,0);assert.equal(markers.length,0);
 });

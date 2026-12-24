@@ -335,6 +335,7 @@ function ownerRoadShape(p){
  if(!best||best.d>0.15)return null;
  const path=[best.q,...line.slice(best.i+1)];return path.length>1?path:null;
 }
+const chainWheelSvg='<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="#fff" stroke="#0564c8" stroke-width="2"/><circle cx="18" cy="18" r="12" fill="#18202c"/><circle cx="18" cy="18" r="6.3" fill="#cbd5e1" stroke="#fff" stroke-width="1"/><circle cx="18" cy="18" r="2" fill="#46566a"/><g stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M11 7l4 4 6 0 4-4M7 11l4 4v6l-4 4M11 29l4-4h6l4 4M29 11l-4 4v6l4 4"/><path d="M9 10l3 3m15-3-3 3M9 26l3-3m15 3-3-3"/></g></svg>';
 function mountOwnerMarkers(snapshot){
  if(!map||!window.L)return;
  if(ownerLayer)ownerLayer.clearLayers();else ownerLayer=L.layerGroup().addTo(map);
@@ -344,6 +345,7 @@ function mountOwnerMarkers(snapshot){
   const color=personalColors[roadStatus(p)],popup=document.createElement('div');popup.textContent=p.category+': '+p.title+' · '+(personalMapCopy.es[1]);
   L.polyline(line,{color:'#ffffff',weight:8,opacity:.9,interactive:false}).addTo(ownerLayer);
   L.polyline(line,{color,weight:5,opacity:1,lineCap:'round',lineJoin:'round'}).addTo(ownerLayer).bindPopup(popup);bounds.push(...line);
+  if(roadStatus(p)===0){const icon=L.divIcon({className:'traffic-chain-start',html:chainWheelSvg,iconSize:[36,36],iconAnchor:[18,18]});const label=p.title;const message=document.createElement('div');message.textContent=label;L.marker(line[0],{icon,title:label,alt:label,keyboard:true,zIndexOffset:1000}).addTo(ownerLayer).bindPopup(message);}
  }
  if(bounds.length>1){map.invalidateSize();map.fitBounds(bounds,{padding:[22,30],maxZoom:12});}
 }
