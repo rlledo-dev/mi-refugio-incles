@@ -1,12 +1,12 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-24T09:12:00+01:00",
-  "retrieved_at": "2026-12-24T08:24:59.523886+00:00",
+  "source_last_updated": "2026-12-24T11:46:00+01:00",
+  "retrieved_at": "2026-12-24T10:48:49.975804+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 79,
+      "open": 84,
       "total": 140
     },
     "lifts": {
@@ -14,7 +14,7 @@
       "total": 73
     },
     "skiable_km": {
-      "open": 116,
+      "open": 121,
       "total": 214
     },
     "snow_depth_cm": {
@@ -35,7 +35,7 @@
         "total": 7
       },
       "runs": {
-        "open": 11,
+        "open": 12,
         "total": 16
       }
     },
@@ -47,7 +47,7 @@
         "total": 9
       },
       "runs": {
-        "open": 9,
+        "open": 8,
         "total": 15
       }
     },
@@ -59,7 +59,7 @@
         "total": 12
       },
       "runs": {
-        "open": 14,
+        "open": 15,
         "total": 21
       }
     },
@@ -71,7 +71,7 @@
         "total": 17
       },
       "runs": {
-        "open": 25,
+        "open": 26,
         "total": 35
       }
     },
@@ -95,7 +95,7 @@
         "total": 15
       },
       "runs": {
-        "open": 13,
+        "open": 16,
         "total": 35
       }
     },
@@ -188,7 +188,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Cortals",
@@ -335,7 +335,7 @@
       "sector": "canillo",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Previsión de apertura"
+      "status": "Cerrado"
     },
     {
       "name": "Escola",
@@ -363,7 +363,7 @@
       "sector": "canillo",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Júnior",
@@ -615,7 +615,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Abierto"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Isard",
@@ -643,7 +643,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Tamarro",
@@ -1014,7 +1014,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Negra",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Falcó",
@@ -1091,7 +1091,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TK Montmalús",
@@ -1161,7 +1161,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Xavi",
@@ -1231,21 +1231,21 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Fugida II",
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Fugida III",
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "L'Avi",
