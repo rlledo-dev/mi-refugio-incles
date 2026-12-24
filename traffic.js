@@ -324,6 +324,36 @@ function mountOwnerMarkers(snapshot,n){
  }
  if(bounds.length>1){map.invalidateSize();map.fitBounds(bounds,{padding:[22,30],maxZoom:12});}
 }
+// Private CODETEST: Soldeu proxy from Spain, Tarter proxy from France.
+// Subtract one minute at the owner's request; these are estimates, not direct measurements.
+const borderEstimateCopy={
+ es:['Frontera española','Frontera francesa','Incles','Sin dato','Tiempos de tránsito · Incles','Estimación: España por Soldeu, Francia por El Tarter, menos 1 min. Calculada con tiempos publicados por Mobilitat respecto al km 0; en Francia se supone el mismo itinerario.','Hora publicada más antigua (zona horaria no indicada)'],
+ en:['Spanish border','French border','Incles','Unavailable','Journey times · Incles','Estimate: Spain via Soldeu, France via El Tarter, minus 1 min. Calculated from Mobilitat times relative to km 0; France assumes the same route.','Oldest published time (timezone unspecified)'],
+ fr:['Frontière espagnole','Frontière française','Incles','Indisponible','Temps de trajet · Incles','Estimation : Espagne via Soldeu, France via El Tarter, moins 1 min. Calcul à partir des temps Mobilitat par rapport au km 0 ; même itinéraire supposé côté France.','Heure publiée la plus ancienne (fuseau non indiqué)'],
+ ca:['Frontera espanyola','Frontera francesa','Incles','Sense dada','Temps de trànsit · Incles','Estimació: Espanya via Soldeu, França via el Tarter, menys 1 min. Calculada amb els temps de Mobilitat respecte al km 0; a França se suposa el mateix itinerari.','Hora publicada més antiga (fus horari no indicat)']};
+function borderEstimates(snapshot){
+ const specs=[
+  ['esIn','frontera hispano-andorrana','km 0','km 0','soldeu',false],
+  ['esOut','km 0','frontera hispano-andorrana','soldeu','km 0',false],
+  ['frIn','frontera franco-andorrana','km 0','el tarter','km 0',true],
+  ['frOut','km 0','frontera franco-andorrana','km 0','el tarter',true]];
+ const list=ownerFresh(snapshot)&&Array.isArray(snapshot.journeys)?snapshot.journeys:[];
+ const norm=s=>typeof s==='string'?normalizedTraffic(s).trim():'';
+ const find=(from,to)=>{
+  const candidates=list.filter(j=>norm(j?.from)===from&&norm(j?.to)===to&&Number.isInteger(j.minutes)&&j.minutes>0&&j.minutes<=720&&typeof j.updatedAt==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(j.updatedAt)&&Number.isFinite(Date.parse(j.updatedAt)));
+  return candidates.length===1?candidates[0]:null;
+ };
+ return specs.map(([id,from,to,proxyFrom,proxyTo,subtract])=>{
+  const border=find(from,to),nearby=find(proxyFrom,proxyTo);
+  if(!border||!nearby)return {id};
+  const stamps=[Date.parse(border.updatedAt),Date.parse(nearby.updatedAt)];
+  // Skip asynchronously updated estimates rather than combine mismatched road readings.
+  if(Math.abs(stamps[0]-stamps[1])>15*60000)return {id};
+  const minutes=border.minutes+(subtract?-nearby.minutes:nearby.minutes)-1;
+  if(minutes<=0||minutes>720)return {id};
+  return {id,minutes,updatedAt:stamps[0]<=stamps[1]?border.updatedAt:nearby.updatedAt};
+ });
+}
 function renderOwnerPanel(el,lang,snapshot,initial=0) {
  const t=ownerCopy[lang]||ownerCopy.es,pm=personalMapCopy[lang]||personalMapCopy.es;
  const card=document.createElement('section');card.className='card traffic-owner-panel';
@@ -343,11 +373,14 @@ function renderOwnerPanel(el,lang,snapshot,initial=0) {
  const add=(path,label)=>{const a=document.createElement('a');a.className='link traffic-link';a.href=path.startsWith('https://')?path:base+path;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;links.append(a);};
  function select(n){el.dataset.ownerSelected=String(n);buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===n));b.style.background=i===n?'#173342':'';b.style.color=i===n?'#fff':'';});links.replaceChildren();
   const c=ownerStatusCopy[lang]||ownerStatusCopy.es;
-  if(validOwnerSnapshot(snapshot)){const stamp=new Intl.DateTimeFormat(lang,{timeZone:'Europe/Andorra',dateStyle:'short',timeStyle:'short'}).format(new Date(snapshot.capturedAt));const summary=n===0?snapshot.trafficSummary:snapshot.snowSummary;status.textContent=c[0]+': '+stamp+' · '+(ownerFresh(snapshot)?(summary||c[2]):c[1]);}
+  if(validOwnerSnapshot(snapshot)){const stamp=new Intl.DateTimeFormat(lang,{timeZone:'Europe/Andorra',dateStyle:'short',timeStyle:'short'}).format(new Date(snapshot.capturedAt));const summary=n===0?snapshot.trafficSummary?.replace(/\s*\d+ recorridos publicados; no son tiempos directos hasta Incles\./,''):snapshot.snowSummary;status.textContent=c[0]+': '+stamp+' · '+(ownerFresh(snapshot)?(summary||c[2]):c[1]);}
   else status.textContent=t[3];
   incidents.replaceChildren();for(const p of personalPoints(snapshot,n)){const li=document.createElement('li');li.textContent=p.category+': '+p.title;li.style.borderLeft='5px solid '+personalColors[personalIncidentColor(p)];li.style.paddingLeft='8px';incidents.append(li);}
-  journeys.replaceChildren();if(n===0){add('',t[4]);add('temps-recorregut',t[5]);add('totes-incidencies',t[6]);const h=document.createElement('h4');h.textContent=pm[8];journeys.append(h);const items=ownerFresh(snapshot)&&Array.isArray(snapshot.journeys)?snapshot.journeys.filter(j=>typeof j.from==='string'&&j.from.length<=65&&typeof j.to==='string'&&j.to.length<=65&&Number.isInteger(j.minutes)&&j.minutes>=0&&j.minutes<=720).slice(0,25):[];
-   if(items.length===0){const p=document.createElement('p');p.className='traffic-note';p.textContent=pm[11];journeys.append(p);}else{const note=document.createElement('p');note.className='traffic-note';note.textContent=pm[9]+' · '+pm[12];journeys.append(note);for(const j of items){const row=document.createElement('div');row.className='traffic-option';const name=document.createElement('strong');name.textContent=j.from+' → '+j.to;const val=document.createElement('b');val.textContent=j.minutes+' min';const time=document.createElement('small');time.textContent=typeof j.updatedAt==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(j.updatedAt)?j.updatedAt.slice(0,16).replace('T',' '):pm[10];row.append(name,val,time);journeys.append(row);}}}
+  journeys.replaceChildren();if(n===0){add('',t[4]);add('temps-recorregut',t[5]);add('totes-incidencies',t[6]);
+   const b=borderEstimateCopy[lang]||borderEstimateCopy.es,h=document.createElement('h4');h.textContent=b[4];journeys.append(h);
+   const note=document.createElement('p');note.className='traffic-note';note.textContent=b[5];journeys.append(note);
+   const labels=[[b[0],b[2]],[b[2],b[0]],[b[1],b[2]],[b[2],b[1]]];
+   borderEstimates(snapshot).forEach((j,i)=>{const row=document.createElement('div');row.className='traffic-option';const name=document.createElement('strong');name.textContent=labels[i].join(' → ');const val=document.createElement('b');val.textContent=j.minutes===undefined?b[3]:'≈ '+j.minutes+' min';row.append(name,val);if(j.updatedAt){const time=document.createElement('small');time.textContent=b[6]+': '+j.updatedAt.slice(0,16).replace('T',' ');row.append(time);}journeys.append(row);});}
   else {add('totes-incidencies',t[6]);add('',t[7]);add('colors-neu',t[8]);}
   const alerts={es:['Avisos oficiales · Telegram ↗','Avisos oficiales · WhatsApp ↗'],en:['Official alerts · Telegram ↗','Official alerts · WhatsApp ↗'],fr:['Alertes officielles · Telegram ↗','Alertes officielles · WhatsApp ↗'],ca:['Avisos oficials · Telegram ↗','Avisos oficials · WhatsApp ↗']}[lang];add('https://t.me/MobilitatAndorra',alerts[0]);add('https://whatsapp.com/channel/0029VakPMSR9Gv7XYi0uAP1P',alerts[1]);
   if(el.isConnected)mountOwnerMarkers(snapshot,n);
