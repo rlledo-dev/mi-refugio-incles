@@ -149,10 +149,10 @@ const ui={
  ca:['Vista general d’Andorra','Mapa base · sense capa de trànsit o neu en directe','Càmera no disponible dins de la guia','Trajectes oficials','Consulta Mobilitat','Frontera espanyola','Frontera francesa','Sense dades en directe','Mapa no disponible; consulta l’enllaç oficial.']
 };
 const simulatedCamera={es:'Imagen simulada · No es en directo',en:'Simulated image · Not live',fr:'Image simulée · Pas en direct',ca:'Imatge simulada · No és en directe'};
-let map=null,observer=null;
+let map=null,observer=null,ownerLayer=null;
 function dispose(){
  if(observer){observer.disconnect();observer=null}
- if(map){map.remove();map=null}
+ if(map){map.remove();map=null}ownerLayer=null;
 }
 function mountMap(el,u){
  const target=el.querySelector('.traffic-andorra-map');
@@ -202,8 +202,8 @@ function winterIncident(p){
  const cat=normalizedTraffic(p.category);
  const title=normalizedTraffic([p.title,p.message,p.description].filter(v=>typeof v==='string').join(' '));
  if(/\b(?:sense|sin|without|sans) (?:neu|nieve|snow|neige|gel|hielo|ice|verglas)\b|\bno hay (?:nieve|hielo)\b|\b(?:aixecament|fin de|fi de|fin d['’]alerte|alert lifted)\b/.test(title))return false;
- if(/^color de la neu (?:verd[ae]?|groc|groga|vermell[ae]?|roig|roja|negre|negra)$/.test(cat))return true;
- if((!cat||/^(?:incidenc(?:ia|ies)|avis(?:os)?|general|carreteres|transit)$/.test(cat))&&/^fase (?:groga|vermella|roja|negra)\s*[-:–]?\s*(?:cg|cs)\s*-?\s*\d+\b/.test(title))return true;
+ if(/^color de la neu (?:verd[ae]?|groc|groga|taronja|naranja|orange|vermell[ae]?|roig|roja|negre|negra)$/.test(cat))return true;
+ if((!cat||/^(?:incidenc(?:ia|ies)|avis(?:os)?|general|carreteres|transit)$/.test(cat))&&/^fase (?:groga|taronja|naranja|vermella|roja|negra)\s*[-:–]?\s*(?:cg|cs)\s*-?\s*\d+\b/.test(title))return true;
  return /^(?:(?:dispositiu de |avis de )?(?:nevades|neu)(?: i gel)?|(?:aviso de )?(?:nieve|nevadas)(?: y hielo)?|gel|hielo|verglas|snow(?: and ice)?|ice|neige(?: et verglas)?|equipaments? especials|equipament(?:s)? hivernal(?:s)?|equipamientos? invernales?|winter equipment|equipements? hivernaux?|equipement hivernal)$/.test(cat)
   ||/\b(?:nevades?|nevadas?|nevant|nevando|neige|enneige(?:e|es|s)?|snow(?:fall|ing|covered)?|neu|nieve|verglas|gel a la calcada|placas? de hielo|hielo en (?:la )?(?:calzada|carretera)|ice on (?:the )?road|equipaments? especials|equipaments? hivernals?|equipamientos? invernales?|winter equipment|equipements? hivernaux?|equipement hivernal|neumatics? d['’]hivern|neumaticos? de invierno|winter (?:tires|tyres)|pneus? hiver|(?:cadenes|cadenas|chaines)(?: (?:de nieve|de neu|a neige))? (?:o|ou|or) |snow chains)\b/.test(title);
 }
@@ -297,29 +297,63 @@ function validOwnerSnapshot(s){
  typeof s.fresh==='boolean'&&[s.trafficSummary,s.snowSummary].every(x=>x===null||(typeof x==='string'&&x.length<=4000));
 }
 function ownerFresh(s){return validOwnerSnapshot(s)&&s.fresh===true&&Date.now()-Date.parse(s.capturedAt)<=900000;}
-function snapshotKey(s){return validOwnerSnapshot(s)?JSON.stringify([s.capturedAt,ownerFresh(s),s.trafficSummary,s.snowSummary]):'';}
+function snapshotKey(s){return validOwnerSnapshot(s)?JSON.stringify([s.capturedAt,ownerFresh(s),s.trafficSummary,s.snowSummary,s.incidents,s.journeys]):'';}
+const personalMapCopy={
+ es:['Mapa personal · incidencias de Mobilitat','Puntos publicados por Mobilitat; no delimitan la longitud del tramo afectado.','Fase amarilla','Fase naranja','Fase roja','Fase negra','Equipamiento/invierno','Otras incidencias','Tiempos de recorrido publicados','Hora facilitada por la fuente (zona horaria no indicada)','Sin hora publicada','Sin datos verificados de recorrido','No extrapolar al apartamento; verificar actualización en Mobilitat.'],
+ en:['Personal map · Mobilitat incidents','Published points, not the length of the affected stretch.','Yellow phase','Orange phase','Red phase','Black phase','Winter equipment','Other incidents','Published journey times','Time supplied by source (timezone unspecified)','No source time','No verified journey times','Not a direct journey to the apartment; check Mobilitat.'],
+ fr:['Carte personnelle · incidents Mobilitat','Points publiés, sans longueur du tronçon affecté.','Phase jaune','Phase orange','Phase rouge','Phase noire','Équipement hiver','Autres incidents','Temps de trajet publiés','Heure de la source (fuseau non indiqué)','Heure non publiée','Pas de temps de trajet vérifiés','Pas de trajet direct vers le logement ; vérifier Mobilitat.'],
+ ca:['Mapa personal · incidències de Mobilitat','Punts publicats; no delimiten la longitud del tram afectat.','Fase groga','Fase taronja','Fase vermella','Fase negra','Equipament hivernal','Altres incidències','Temps de recorregut publicats','Hora de la font (fus horari no indicat)','Sense hora publicada','Sense temps de recorregut verificats','No extrapolar fins a l’apartament; comprovar Mobilitat.']};
+const personalColors=['#f6c344','#f28a2b','#dc2626','#111827','#075a90','#59398a'];
+function personalIncidentColor(p){
+ const value=normalizedTraffic(p.category+' '+p.title);
+ if(/\b(?:groc|groga|amarilla|yellow|jaune)\b/.test(value))return 0;
+ if(/\b(?:taronja|naranja|orange)\b/.test(value))return 1;
+ if(/\b(?:vermella|vermell|roig|roja|red|rouge)\b/.test(value))return 2;
+ if(/\b(?:negra|negre|black|noire)\b/.test(value))return 3;
+ return winterIncident(p)?4:5;
+}
+function personalPoints(snapshot,n){return ownerFresh(snapshot)&&Array.isArray(snapshot.incidents)?snapshot.incidents.slice(0,60).filter(p=>typeof p?.title==='string'&&typeof p.category==='string'&&p.title.length<=1000&&p.category.length<=200&&(n!==1||winterIncident(p))):[];}
+function mountOwnerMarkers(snapshot,n){
+ if(!map||!window.L)return;
+ if(ownerLayer)ownerLayer.clearLayers();else ownerLayer=L.layerGroup().addTo(map);
+ const bounds=[[42.58060437357728,1.6607585617258758]];
+ for(const p of personalPoints(snapshot,n)){
+  if(!Number.isFinite(p.lat)||!Number.isFinite(p.lng)||p.lat<42.35||p.lat>42.85||p.lng<1.30||p.lng>2.05)continue;
+  const color=personalColors[personalIncidentColor(p)],point=[p.lat,p.lng],popup=document.createElement('div');popup.textContent=p.category+': '+p.title;
+  L.circleMarker(point,{radius:9,color:'#fff',weight:2,fillColor:color,fillOpacity:1}).addTo(ownerLayer).bindPopup(popup);bounds.push(point);
+ }
+ if(bounds.length>1){map.invalidateSize();map.fitBounds(bounds,{padding:[22,30],maxZoom:12});}
+}
 function renderOwnerPanel(el,lang,snapshot,initial=0) {
- const t=ownerCopy[lang]||ownerCopy.es;
+ const t=ownerCopy[lang]||ownerCopy.es,pm=personalMapCopy[lang]||personalMapCopy.es;
  const card=document.createElement('section');card.className='card traffic-owner-panel';
  const heading=document.createElement('h3');heading.textContent=t[0];card.append(heading);
  const tabs=document.createElement('div');tabs.className='traffic-official-links';
  const status=document.createElement('p');status.className='traffic-note';status.setAttribute('role','status');status.textContent=t[3];
  const links=document.createElement('div');links.className='traffic-official-links';
  const incidents=document.createElement('ul');incidents.className='traffic-note';
- const live=document.createElement('div');live.className='traffic-owner-live';const w=wazeCopy[lang]||wazeCopy.es;
+ const live=document.createElement('div');live.className='traffic-owner-live';
+ const mapHeading=document.createElement('h4');mapHeading.textContent=pm[0];
+ const target=document.createElement('div');target.className='traffic-andorra-map';target.setAttribute('aria-label',pm[0]);target.style.height='clamp(340px,60vh,480px)';target.style.border='1px solid #d6e5e8';target.style.borderRadius='12px';target.style.overflow='hidden';target.style.margin='10px 0';
+ const legend=document.createElement('p');legend.className='traffic-note';legend.textContent=pm[1];
+ const keys=document.createElement('div');keys.className='traffic-official-links';for(let i=0;i<personalColors.length;i++){const label=document.createElement('span');label.style.color='#173342';label.style.background='#f0f5f6';label.style.borderRadius='8px';label.style.padding='4px 7px';const dot=document.createElement('span');dot.textContent='● ';dot.style.color=personalColors[i];const name=document.createElement('span');name.textContent=pm[i+2];label.append(dot,name);keys.append(label);}
+ const journeys=document.createElement('div');journeys.className='traffic-owner-journeys';
+ live.append(mapHeading,target,legend,keys,journeys);
  const buttons=[1,2].map(n=>{const b=document.createElement('button');b.type='button';b.className='link traffic-link';b.textContent=t[n];tabs.append(b);return b;});
  const add=(path,label)=>{const a=document.createElement('a');a.className='link traffic-link';a.href=path.startsWith('https://')?path:base+path;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;links.append(a);};
  function select(n){el.dataset.ownerSelected=String(n);buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===n));b.style.background=i===n?'#173342':'';b.style.color=i===n?'#fff':'';});links.replaceChildren();
   const c=ownerStatusCopy[lang]||ownerStatusCopy.es;
   if(validOwnerSnapshot(snapshot)){const stamp=new Intl.DateTimeFormat(lang,{timeZone:'Europe/Andorra',dateStyle:'short',timeStyle:'short'}).format(new Date(snapshot.capturedAt));const summary=n===0?snapshot.trafficSummary:snapshot.snowSummary;status.textContent=c[0]+': '+stamp+' · '+(ownerFresh(snapshot)?(summary||c[2]):c[1]);}
-  else status.textContent=n===0?({es:'Tiempos oficiales no disponibles en la guía. Consulta el mapa Waze y Mobilitat.',en:'Official journey times unavailable in the guide. Check Waze and Mobilitat.',fr:'Temps de trajet officiels indisponibles. Consultez Waze et Mobilitat.',ca:'Temps de recorregut oficials no disponibles a la guia. Consulta Waze i Mobilitat.'}[lang]||t[3]):t[3];
-  incidents.replaceChildren();if(ownerFresh(snapshot)&&Array.isArray(snapshot.incidents)){for(const p of snapshot.incidents.slice(0,60)){if(typeof p?.title!=='string'||typeof p.category!=='string'||p.title.length>1000||p.category.length>200)continue;if(n===1&&!winterIncident(p))continue;const li=document.createElement('li');li.textContent=p.category+': '+p.title;incidents.append(li);}}
-  live.replaceChildren();if(n===0){add('',t[4]);add('temps-recorregut',t[5]);add('totes-incidencies',t[6]);const title=document.createElement('h4');title.textContent=w[0];const frame=document.createElement('iframe');frame.title=w[0];frame.referrerPolicy='no-referrer';frame.setAttribute('allow',"geolocation 'none'; camera 'none'; microphone 'none'");frame.src='https://embed.waze.com/'+lang+'/iframe?zoom=11&lat=42.545&lon=1.575';frame.style.width='100%';frame.style.height='clamp(340px,60vh,480px)';frame.style.border='0';frame.style.borderRadius='12px';const note=document.createElement('p');note.className='traffic-note';note.textContent=w[1];live.append(title,frame,note);}
+  else status.textContent=t[3];
+  incidents.replaceChildren();for(const p of personalPoints(snapshot,n)){const li=document.createElement('li');li.textContent=p.category+': '+p.title;li.style.borderLeft='5px solid '+personalColors[personalIncidentColor(p)];li.style.paddingLeft='8px';incidents.append(li);}
+  journeys.replaceChildren();if(n===0){add('',t[4]);add('temps-recorregut',t[5]);add('totes-incidencies',t[6]);const h=document.createElement('h4');h.textContent=pm[8];journeys.append(h);const items=ownerFresh(snapshot)&&Array.isArray(snapshot.journeys)?snapshot.journeys.filter(j=>typeof j.from==='string'&&j.from.length<=65&&typeof j.to==='string'&&j.to.length<=65&&Number.isInteger(j.minutes)&&j.minutes>=0&&j.minutes<=720).slice(0,25):[];
+   if(items.length===0){const p=document.createElement('p');p.className='traffic-note';p.textContent=pm[11];journeys.append(p);}else{const note=document.createElement('p');note.className='traffic-note';note.textContent=pm[9]+' · '+pm[12];journeys.append(note);for(const j of items){const row=document.createElement('div');row.className='traffic-option';const name=document.createElement('strong');name.textContent=j.from+' → '+j.to;const val=document.createElement('b');val.textContent=j.minutes+' min';const time=document.createElement('small');time.textContent=typeof j.updatedAt==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(j.updatedAt)?j.updatedAt.slice(0,16).replace('T',' '):pm[10];row.append(name,val,time);journeys.append(row);}}}
   else {add('totes-incidencies',t[6]);add('',t[7]);add('colors-neu',t[8]);}
   const alerts={es:['Avisos oficiales · Telegram ↗','Avisos oficiales · WhatsApp ↗'],en:['Official alerts · Telegram ↗','Official alerts · WhatsApp ↗'],fr:['Alertes officielles · Telegram ↗','Alertes officielles · WhatsApp ↗'],ca:['Avisos oficials · Telegram ↗','Avisos oficials · WhatsApp ↗']}[lang];add('https://t.me/MobilitatAndorra',alerts[0]);add('https://whatsapp.com/channel/0029VakPMSR9Gv7XYi0uAP1P',alerts[1]);
+  if(el.isConnected)mountOwnerMarkers(snapshot,n);
  }
  buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
- card.append(tabs,status,links,incidents,live);const baseCard=el.querySelector('.traffic-card');if(baseCard)el.insertBefore(card,baseCard);else el.append(card);select(initial===1?1:0);
+ card.append(tabs,status,links,live,incidents);const baseCard=el.querySelector('.traffic-card');if(baseCard)el.insertBefore(card,baseCard);else el.append(card);select(initial===1?1:0);
 }
 function render(root,lang=window.RefugeI18n.language,access=null){
   const t=copy[lang]||copy.es; lang=copy[lang]?lang:'es'; const u=ui[lang]; dispose();
@@ -329,7 +363,7 @@ function render(root,lang=window.RefugeI18n.language,access=null){
   el.innerHTML='<header class="traffic-header"><h2>🚗 '+t.heading+'</h2><label><span class="traffic-sr">'+t.language+'</span><select class="traffic-language" aria-label="'+t.language+'"><option value="es">ES</option><option value="en">EN</option><option value="fr">FR</option><option value="ca">CA</option></select></label></header>'
    +'<div class="card traffic-card"><h3>'+u[0]+'</h3><p class="traffic-note">'+u[1]+'</p><div class="traffic-andorra-map" aria-label="'+u[0]+'" style="height:clamp(240px,50vh,420px);border:1px solid #d6e5e8;border-radius:12px;overflow:hidden;margin:10px 0"></div>'+buttons+'</div>'+(access?.confirmed===true?'<div class="traffic-guest-status" hidden></div>':'');
   if(access?.ownerTraffic===true){el.dataset.ownerSnapshot=snapshotKey(access.snapshot);renderOwnerPanel(el,lang,access.snapshot,access.selected);}
-  root.replaceChildren(el);if(access?.ownerTraffic===true){el.querySelector('.traffic-card')?.remove();}else mountMap(el,u);
+  root.replaceChildren(el);if(access?.ownerTraffic===true){el.querySelector('.traffic-card')?.remove();mountMap(el,u);mountOwnerMarkers(access.snapshot,el.dataset.ownerSelected==='1'?1:0);}else mountMap(el,u);
   const select=el.querySelector('select');select.value=lang;select.addEventListener('change',()=>{render(root,select.value,access);root.querySelector('select').focus()});
 }
 window.RefugeTraffic={render,snapshotKey};

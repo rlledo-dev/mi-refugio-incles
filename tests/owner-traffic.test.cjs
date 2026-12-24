@@ -46,19 +46,19 @@ test('render entry keeps normal guest unchanged, private tabs/links and no fabri
  const render=access=>{ctx.window.RefugeTraffic.render(root,'es',access);return root.children[0]};
  assert.equal(render(null).children.length,0);assert.equal(render({confirmed:true}).children.length,0);
  const owner=render({confirmed:true,ownerTraffic:true});assert.equal(owner.children.length,1);
- const [title,tabs,status,links,incidents,live]=owner.children[0].children;assert.match(live.children[1].src,/embed\.waze\.com/);
+ const [title,tabs,status,links,live,incidents]=owner.children[0].children;assert.equal(live.children[1].className,'traffic-andorra-map');
  assert.match(title.textContent,/privado/);assert.match(status.textContent,/no disponible/);
  assert.equal(tabs.children[0].attributes['aria-pressed'],'true');
  assert.deepEqual(links.children.map(x=>x.href),['https://www.mobilitat.ad/','https://www.mobilitat.ad/temps-recorregut','https://www.mobilitat.ad/totes-incidencies','https://t.me/MobilitatAndorra','https://whatsapp.com/channel/0029VakPMSR9Gv7XYi0uAP1P']);
- tabs.children[1].listeners.click();assert.equal(live.children.length,0);assert.equal(tabs.children[1].attributes['aria-pressed'],'true');
+ tabs.children[1].listeners.click();assert.equal(live.children[4].children.length,0);assert.equal(tabs.children[1].attributes['aria-pressed'],'true');
  assert.deepEqual(links.children.map(x=>x.href),['https://www.mobilitat.ad/totes-incidencies','https://www.mobilitat.ad/','https://www.mobilitat.ad/colors-neu','https://t.me/MobilitatAndorra','https://whatsapp.com/channel/0029VakPMSR9Gv7XYi0uAP1P']);
  assert.equal(render({confirmed:true,ownerTraffic:false}).children.length,0);
 });
 
 
  test('fresh authorized snapshot shows each source summary and stale snapshot does not appear current',()=>{
- const ctx={window:{RefugeI18n:{register(){},language:'es'}},document:{createElement:t=>new El(t)}};vm.createContext(ctx);vm.runInContext(fs.readFileSync('traffic.js','utf8'),ctx);const root=new El('root');const s={v:1,source:'Mobilitat',capturedAt:new Date().toISOString(),fresh:true,trafficSummary:'Prueba tráfico',snowSummary:'Prueba nieve',incidents:[]};
- ctx.window.RefugeTraffic.render(root,'es',{ownerTraffic:true,snapshot:s});let [,tabs,status]=root.children[0].children[0].children;assert.match(status.textContent,/Prueba tráfico/);tabs.children[1].listeners.click();assert.match(status.textContent,/Prueba nieve/);
+ const ctx={window:{RefugeI18n:{register(){},language:'es'}},document:{createElement:t=>new El(t)}};vm.createContext(ctx);vm.runInContext(fs.readFileSync('traffic.js','utf8'),ctx);const root=new El('root');const s={v:1,source:'Mobilitat',capturedAt:new Date().toISOString(),fresh:true,trafficSummary:'Prueba tráfico',snowSummary:'Prueba nieve',incidents:[{title:'FASE GROGA CG2',category:'Color de la neu groc',lat:42.55,lng:1.55}],journeys:[{from:'Soldeu',to:'Km 0',minutes:22,updatedAt:'2026-12-24T02:08:00'}]};
+ ctx.window.RefugeTraffic.render(root,'es',{ownerTraffic:true,snapshot:s});let [,tabs,status]=root.children[0].children[0].children;assert.match(status.textContent,/Prueba tráfico/);assert.match(root.children[0].children[0].children[4].children[4].children[2].children[1].textContent,/22 min/);tabs.children[1].listeners.click();assert.match(status.textContent,/Prueba nieve/);
  s.capturedAt=new Date(Date.now()-1000000).toISOString();ctx.window.RefugeTraffic.render(root,'es',{ownerTraffic:true,snapshot:s});[,tabs,status]=root.children[0].children[0].children;assert.match(status.textContent,/NO utilizar/);assert.doesNotMatch(status.textContent,/Prueba tráfico/);
  ctx.window.RefugeTraffic.render(root,'es',{ownerTraffic:false,snapshot:s});assert.equal(root.children[0].children.length,0);
  });
