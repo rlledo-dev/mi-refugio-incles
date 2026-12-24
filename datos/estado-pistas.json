@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-24T12:36:00+01:00",
-  "retrieved_at": "2026-12-24T12:19:38.292176+00:00",
+  "source_last_updated": "2026-12-24T13:41:00+01:00",
+  "retrieved_at": "2026-12-24T13:16:20.848780+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -475,7 +475,7 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Previsión de apertura"
+      "status": "Cerrado"
     },
     {
       "name": "TK Refugi",
