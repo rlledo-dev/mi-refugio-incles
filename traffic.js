@@ -285,6 +285,7 @@ const ownerCopy={
  fr:['Contrôle privé · mobilité','Trafic','Neige sur les routes','État en direct indisponible dans ce guide. Consultez Mobilitat avant de voyager.','Ouvrir la carte officielle du trafic ↗','Voir les temps de trajet ↗','Voir les phases et incidents en cours ↗','Ouvrir la carte officielle et choisir Mapa neu ↗','Signification des couleurs de neige ↗'],
  ca:['Control privat · mobilitat','Trànsit','Neu a la carretera','Estat en directe no disponible a la guia. Consulta Mobilitat abans de sortir.','Obrir mapa oficial de trànsit ↗','Veure temps de recorregut ↗','Veure fases i incidències vigents ↗','Obrir mapa oficial i triar Mapa neu ↗','Significat dels colors de la neu ↗']
 };
+const wazeCopy={es:['Mapa Waze en directo · retenciones y cortes','Información de Waze, no fases oficiales de nieve.'],en:['Live Waze map · delays and closures','Waze information, not official road snow phases.'],fr:['Carte Waze en direct · bouchons et fermetures','Informations Waze, pas les phases officielles de neige.'],ca:['Mapa Waze en directe · retencions i talls','Informació de Waze, no fases oficials de neu.']};
 const ownerStatusCopy={
  es:['Última lectura de Mobilitat','Actualización antigua · NO utilizar como estado actual','Sin dato válido para esta categoría'],
  en:['Last reading from Mobilitat','Stale update · NOT current conditions','No valid data for this category'],
@@ -305,18 +306,19 @@ function renderOwnerPanel(el,lang,snapshot,initial=0) {
  const status=document.createElement('p');status.className='traffic-note';status.setAttribute('role','status');status.textContent=t[3];
  const links=document.createElement('div');links.className='traffic-official-links';
  const incidents=document.createElement('ul');incidents.className='traffic-note';
+ const live=document.createElement('div');live.className='traffic-owner-live';const w=wazeCopy[lang]||wazeCopy.es;
  const buttons=[1,2].map(n=>{const b=document.createElement('button');b.type='button';b.className='link traffic-link';b.textContent=t[n];tabs.append(b);return b;});
  const add=(path,label)=>{const a=document.createElement('a');a.className='link traffic-link';a.href=base+path;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;links.append(a);};
  function select(n){el.dataset.ownerSelected=String(n);buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===n));b.style.background=i===n?'#173342':'';b.style.color=i===n?'#fff':'';});links.replaceChildren();
   const c=ownerStatusCopy[lang]||ownerStatusCopy.es;
   if(validOwnerSnapshot(snapshot)){const stamp=new Intl.DateTimeFormat(lang,{timeZone:'Europe/Andorra',dateStyle:'short',timeStyle:'short'}).format(new Date(snapshot.capturedAt));const summary=n===0?snapshot.trafficSummary:snapshot.snowSummary;status.textContent=c[0]+': '+stamp+' · '+(ownerFresh(snapshot)?(summary||c[2]):c[1]);}
-  else status.textContent=t[3];
+  else status.textContent=n===0?({es:'Tiempos oficiales no disponibles en la guía. Consulta el mapa Waze y Mobilitat.',en:'Official journey times unavailable in the guide. Check Waze and Mobilitat.',fr:'Temps de trajet officiels indisponibles. Consultez Waze et Mobilitat.',ca:'Temps de recorregut oficials no disponibles a la guia. Consulta Waze i Mobilitat.'}[lang]||t[3]):t[3];
   incidents.replaceChildren();if(ownerFresh(snapshot)&&Array.isArray(snapshot.incidents)){for(const p of snapshot.incidents.slice(0,60)){if(typeof p?.title!=='string'||typeof p.category!=='string'||p.title.length>1000||p.category.length>200)continue;if(n===1&&!winterIncident(p))continue;const li=document.createElement('li');li.textContent=p.category+': '+p.title;incidents.append(li);}}
-  if(n===0){add('',t[4]);add('temps-recorregut',t[5]);add('totes-incidencies',t[6]);}
+  live.replaceChildren();if(n===0){add('',t[4]);add('temps-recorregut',t[5]);add('totes-incidencies',t[6]);const title=document.createElement('h4');title.textContent=w[0];const frame=document.createElement('iframe');frame.title=w[0];frame.referrerPolicy='no-referrer';frame.setAttribute('allow','geolocation none');frame.src='https://embed.waze.com/'+lang+'/iframe?zoom=11&lat=42.545&lon=1.575';frame.style.width='100%';frame.style.height='clamp(340px,60vh,480px)';frame.style.border='0';frame.style.borderRadius='12px';const note=document.createElement('p');note.className='traffic-note';note.textContent=w[1];live.append(title,frame,note);}
   else {add('totes-incidencies',t[6]);add('',t[7]);add('colors-neu',t[8]);}
  }
  buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
- card.append(tabs,status,links,incidents);const baseCard=el.querySelector('.traffic-card');if(baseCard)el.insertBefore(card,baseCard);else el.append(card);select(initial===1?1:0);
+ card.append(tabs,status,links,incidents,live);const baseCard=el.querySelector('.traffic-card');if(baseCard)el.insertBefore(card,baseCard);else el.append(card);select(initial===1?1:0);
 }
 function render(root,lang=window.RefugeI18n.language,access=null){
   const t=copy[lang]||copy.es; lang=copy[lang]?lang:'es'; const u=ui[lang]; dispose();
@@ -326,7 +328,7 @@ function render(root,lang=window.RefugeI18n.language,access=null){
   el.innerHTML='<header class="traffic-header"><h2>🚗 '+t.heading+'</h2><label><span class="traffic-sr">'+t.language+'</span><select class="traffic-language" aria-label="'+t.language+'"><option value="es">ES</option><option value="en">EN</option><option value="fr">FR</option><option value="ca">CA</option></select></label></header>'
    +'<div class="card traffic-card"><h3>'+u[0]+'</h3><p class="traffic-note">'+u[1]+'</p><div class="traffic-andorra-map" aria-label="'+u[0]+'" style="height:clamp(240px,50vh,420px);border:1px solid #d6e5e8;border-radius:12px;overflow:hidden;margin:10px 0"></div>'+buttons+'</div>'+(access?.confirmed===true?'<div class="traffic-guest-status" hidden></div>':'');
   if(access?.ownerTraffic===true){el.dataset.ownerSnapshot=snapshotKey(access.snapshot);renderOwnerPanel(el,lang,access.snapshot,access.selected);}
-  root.replaceChildren(el);mountMap(el,u);
+  root.replaceChildren(el);if(access?.ownerTraffic===true){el.querySelector('.traffic-card')?.remove();}else mountMap(el,u);
   const select=el.querySelector('select');select.value=lang;select.addEventListener('change',()=>{render(root,select.value,access);root.querySelector('select').focus()});
 }
 window.RefugeTraffic={render,snapshotKey};

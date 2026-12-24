@@ -46,11 +46,11 @@ test('render entry keeps normal guest unchanged, private tabs/links and no fabri
  const render=access=>{ctx.window.RefugeTraffic.render(root,'es',access);return root.children[0]};
  assert.equal(render(null).children.length,0);assert.equal(render({confirmed:true}).children.length,0);
  const owner=render({confirmed:true,ownerTraffic:true});assert.equal(owner.children.length,1);
- const [title,tabs,status,links]=owner.children[0].children;
+ const [title,tabs,status,links,incidents,live]=owner.children[0].children;assert.match(live.children[1].src,/embed\.waze\.com/);
  assert.match(title.textContent,/privado/);assert.match(status.textContent,/no disponible/);
  assert.equal(tabs.children[0].attributes['aria-pressed'],'true');
  assert.deepEqual(links.children.map(x=>x.href),['https://www.mobilitat.ad/','https://www.mobilitat.ad/temps-recorregut','https://www.mobilitat.ad/totes-incidencies']);
- tabs.children[1].listeners.click();assert.equal(tabs.children[1].attributes['aria-pressed'],'true');
+ tabs.children[1].listeners.click();assert.equal(live.children.length,0);assert.equal(tabs.children[1].attributes['aria-pressed'],'true');
  assert.deepEqual(links.children.map(x=>x.href),['https://www.mobilitat.ad/totes-incidencies','https://www.mobilitat.ad/','https://www.mobilitat.ad/colors-neu']);
  assert.equal(render({confirmed:true,ownerTraffic:false}).children.length,0);
 });
