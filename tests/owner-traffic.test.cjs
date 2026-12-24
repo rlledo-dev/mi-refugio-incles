@@ -57,8 +57,8 @@ test('render entry keeps normal guest unchanged, private tabs/links and no fabri
 
 
  test('fresh authorized snapshot shows each source summary and stale snapshot does not appear current',()=>{
- const ctx={window:{RefugeI18n:{register(){},language:'es'}},document:{createElement:t=>new El(t)}};vm.createContext(ctx);vm.runInContext(fs.readFileSync('traffic.js','utf8'),ctx);const root=new El('root');const s={v:1,source:'Mobilitat',capturedAt:new Date().toISOString(),fresh:true,trafficSummary:'Prueba tráfico',snowSummary:'Prueba nieve',incidents:[{title:'FASE GROGA CG2',category:'Color de la neu groc',lat:42.55,lng:1.55}],journeys:[['Frontera Hispano-Andorrana','Km 0',13],['Km 0','Frontera Hispano-Andorrana',14],['Km 0','Soldeu',21],['Soldeu','Km 0',22],['Frontera Franco-Andorrana','Km 0',39],['Km 0','Frontera Franco-Andorrana',40],['el Tarter','Km 0',18],['Km 0','el Tarter',19],['Encamp','Km 0',8]].map(([from,to,minutes])=>({from,to,minutes,updatedAt:'2026-12-24T02:08:00'}))};
- ctx.window.RefugeTraffic.render(root,'es',{ownerTraffic:true,snapshot:s});let [,tabs,status]=root.children[0].children[0].children;assert.match(status.textContent,/Prueba tráfico/);const rows=root.children[0].children[0].children[4].children[4].children.slice(2);assert.equal(rows.length,4);assert.deepEqual(rows.map(r=>r.children[0].textContent),['Frontera española → Incles','Incles → Frontera española','Frontera francesa → Incles','Incles → Frontera francesa']);assert.deepEqual(rows.map(r=>r.children[1].textContent),['≈ 33 min','≈ 35 min','≈ 20 min','≈ 20 min']);tabs.children[1].listeners.click();assert.match(status.textContent,/Prueba nieve/);
+ const ctx={window:{RefugeI18n:{register(){},language:'es'}},document:{createElement:t=>new El(t)}};vm.createContext(ctx);vm.runInContext(fs.readFileSync('traffic.js','utf8'),ctx);const root=new El('root');const s={v:1,source:'Mobilitat',capturedAt:new Date().toISOString(),fresh:true,trafficSummary:'Prueba tráfico',snowSummary:'Prueba nieve',incidents:[{title:"FASE GROGA CG2 - A partir del Port d'Envalira",category:'Color de la neu groc',lat:42.54001776083412,lng:1.719275976635255}],journeys:[['Frontera Hispano-Andorrana','Km 0',13],['Km 0','Frontera Hispano-Andorrana',14],['Km 0','Soldeu',21],['Soldeu','Km 0',22],['Frontera Franco-Andorrana','Km 0',39],['Km 0','Frontera Franco-Andorrana',40],['el Tarter','Km 0',18],['Km 0','el Tarter',19],['Encamp','Km 0',8]].map(([from,to,minutes])=>({from,to,minutes,updatedAt:'2026-12-24T02:08:00'}))};
+ ctx.window.RefugeTraffic.render(root,'es',{ownerTraffic:true,snapshot:s});let [,tabs,status]=root.children[0].children[0].children;assert.match(status.textContent,/1 avisos de nieve o corte/);const rows=root.children[0].children[0].children[4].children[4].children.slice(2);assert.equal(rows.length,4);assert.deepEqual(rows.map(r=>r.children[0].textContent),['Frontera española → Incles','Incles → Frontera española','Frontera francesa → Incles','Incles → Frontera francesa']);assert.deepEqual(rows.map(r=>r.children[1].textContent),['≈ 33 min','≈ 35 min','Túnel: ≈ 20 min','Túnel: ≈ 20 min']);assert.equal(rows[2].children[2].textContent,'Puerto: ≈ 38 min');assert.equal(rows[3].children[2].textContent,'Puerto: ≈ 38 min');tabs.children[1].listeners.click();assert.match(status.textContent,/1 avisos de nieve o corte/);
  s.capturedAt=new Date(Date.now()-1000000).toISOString();ctx.window.RefugeTraffic.render(root,'es',{ownerTraffic:true,snapshot:s});[,tabs,status]=root.children[0].children[0].children;assert.match(status.textContent,/NO utilizar/);assert.doesNotMatch(status.textContent,/Prueba tráfico/);
  ctx.window.RefugeTraffic.render(root,'es',{ownerTraffic:false,snapshot:s});assert.equal(root.children[0].children.length,0);
  });
@@ -72,4 +72,33 @@ test('border estimates with missing, conflicting, stale, or inconsistent data fa
  s.journeys[1].updatedAt='2026-12-24T02:45:00';assert.deepEqual(values(),Array(4).fill('Sin dato'));
  s.journeys[1].updatedAt=t;s.journeys.push({...s.journeys[0]});assert.deepEqual(values(),Array(4).fill('Sin dato'));
  s.journeys.pop();s.fresh=false;assert.deepEqual(values(),Array(4).fill('Sin dato'));
+});
+
+test('Only snow and closures produce blue/black road paths, projected from point to known end',()=>{
+ const ctx={window:{RefugeI18n:{register(){},language:'es'}},document:{createElement:t=>new El(t)}};vm.createContext(ctx);
+ const code=fs.readFileSync('traffic.js','utf8').replace('window.RefugeTraffic={render,snapshotKey};','window.RefugeTraffic={render,snapshotKey,ownerRoadShape,roadStatus,personalPoints,portCondition};');vm.runInContext(code,ctx);
+ const R=ctx.window.RefugeTraffic;
+ const a={title:"FASE GROGA CG2 - A partir del Port d'Envalira",category:'Color de la neu groc',lat:42.54001776083412,lng:1.719275976635255};
+ const b={title:'FASE NEGRA CG4- Accés al Port de Cabús',category:'Color de la neu Negra',lat:42.5471860431847,lng:1.4526846539229155};
+ const c={title:'Equipaments especials obligatoris a la RN320 - Coll de Pimorent',category:'Equipaments especials',lat:42.55946951823443,lng:1.8114566902978124};
+ const work={title:'Obres d’Embelliment CG2',category:'Obres',lat:42.54001776083412,lng:1.719275976635255};
+ const point=(p)=>(R.ownerRoadShape(p)||[]).at(-1)?.map(x=>+x.toFixed(5)).join(',');
+ assert.equal(R.roadStatus(a),0);assert.equal(R.roadStatus(b),1);assert.equal(R.roadStatus(c),0);assert.equal(R.roadStatus(work),null);
+ assert.equal(point(a),'42.54341,1.73566');assert.equal(point(b),'42.54636,1.41974');assert.equal(point(c),'42.53603,1.8234');
+ assert.ok(R.ownerRoadShape(a).length>100);assert.ok(R.ownerRoadShape(b).length>100);assert.ok(R.ownerRoadShape(c).length>100);
+ assert.equal(R.ownerRoadShape({...a,lat:42.58,lng:1.66}),null);assert.equal(R.ownerRoadShape({...a,title:'FASE GROGA CG2a - túnel'}),null);
+ const s={v:1,source:'Mobilitat',capturedAt:new Date().toISOString(),fresh:true,trafficSummary:'x',snowSummary:'y',incidents:[a,b,c,work]};
+ assert.equal(R.personalPoints(s).length,3);assert.equal(R.portCondition(s),'snow');s.incidents=[{...a,title:"FASE NEGRA CG2 - Port d'Envalira",category:'Color de la neu Negra'}];assert.equal(R.portCondition(s),'closed');s.incidents=[work];assert.equal(R.portCondition(s),'normal');
+});
+
+test('map draws only road polylines, black over blue, and clears on stale data',()=>{
+ const shapes=[];let cleared=0;const fakeMap={invalidateSize(){},fitBounds(){}};
+ const layer={clearLayers(){cleared++;shapes.length=0;},addTo(){return this}};
+ const L={layerGroup:()=>layer,polyline:(points,options)=>({addTo(){shapes.push({points,options});return this},bindPopup(){return this}})};
+ const ctx={L,window:{L,RefugeI18n:{register(){},language:'es'}},document:{createElement:t=>new El(t)}};vm.createContext(ctx);
+ const code=fs.readFileSync('traffic.js','utf8').replace('window.RefugeTraffic={render,snapshotKey};','window.RefugeTraffic={render,snapshotKey,mountOwnerMarkers,setTestMap:x=>{map=x}};');vm.runInContext(code,ctx);
+ const R=ctx.window.RefugeTraffic;R.setTestMap(fakeMap);
+ const s={v:1,source:'Mobilitat',capturedAt:new Date().toISOString(),fresh:true,trafficSummary:'x',snowSummary:'y',incidents:[{title:'FASE NEGRA CG4- Accés al Port de Cabús',category:'Color de la neu Negra',lat:42.5471860431847,lng:1.4526846539229155},{title:"FASE GROGA CG2 - A partir del Port d'Envalira",category:'Color de la neu groc',lat:42.54001776083412,lng:1.719275976635255},{title:'Obres CG2',category:'Obres',lat:42.54001776083412,lng:1.719275976635255}]};
+ R.mountOwnerMarkers(s);assert.deepEqual(shapes.map(x=>x.options.color),['#ffffff','#0564c8','#ffffff','#111111']);assert.ok(shapes.every(x=>x.points.length>100));
+ R.mountOwnerMarkers({...s,fresh:false});assert.equal(cleared,1);assert.equal(shapes.length,0);
 });
