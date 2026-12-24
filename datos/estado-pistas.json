@@ -1,20 +1,20 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-24T08:09:00+01:00",
-  "retrieved_at": "2026-12-24T07:19:10.872978+00:00",
+  "source_last_updated": "2026-12-24T09:12:00+01:00",
+  "retrieved_at": "2026-12-24T08:24:59.523886+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 77,
+      "open": 79,
       "total": 140
     },
     "lifts": {
-      "open": 55,
+      "open": 58,
       "total": 73
     },
     "skiable_km": {
-      "open": 111,
+      "open": 116,
       "total": 214
     },
     "snow_depth_cm": {
@@ -55,7 +55,7 @@
       "name": "El Tarter",
       "status": "open",
       "lifts": {
-        "open": 8,
+        "open": 11,
         "total": 12
       },
       "runs": {
@@ -71,7 +71,7 @@
         "total": 17
       },
       "runs": {
-        "open": 23,
+        "open": 25,
         "total": 35
       }
     },
@@ -335,7 +335,7 @@
       "sector": "canillo",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "Escola",
@@ -447,7 +447,7 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Tapiz",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Tapís Jardí Riba",
@@ -468,14 +468,14 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Llosada",
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TK Refugi",
@@ -489,7 +489,7 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSD4 Tarter",
@@ -923,7 +923,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Llebre",
@@ -979,7 +979,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Torrallardona",
