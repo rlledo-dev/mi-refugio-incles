@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-24T14:50:00+01:00",
-  "retrieved_at": "2026-12-24T14:30:24.875701+00:00",
+  "source_last_updated": "2026-12-24T16:36:00+01:00",
+  "retrieved_at": "2026-12-24T16:21:27.941401+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -10,7 +10,7 @@
       "total": 140
     },
     "lifts": {
-      "open": 57,
+      "open": 58,
       "total": 73
     },
     "skiable_km": {
@@ -91,7 +91,7 @@
       "name": "Grau Roig",
       "status": "open",
       "lifts": {
-        "open": 10,
+        "open": 11,
         "total": 15
       },
       "runs": {
@@ -1112,7 +1112,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Pessons II",
