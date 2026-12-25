@@ -1,12 +1,12 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-25T08:17:00+01:00",
-  "retrieved_at": "2026-12-25T07:18:29.694765+00:00",
+  "source_last_updated": "2026-12-25T09:03:00+01:00",
+  "retrieved_at": "2026-12-25T08:18:13.160672+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 89,
+      "open": 90,
       "total": 140
     },
     "lifts": {
@@ -14,7 +14,7 @@
       "total": 73
     },
     "skiable_km": {
-      "open": 136,
+      "open": 138,
       "total": 214
     },
     "snow_depth_cm": {
@@ -59,7 +59,7 @@
         "total": 12
       },
       "runs": {
-        "open": 15,
+        "open": 16,
         "total": 21
       }
     },
@@ -468,14 +468,14 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Abierto"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TK Llosada",
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Refugi",
@@ -587,7 +587,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Variant Tamarro",
