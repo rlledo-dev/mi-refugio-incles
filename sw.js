@@ -1,4 +1,4 @@
-const CACHE='mi-refugio-v188';
+const CACHE='mi-refugio-v189';
 const CORE=['./traffic.js?v=24','./imagenes/actividades/camara-incles-simulada.svg?v=1','./traffic.css?v=1','./imagenes/actividades/trafico-carretera-nevada.webp?v=1','./weather-dashboard.css?v=5','./weather-dashboard.js?v=7','./','./index.html','./manifest.webmanifest','./icon.svg','./wifi-qr.js','./i18n.js?v=2','./i18n-core.js?v=103','./i18n-apartment.js?v=2','./i18n-stay.js','./i18n-arrival.js','./i18n-guest.js','./i18n-esim.js','./i18n-content.js?v=19','./restaurantes.geojson?v=9','./servicios.json?v=32','./estado-pistas.html','./camaras.html','./hero.png','./imagenes/actividades/peretol-nocturno.jpg?v=1.3.15','./imagenes/actividades/estado-pistas.webp?v=1.4.16','./imagenes/actividades/meteo-grandvalira.webp?v=1.4.16','./imagenes/actividades/camaras-pistas.webp?v=1.4.16'];
 // Opportunistic cleanup when the worker is active; a closed browser cannot run on a deadline.
 function purgeRefugeExpiredSnapshots(){
