@@ -1,20 +1,20 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-24T16:36:00+01:00",
-  "retrieved_at": "2026-12-24T19:02:02.288801+00:00",
+  "source_last_updated": "2026-12-25T08:17:00+01:00",
+  "retrieved_at": "2026-12-25T07:18:29.694765+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 84,
+      "open": 89,
       "total": 140
     },
     "lifts": {
-      "open": 58,
+      "open": 62,
       "total": 73
     },
     "skiable_km": {
-      "open": 122,
+      "open": 136,
       "total": 214
     },
     "snow_depth_cm": {
@@ -91,11 +91,11 @@
       "name": "Grau Roig",
       "status": "open",
       "lifts": {
-        "open": 11,
+        "open": 12,
         "total": 15
       },
       "runs": {
-        "open": 16,
+        "open": 20,
         "total": 35
       }
     },
@@ -103,11 +103,11 @@
       "name": "Pas de la Casa",
       "status": "open",
       "lifts": {
-        "open": 7,
+        "open": 10,
         "total": 11
       },
       "runs": {
-        "open": 7,
+        "open": 8,
         "total": 16
       }
     }
@@ -1140,7 +1140,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSD6 Coma Blanca",
@@ -1259,7 +1259,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Portella",
@@ -1294,7 +1294,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Gençana",
@@ -1322,7 +1322,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "Montmalús",
@@ -1343,7 +1343,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Pala Nova",
@@ -1371,7 +1371,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Antenes",
@@ -1448,14 +1448,14 @@
       "sector": "el-pas-de-la-casa",
       "kind": "lift",
       "category": "Telecuerda",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TLC Riberal II",
       "sector": "el-pas-de-la-casa",
       "kind": "lift",
       "category": "Telecuerda",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSD4 Pas de la Casa",
@@ -1483,7 +1483,7 @@
       "sector": "el-pas-de-la-casa",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Solana",
@@ -1539,7 +1539,7 @@
       "sector": "el-pas-de-la-casa",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Tubs",
