@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-25T10:58:00+01:00",
-  "retrieved_at": "2026-12-25T12:04:50.398957+00:00",
+  "source_last_updated": "2026-12-25T13:17:00+01:00",
+  "retrieved_at": "2026-12-25T12:20:13.930048+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -10,7 +10,7 @@
       "total": 140
     },
     "lifts": {
-      "open": 64,
+      "open": 63,
       "total": 73
     },
     "skiable_km": {
@@ -103,7 +103,7 @@
       "name": "Pas de la Casa",
       "status": "open",
       "lifts": {
-        "open": 10,
+        "open": 9,
         "total": 11
       },
       "runs": {
@@ -1427,7 +1427,7 @@
       "sector": "el-pas-de-la-casa",
       "kind": "lift",
       "category": "Telecabina",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TK Les Abelletes",
