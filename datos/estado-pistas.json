@@ -1,20 +1,20 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-25T09:03:00+01:00",
-  "retrieved_at": "2026-12-25T08:18:13.160672+00:00",
+  "source_last_updated": "2026-12-25T10:58:00+01:00",
+  "retrieved_at": "2026-12-25T10:20:36.937132+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 90,
+      "open": 91,
       "total": 140
     },
     "lifts": {
-      "open": 62,
+      "open": 64,
       "total": 73
     },
     "skiable_km": {
-      "open": 138,
+      "open": 135,
       "total": 214
     },
     "snow_depth_cm": {
@@ -43,7 +43,7 @@
       "name": "Canillo",
       "status": "open",
       "lifts": {
-        "open": 7,
+        "open": 8,
         "total": 9
       },
       "runs": {
@@ -55,11 +55,11 @@
       "name": "El Tarter",
       "status": "open",
       "lifts": {
-        "open": 11,
+        "open": 12,
         "total": 12
       },
       "runs": {
-        "open": 16,
+        "open": 15,
         "total": 21
       }
     },
@@ -71,7 +71,7 @@
         "total": 17
       },
       "runs": {
-        "open": 26,
+        "open": 27,
         "total": 35
       }
     },
@@ -95,7 +95,7 @@
         "total": 15
       },
       "runs": {
-        "open": 20,
+        "open": 21,
         "total": 35
       }
     },
@@ -286,7 +286,7 @@
       "sector": "canillo",
       "kind": "lift",
       "category": "Tapiz",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Tapís Tubbing",
@@ -468,7 +468,7 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Previsión de apertura"
+      "status": "Abierto"
     },
     {
       "name": "TK Llosada",
@@ -559,7 +559,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Abierto"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Guineu",
@@ -636,7 +636,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Parcialmente abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Mussol",
@@ -951,7 +951,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Pla de les Pedres",
@@ -1322,7 +1322,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Previsión de apertura"
+      "status": "Abierto"
     },
     {
       "name": "Montmalús",
@@ -1574,7 +1574,7 @@
       "sector": "el-pas-de-la-casa",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Previsión de apertura"
     },
     {
       "name": "Estadi Francesc Viladomat",
