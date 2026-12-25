@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-25T14:45:00+01:00",
-  "retrieved_at": "2026-12-25T14:22:24.490448+00:00",
+  "source_last_updated": "2026-12-25T16:23:00+01:00",
+  "retrieved_at": "2026-12-25T16:22:42.178364+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -14,7 +14,7 @@
       "total": 73
     },
     "skiable_km": {
-      "open": 136,
+      "open": 135,
       "total": 214
     },
     "snow_depth_cm": {
