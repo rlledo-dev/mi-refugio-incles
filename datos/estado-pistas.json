@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-26T10:12:00+01:00",
-  "retrieved_at": "2026-12-26T09:22:02.772404+00:00",
+  "source_last_updated": "2026-12-26T12:11:00+01:00",
+  "retrieved_at": "2026-12-26T11:18:57.822973+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -10,11 +10,11 @@
       "total": 140
     },
     "lifts": {
-      "open": 65,
+      "open": 64,
       "total": 73
     },
     "skiable_km": {
-      "open": 140,
+      "open": 141,
       "total": 214
     },
     "snow_depth_cm": {
@@ -31,7 +31,7 @@
       "name": "Encamp",
       "status": "open",
       "lifts": {
-        "open": 7,
+        "open": 6,
         "total": 7
       },
       "runs": {
@@ -160,7 +160,7 @@
       "sector": "encamp",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Cortals I",
@@ -615,7 +615,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Parcialmente abierto"
+      "status": "Abierto"
     },
     {
       "name": "Isard",
