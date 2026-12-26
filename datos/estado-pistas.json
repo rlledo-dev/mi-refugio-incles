@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-25T16:23:00+01:00",
-  "retrieved_at": "2026-12-25T23:14:10.816442+00:00",
+  "source_last_updated": "2026-12-26T08:16:00+01:00",
+  "retrieved_at": "2026-12-26T07:17:25.972870+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -10,7 +10,7 @@
       "total": 140
     },
     "lifts": {
-      "open": 64,
+      "open": 66,
       "total": 73
     },
     "skiable_km": {
@@ -22,7 +22,7 @@
       "max": 100
     },
     "links": {
-      "open": 10,
+      "open": 11,
       "total": 14
     }
   },
@@ -31,7 +31,7 @@
       "name": "Encamp",
       "status": "open",
       "lifts": {
-        "open": 6,
+        "open": 7,
         "total": 7
       },
       "runs": {
@@ -79,7 +79,7 @@
       "name": "Peretol",
       "status": "closed",
       "lifts": {
-        "open": 0,
+        "open": 1,
         "total": 2
       },
       "runs": {
@@ -139,7 +139,7 @@
       "sector": "encamp",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSD6 Pla de les Pedres",
@@ -1049,7 +1049,7 @@
       "sector": "peretol",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Bordes 1",
@@ -1634,7 +1634,7 @@
     {
       "from": "El Tarter",
       "to": "Encamp",
-      "status": "closed"
+      "status": "open"
     },
     {
       "from": "El Tarter",
