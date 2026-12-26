@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-26T09:02:00+01:00",
-  "retrieved_at": "2026-12-26T08:16:27.759078+00:00",
+  "source_last_updated": "2026-12-26T10:12:00+01:00",
+  "retrieved_at": "2026-12-26T09:22:02.772404+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -10,11 +10,11 @@
       "total": 140
     },
     "lifts": {
-      "open": 66,
+      "open": 65,
       "total": 73
     },
     "skiable_km": {
-      "open": 136,
+      "open": 140,
       "total": 214
     },
     "snow_depth_cm": {
@@ -91,7 +91,7 @@
       "name": "Grau Roig",
       "status": "open",
       "lifts": {
-        "open": 12,
+        "open": 11,
         "total": 15
       },
       "runs": {
@@ -1140,7 +1140,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TSD6 Coma Blanca",
@@ -1336,7 +1336,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Parcialmente abierto"
+      "status": "Abierto"
     },
     {
       "name": "Pala central",
@@ -1392,7 +1392,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Negra",
-      "status": "Parcialmente abierto"
+      "status": "Abierto"
     },
     {
       "name": "Riberal",
