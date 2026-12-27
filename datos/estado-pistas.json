@@ -1,12 +1,12 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-26T15:20:00+01:00",
-  "retrieved_at": "2026-12-26T20:47:05.712044+00:00",
+  "source_last_updated": "2026-12-27T09:06:00+01:00",
+  "retrieved_at": "2026-12-27T08:23:27.983029+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 92,
+      "open": 85,
       "total": 140
     },
     "lifts": {
@@ -14,7 +14,7 @@
       "total": 73
     },
     "skiable_km": {
-      "open": 141,
+      "open": 129,
       "total": 214
     },
     "snow_depth_cm": {
@@ -47,7 +47,7 @@
         "total": 9
       },
       "runs": {
-        "open": 8,
+        "open": 7,
         "total": 15
       }
     },
@@ -59,7 +59,7 @@
         "total": 12
       },
       "runs": {
-        "open": 15,
+        "open": 14,
         "total": 21
       }
     },
@@ -71,7 +71,7 @@
         "total": 17
       },
       "runs": {
-        "open": 27,
+        "open": 22,
         "total": 35
       }
     },
@@ -398,7 +398,7 @@
       "sector": "canillo",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Picot",
@@ -615,7 +615,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Abierto"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Isard",
@@ -643,7 +643,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Tamarro",
@@ -867,7 +867,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Obac de la Solana",
@@ -916,14 +916,14 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Duc",
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Llebre",
@@ -951,7 +951,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Abierto"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Pla de les Pedres",
@@ -972,7 +972,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Abierto"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Serrat de la Posa",
@@ -1014,7 +1014,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Negra",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Falcó",
@@ -1035,7 +1035,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Negra",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TK Bordes",
