@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-27T15:32:00+01:00",
-  "retrieved_at": "2026-12-27T21:34:55.047271+00:00",
+  "source_last_updated": "2026-12-28T08:04:00+01:00",
+  "retrieved_at": "2026-12-28T07:15:51.966619+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -10,7 +10,7 @@
       "total": 140
     },
     "lifts": {
-      "open": 67,
+      "open": 65,
       "total": 73
     },
     "skiable_km": {
@@ -79,7 +79,7 @@
       "name": "Peretol",
       "status": "closed",
       "lifts": {
-        "open": 1,
+        "open": 0,
         "total": 2
       },
       "runs": {
@@ -91,7 +91,7 @@
       "name": "Grau Roig",
       "status": "open",
       "lifts": {
-        "open": 13,
+        "open": 12,
         "total": 15
       },
       "runs": {
@@ -1049,7 +1049,7 @@
       "sector": "peretol",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Bordes 1",
@@ -1091,7 +1091,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TK Montmalús",
