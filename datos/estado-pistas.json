@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-28T13:02:00+01:00",
-  "retrieved_at": "2026-12-28T12:20:33.822082+00:00",
+  "source_last_updated": "2026-12-28T13:40:00+01:00",
+  "retrieved_at": "2026-12-28T13:22:32.768419+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -55,7 +55,7 @@
       "name": "El Tarter",
       "status": "open",
       "lifts": {
-        "open": 11,
+        "open": 12,
         "total": 12
       },
       "runs": {
@@ -67,7 +67,7 @@
       "name": "Soldeu",
       "status": "open",
       "lifts": {
-        "open": 16,
+        "open": 15,
         "total": 17
       },
       "runs": {
@@ -489,7 +489,7 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSD4 Tarter",
@@ -720,7 +720,7 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TK Gall de Bosc",
