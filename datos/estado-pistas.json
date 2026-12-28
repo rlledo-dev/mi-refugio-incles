@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-28T11:09:00+01:00",
-  "retrieved_at": "2026-12-28T10:16:54.970006+00:00",
+  "source_last_updated": "2026-12-28T12:19:00+01:00",
+  "retrieved_at": "2026-12-28T11:21:33.976666+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -10,7 +10,7 @@
       "total": 140
     },
     "lifts": {
-      "open": 65,
+      "open": 64,
       "total": 73
     },
     "skiable_km": {
@@ -43,7 +43,7 @@
       "name": "Canillo",
       "status": "open",
       "lifts": {
-        "open": 8,
+        "open": 7,
         "total": 9
       },
       "runs": {
@@ -300,7 +300,7 @@
       "sector": "canillo",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "TK Forn",
