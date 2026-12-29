@@ -1,20 +1,20 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-29T09:13:00+01:00",
-  "retrieved_at": "2026-12-29T08:17:47.203514+00:00",
+  "source_last_updated": "2026-12-29T10:02:00+01:00",
+  "retrieved_at": "2026-12-29T09:19:50.784471+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 83,
+      "open": 85,
       "total": 140
     },
     "lifts": {
-      "open": 62,
+      "open": 66,
       "total": 73
     },
     "skiable_km": {
-      "open": 127,
+      "open": 129,
       "total": 214
     },
     "snow_depth_cm": {
@@ -31,11 +31,11 @@
       "name": "Encamp",
       "status": "open",
       "lifts": {
-        "open": 6,
+        "open": 7,
         "total": 7
       },
       "runs": {
-        "open": 13,
+        "open": 12,
         "total": 16
       }
     },
@@ -91,11 +91,11 @@
       "name": "Grau Roig",
       "status": "open",
       "lifts": {
-        "open": 9,
+        "open": 12,
         "total": 15
       },
       "runs": {
-        "open": 18,
+        "open": 21,
         "total": 35
       }
     },
@@ -146,7 +146,7 @@
       "sector": "encamp",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Colibrí",
@@ -272,7 +272,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Parcialmente abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Canillo",
@@ -1077,7 +1077,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Coma III",
@@ -1105,7 +1105,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Pessons",
@@ -1126,7 +1126,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TSD4 Cubil",
@@ -1189,14 +1189,14 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Valira 2",
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Bosc",
@@ -1245,7 +1245,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "L'Avi",
