@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-30T08:16:00+01:00",
-  "retrieved_at": "2026-12-30T07:16:46.659325+00:00",
+  "source_last_updated": "2026-12-30T09:08:00+01:00",
+  "retrieved_at": "2026-12-30T08:20:25.519249+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -10,11 +10,11 @@
       "total": 140
     },
     "lifts": {
-      "open": 66,
+      "open": 64,
       "total": 73
     },
     "skiable_km": {
-      "open": 130,
+      "open": 132,
       "total": 214
     },
     "snow_depth_cm": {
@@ -91,7 +91,7 @@
       "name": "Grau Roig",
       "status": "open",
       "lifts": {
-        "open": 12,
+        "open": 10,
         "total": 15
       },
       "runs": {
@@ -559,7 +559,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Parcialmente abierto"
+      "status": "Abierto"
     },
     {
       "name": "Guineu",
@@ -615,7 +615,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Parcialmente abierto"
+      "status": "Abierto"
     },
     {
       "name": "Isard",
@@ -867,7 +867,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Obac de la Solana",
@@ -902,7 +902,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Variant ós",
@@ -930,7 +930,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Abierto"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Obagot I",
@@ -1133,7 +1133,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TSD4 Les Antenes",
@@ -1161,7 +1161,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TSF4 Xavi",
