@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-31T11:08:00+01:00",
-  "retrieved_at": "2026-12-31T10:20:21.297133+00:00",
+  "source_last_updated": "2026-12-31T12:18:00+01:00",
+  "retrieved_at": "2026-12-31T11:19:01.731675+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -10,19 +10,19 @@
       "total": 140
     },
     "lifts": {
-      "open": 64,
+      "open": 65,
       "total": 73
     },
     "skiable_km": {
-      "open": 129,
-      "total": 214
+      "open": 130,
+      "total": 215
     },
     "snow_depth_cm": {
       "min": 20,
       "max": 100
     },
     "links": {
-      "open": 11,
+      "open": 10,
       "total": 14
     }
   },
@@ -35,7 +35,7 @@
         "total": 7
       },
       "runs": {
-        "open": 12,
+        "open": 11,
         "total": 16
       }
     },
@@ -55,7 +55,7 @@
       "name": "El Tarter",
       "status": "open",
       "lifts": {
-        "open": 11,
+        "open": 12,
         "total": 12
       },
       "runs": {
@@ -71,7 +71,7 @@
         "total": 17
       },
       "runs": {
-        "open": 22,
+        "open": 23,
         "total": 35
       }
     },
@@ -188,7 +188,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Cortals",
@@ -468,7 +468,7 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Previsión de apertura"
+      "status": "Abierto"
     },
     {
       "name": "TK Llosada",
@@ -615,7 +615,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Parcialmente abierto"
+      "status": "Abierto"
     },
     {
       "name": "Isard",
@@ -930,7 +930,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Obagot I",
@@ -1634,7 +1634,7 @@
     {
       "from": "El Tarter",
       "to": "Encamp",
-      "status": "open"
+      "status": "closed"
     },
     {
       "from": "El Tarter",
