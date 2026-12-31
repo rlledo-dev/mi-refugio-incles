@@ -1,12 +1,12 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-31T12:19:00+01:00",
-  "retrieved_at": "2026-12-31T12:19:08.230715+00:00",
+  "source_last_updated": "2026-12-31T13:54:00+01:00",
+  "retrieved_at": "2026-12-31T12:58:59.013465+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 86,
+      "open": 85,
       "total": 140
     },
     "lifts": {
@@ -14,7 +14,7 @@
       "total": 73
     },
     "skiable_km": {
-      "open": 130,
+      "open": 128,
       "total": 215
     },
     "snow_depth_cm": {
@@ -95,7 +95,7 @@
         "total": 15
       },
       "runs": {
-        "open": 21,
+        "open": 20,
         "total": 35
       }
     },
@@ -1392,7 +1392,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Negra",
-      "status": "Abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Riberal",
