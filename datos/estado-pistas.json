@@ -1,20 +1,20 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-31T08:21:00+01:00",
-  "retrieved_at": "2026-12-31T07:22:50.098968+00:00",
+  "source_last_updated": "2026-12-31T09:09:00+01:00",
+  "retrieved_at": "2026-12-31T08:16:37.825840+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 84,
+      "open": 86,
       "total": 140
     },
     "lifts": {
-      "open": 66,
+      "open": 65,
       "total": 73
     },
     "skiable_km": {
-      "open": 131,
+      "open": 129,
       "total": 214
     },
     "snow_depth_cm": {
@@ -47,7 +47,7 @@
         "total": 9
       },
       "runs": {
-        "open": 7,
+        "open": 8,
         "total": 15
       }
     },
@@ -55,7 +55,7 @@
       "name": "El Tarter",
       "status": "open",
       "lifts": {
-        "open": 12,
+        "open": 11,
         "total": 12
       },
       "runs": {
@@ -71,7 +71,7 @@
         "total": 17
       },
       "runs": {
-        "open": 21,
+        "open": 22,
         "total": 35
       }
     },
@@ -363,7 +363,7 @@
       "sector": "canillo",
       "kind": "run",
       "category": "Pista Verde",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Júnior",
@@ -468,7 +468,7 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Abierto"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TK Llosada",
@@ -559,7 +559,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Abierto"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Guineu",
@@ -615,7 +615,7 @@
       "sector": "el-tarter",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Abierto"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Isard",
@@ -1014,7 +1014,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Negra",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Falcó",
