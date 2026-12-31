@@ -1,20 +1,20 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2026-12-30T16:34:00+01:00",
-  "retrieved_at": "2026-12-30T19:56:13.713348+00:00",
+  "source_last_updated": "2026-12-31T08:21:00+01:00",
+  "retrieved_at": "2026-12-31T07:22:50.098968+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
     "runs": {
-      "open": 83,
+      "open": 84,
       "total": 140
     },
     "lifts": {
-      "open": 65,
+      "open": 66,
       "total": 73
     },
     "skiable_km": {
-      "open": 129,
+      "open": 131,
       "total": 214
     },
     "snow_depth_cm": {
@@ -22,7 +22,7 @@
       "max": 100
     },
     "links": {
-      "open": 10,
+      "open": 11,
       "total": 14
     }
   },
@@ -35,7 +35,7 @@
         "total": 7
       },
       "runs": {
-        "open": 11,
+        "open": 12,
         "total": 16
       }
     },
@@ -55,7 +55,7 @@
       "name": "El Tarter",
       "status": "open",
       "lifts": {
-        "open": 11,
+        "open": 12,
         "total": 12
       },
       "runs": {
@@ -188,7 +188,7 @@
       "sector": "encamp",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "Cortals",
@@ -468,7 +468,7 @@
       "sector": "el-tarter",
       "kind": "lift",
       "category": "Telesquí",
-      "status": "Cerrado"
+      "status": "Abierto"
     },
     {
       "name": "TK Llosada",
@@ -1634,7 +1634,7 @@
     {
       "from": "El Tarter",
       "to": "Encamp",
-      "status": "closed"
+      "status": "open"
     },
     {
       "from": "El Tarter",
