@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2027-01-01T09:16:00+01:00",
-  "retrieved_at": "2027-01-01T08:17:12.725051+00:00",
+  "source_last_updated": "2027-01-01T09:46:00+01:00",
+  "retrieved_at": "2027-01-01T09:15:33.707800+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -10,7 +10,7 @@
       "total": 140
     },
     "lifts": {
-      "open": 63,
+      "open": 65,
       "total": 73
     },
     "skiable_km": {
@@ -67,7 +67,7 @@
       "name": "Soldeu",
       "status": "open",
       "lifts": {
-        "open": 15,
+        "open": 16,
         "total": 17
       },
       "runs": {
@@ -91,7 +91,7 @@
       "name": "Grau Roig",
       "status": "open",
       "lifts": {
-        "open": 11,
+        "open": 12,
         "total": 15
       },
       "runs": {
@@ -769,7 +769,7 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Previsión de apertura"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Assaladors",
@@ -1147,7 +1147,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Previsión de apertura"
+      "status": "Abierto"
     },
     {
       "name": "TSD6 Pic Blanc",
