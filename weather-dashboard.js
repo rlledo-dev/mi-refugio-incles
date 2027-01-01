@@ -8,6 +8,7 @@ en:['Weather & snow','Upper slopes','Now','Feels like','Snow today','Wind','Gust
 fr:['Météo et neige','Haut des pistes','Maintenant','Ressenti','Neige aujourd’hui','Vent','Rafales','Précipitations','Prévisions par tranche horaire','Aujourd’hui','Demain','Prévisions sur 8 jours','Comparaison des altitudes','Écart','Prévisions indicatives. Consultez l’état des pistes avant de skier.','Météo officielle d’Andorre','Mis à jour','Chargement…','Prévisions indisponibles','Réessayer','Dégagé','Partiellement nuageux','Couvert','Brouillard','Pluie','Neige','Orage','Sans données','Neige prévue','Vent max.','Prob. précipitations','Vent moyen','Rafale max.','Minimale','Maximale'],
 ca:['Meteo i neu','Pistes altes','Ara','Sensació tèrmica','Neu avui','Vent','Ratxes','Precipitació','Previsió per franges','Avui','Demà','Previsió de 8 dies','Comparació de cotes','Diferència','Previsió orientativa. Consulta l’estat de pistes abans d’esquiar.','Previsió oficial d’Andorra','Actualitzat','Carregant…','No s’ha pogut carregar','Reintenta','Cel serè','Parcialment ennuvolat','Ennuvolat','Boira','Pluja','Neu','Tempesta','Sense dades','Neu prevista','Vent màx.','Prob. precipitació','Vent mitjà','Ratxa màx.','Mínima','Màxima']};
 let selected=0,forecastOffset=0,timer,request=0,active=null;
+ const expandedForecastDays=new Set();
 const lang=()=>window.RefugeI18n?.language||document.documentElement.lang||'es';
 const locale=()=>({es:'es-ES',en:'en-GB',fr:'fr-FR',ca:'ca-AD'})[lang()]||'es-ES';
 const t=i=>(WORDS[lang()]||WORDS.es)[i];
@@ -42,29 +43,39 @@ const FORECAST_WORDS={
  ca:['Neu prevista','Pròxims 8 dies','Previsió detallada','Matí','Tarda','Nit','Cel','Temperatura','Vent','Ratxes','Prob. precipitació','Pluja','Anterior','Següent','Desplaça per veure més dies','06–12 h · 12–18 h · 18–06 h del dia següent. El gràfic suma per dia natural.','Humitat']
 };
 const fw=i=>(FORECAST_WORDS[lang()]||FORECAST_WORDS.es)[i];
+ const detailHoursWords={es:['Ver franjas de dos horas','Volver a tres franjas','06–06 h del día siguiente · franjas de 2 h.'],en:['Show two-hour intervals','Return to three periods','06:00–06:00 next day · two-hour intervals.'],fr:['Afficher les tranches de deux heures','Revenir à trois tranches','06 h–06 h le lendemain · tranches de 2 h.'],ca:['Mostra franges de dues hores','Torna a tres franges','06–06 h de l’endemà · franges de 2 h.']};
+ const dh=i=>(detailHoursWords[lang()]||detailHoursWords.es)[i];
+ function forecastSlots(f,day){
+  const date=f.daily?.time?.[day],expanded=day<2&&expandedForecastDays.has(date);
+  return expanded?Array.from({length:12},(_,i)=>({period:null,hourSlot:i,label:String((6+2*i)%24).padStart(2,'0')+'–'+String((8+2*i)%24).padStart(2,'0')})):Array.from({length:3},(_,i)=>({period:i,hourSlot:null,label:['AM','PM','N'][i]}));
+ }
 function aggregate(h,key,ids,kind){const a=ids.map(i=>h[key]?.[i]).filter(valid);if(a.length!==ids.length||!a.length)return null;return kind==='sum'?a.reduce((x,y)=>x+y,0):kind==='max'?Math.max(...a):a.reduce((x,y)=>x+y,0)/a.length}
-function periodValues(f,day,period){
+function periodValues(f,day,period,hourSlot=null){
  const h=f.hourly||{},date=f.daily?.time?.[day],next=f.daily?.time?.[day+1],times=h.time||[];
- const ids=times.map((v,i)=>{const hour=+v.slice(11,13);return (v.startsWith(date+'T')&&(period===0?hour>=6&&hour<12:period===1?hour>=12&&hour<18:hour>=18)||period===2&&next&&v.startsWith(next+'T')&&hour<6)?i:-1}).filter(i=>i>=0);
- const full=ids.length===(period===2?12:6),a=(k,kind)=>full?aggregate(h,k,ids,kind):null;
+ const detailed=hourSlot!==null,start=detailed?6+hourSlot*2:[6,12,18][period],end=detailed?start+2:[12,18,30][period];
+ const ids=times.map((v,i)=>{const hour=+v.slice(11,13),relative=v.startsWith(date+'T')?hour:next&&v.startsWith(next+'T')?hour+24:-1;return relative>=start&&relative<end?i:-1}).filter(i=>i>=0);
+ const full=ids.length===end-start,a=(k,kind)=>full?aggregate(h,k,ids,kind):null;
  const phases=ids.map(i=>h.weather_code?.[i]).filter(valid),snow=phases.find(x=>[71,73,75,77,85,86].includes(x)),rain=phases.find(x=>x>=51&&x<=82),storm=phases.find(x=>x>=95);
  const code=full?storm??snow??rain??phases[Math.floor(phases.length/2)]:null;
  const dirs=ids.map(i=>h.wind_direction_10m?.[i]).filter(valid);
  let direction=null;if(full&&dirs.length===ids.length){const x=dirs.reduce((v,k)=>v+Math.sin(k*Math.PI/180),0),y=dirs.reduce((v,k)=>v+Math.cos(k*Math.PI/180),0);if(Math.hypot(x,y)/dirs.length>.1)direction=(Math.atan2(x,y)*180/Math.PI+360)%360;}
  const rs=a('rain','sum'),ss=a('showers','sum');
- return {sky:condition(code,period===2),temp:a('temperature_2m'),feel:a('apparent_temperature'),snow:a('snowfall','sum'),wind:a('wind_speed_10m'),gust:a('wind_gusts_10m','max'),direction,prob:a('precipitation_probability','max'),humidity:a('relative_humidity_2m'),rain:valid(rs)&&valid(ss)?rs+ss:null,line:full?snowRange(h,ids):'—',freeze:full?snowValue(a('freezing_level_height')):'—'};
+ return {sky:condition(code,detailed?start>=18:period===2),temp:a('temperature_2m'),feel:a('apparent_temperature'),snow:a('snowfall','sum'),wind:a('wind_speed_10m'),gust:a('wind_gusts_10m','max'),direction,prob:a('precipitation_probability','max'),humidity:a('relative_humidity_2m'),rain:valid(rs)&&valid(ss)?rs+ss:null,line:full?snowRange(h,ids):'—',freeze:full?snowValue(a('freezing_level_height')):'—'};
 }
 function forecastView(f){
  const d=f.daily||{},dates=(d.time||[]).slice(0,8),p=panel(fw(0)),head=node('div','rw-forecast-head');
+ const slots=dates.map((_,i)=>forecastSlots(f,i));
  const total=dates.map((_,i)=>d.snowfall_sum?.[i]);const sum=total.length===dates.length&&total.length&&total.every(valid)?total.reduce((a,b)=>a+b,0):null;
  head.append(node('strong','rw-total',fmt(sum,' cm',1)),node('span','',fw(1)));p.append(head);
  const chart=node('div','rw-snowchart'),max=Math.max(1,...total.filter(valid)),buttons=[];
  dates.forEach((date,i)=>{const value=total[i],b=node('button','rw-chart-day');b.type='button';b.setAttribute('aria-label',dailyName(date,i)+' '+dateShort(date)+' · '+fmt(value,' cm',1));const track=node('div','rw-chart-track'),bar=node('i');bar.style.height=(valid(value)?Math.max(3,100*value/max):0)+'%';track.append(bar);b.append(node('b','',fmt(value,'',1)),track,node('span','',new Date(date+'T12:00:00').toLocaleDateString(locale(),{weekday:'short'})),node('small','',new Date(date+'T12:00:00').getDate()));buttons.push(b);chart.append(b)});p.append(chart);
  const top=node('div','rw-table-head'),prev=node('button','rw-nav','‹'),next=node('button','rw-nav','›'),middle=node('div');prev.type=next.type='button';prev.setAttribute('aria-label',fw(12));next.setAttribute('aria-label',fw(13));const range=node('small','');middle.append(node('h3','',fw(2)),range);top.append(prev,middle,next);p.append(top);
- const scroll=node('div','rw-table-scroll');scroll.tabIndex=0;scroll.setAttribute('aria-label',fw(2));const table=node('table','rw-forecast-table'),cols=node('colgroup');cols.append(node('col','rw-label-col'));for(let i=0;i<dates.length*3;i++)cols.append(node('col','rw-data-col'));table.append(cols);
+ const scroll=node('div','rw-table-scroll');scroll.tabIndex=0;scroll.setAttribute('aria-label',fw(2));const table=node('table','rw-forecast-table'),cols=node('colgroup');cols.append(node('col','rw-label-col'));for(const daySlots of slots)for(const slot of daySlots)cols.append(node('col','rw-data-col'+(slot.hourSlot!==null?' rw-detail-col':'')));table.append(cols);
  const thead=node('thead'),dateRow=node('tr'),heading=node('th','rw-rowlabel');heading.scope='col';dateRow.append(heading);const dayHeaders=[];
- dates.forEach((date,i)=>{const h=node('th','rw-datehead',dailyName(date,i)+' '+dateShort(date));h.colSpan=3;h.scope='colgroup';dayHeaders.push(h);dateRow.append(h)});thead.append(dateRow);
- const times=node('tr');times.append(node('th','rw-rowlabel'));const vals=[];dates.forEach((_,i)=>{for(let j=0;j<3;j++){const h=node('th','rw-phase',['AM','PM','N'][j]);h.scope='col';h.title=fw(j+3);times.append(h);vals.push(periodValues(f,i,j))}});thead.append(times);table.append(thead);
+ dates.forEach((date,i)=>{const title=dailyName(date,i)+' '+dateShort(date),h=node('th','rw-datehead');h.colSpan=slots[i].length;h.scope='colgroup';
+  if(i<2){const expanded=expandedForecastDays.has(date),b=node('button','rw-day-toggle',title+' '+(expanded?'−':'+'));b.type='button';b.dataset.forecastDay=date;b.setAttribute('aria-expanded',String(expanded));b.setAttribute('aria-label',title+' · '+dh(expanded?1:0));b.title=dh(expanded?1:0);b.onclick=()=>{if(expanded)expandedForecastDays.delete(date);else expandedForecastDays.add(date);forecastOffset=i;const fresh=forecastView(f);p.replaceWith(fresh);fresh.querySelectorAll('.rw-day-toggle')[i]?.focus({preventScroll:true});};h.append(b)}else h.textContent=title;
+  dayHeaders.push(h);dateRow.append(h)});thead.append(dateRow);
+ const times=node('tr');times.append(node('th','rw-rowlabel'));const vals=[];slots.forEach((daySlots,i)=>{daySlots.forEach((slot,j)=>{const h=node('th','rw-phase'+(slot.hourSlot!==null?' rw-phase-detail':'')+(j===0?' rw-day-start':''),slot.label);h.scope='col';h.title=slot.hourSlot!==null?slot.label+' h':fw(slot.period+3);times.append(h);vals.push({value:periodValues(f,i,slot.period,slot.hourSlot),dayStart:j===0})})});thead.append(times);table.append(thead);
  const body=node('tbody');
  const rows=[
  [fw(6),v=>{const x=node('span','rw-weather-symbol',v.sky[0]);x.title=v.sky[1];x.setAttribute('aria-label',v.sky[1]);return x}],
@@ -78,7 +89,7 @@ function forecastView(f){
  [fw(16)+' %',v=>node('span','rw-cell',fmt(v.humidity,'%'))],
  [sl(0)+' m',v=>node('span','rw-line-cell',v.line)],
  [sl(1)+' m',v=>node('span','rw-line-cell',v.freeze)]];
- rows.forEach(([label,renderCell])=>{const tr=node('tr'),th=node('th','rw-rowlabel',label);th.scope='row';tr.append(th);vals.forEach((v,i)=>{const td=node('td',i%3===0?'rw-day-start':'');td.append(renderCell(v));tr.append(td)});body.append(tr)});table.append(body);scroll.append(table);p.append(scroll,node('p','rw-note rw-scroll-note',fw(14)),node('p','rw-note',fw(15)));
+ rows.forEach(([label,renderCell])=>{const tr=node('tr'),th=node('th','rw-rowlabel',label);th.scope='row';tr.append(th);vals.forEach(({value,dayStart})=>{const td=node('td',dayStart?'rw-day-start':'');td.append(renderCell(value));tr.append(td)});body.append(tr)});table.append(body);scroll.append(table);p.append(scroll,node('p','rw-note rw-scroll-note',fw(14)),node('p','rw-note',fw(15)));if(slots.some(x=>x.length===12))p.append(node('p','rw-note',dh(2)));
  function go(i,smooth=true){if(!dayHeaders.length)return;i=Math.max(0,Math.min(dates.length-1,i));const offset=dayHeaders[i].offsetLeft-dayHeaders[0].offsetLeft;scroll.scrollTo({left:offset,behavior:smooth?'smooth':'instant'});}
  function sync(){const x=scroll.scrollLeft,first=dayHeaders[0]?.offsetLeft||0,idx=dayHeaders.reduce((acc,h,i)=>h.offsetLeft-first<=x+4?i:acc,0);forecastOffset=idx;const visible=dayHeaders.reduce((acc,h,i)=>h.offsetLeft-first<x+scroll.clientWidth-(heading.offsetWidth||0)-4?i:acc,idx);range.textContent=dates.length?dateShort(dates[idx])+' – '+dateShort(dates[visible]):'—';prev.disabled=x<=2;next.disabled=x>=scroll.scrollWidth-scroll.clientWidth-2;buttons.forEach((b,i)=>b.classList.toggle('rw-visible-day',i>=idx&&i<=visible));}
  prev.onclick=()=>go(forecastOffset-1);next.onclick=()=>go(forecastOffset+1);buttons.forEach((b,i)=>b.onclick=()=>go(i));scroll.addEventListener('scroll',sync,{passive:true});const saved=forecastOffset;requestAnimationFrame(()=>{if(p.isConnected){go(saved,false);sync()}});return p;

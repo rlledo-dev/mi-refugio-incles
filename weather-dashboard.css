@@ -96,3 +96,11 @@
 .rw-line-cell{font-size:10px;line-height:1.25;overflow-wrap:anywhere;display:block}
 .rw-scroll-note{margin-top:7px;text-align:center}
 @media(max-width:480px){.rw-label-col,.rw-forecast-table th.rw-rowlabel{width:81px}.rw-forecast-table th.rw-rowlabel{font-size:10px;padding:6px 4px}.rw-forecast-table td{padding:6px 2px}.rw-data-col{width:clamp(37px,9vw,45px)}.rw-chart-day b{font-size:10px}.rw-snowchart{gap:1px}.rw-weather-symbol{font-size:18px}}
+
+/* Expand only today and tomorrow into 12 two-hour columns. */
+.rw-day-toggle{font:inherit;font-weight:750;color:#17678e;background:#fff;border:1px solid #aac9db;border-radius:6px;padding:4px 5px;cursor:pointer;line-height:1.2;white-space:normal;max-width:100%;position:sticky;left:104px}
+.rw-day-toggle[aria-expanded=true]{background:#17678e;color:white;border-color:#17678e}
+.rw-forecast-table th.rw-datehead:has(.rw-day-toggle[aria-expanded=true]){text-align:left;padding-left:4px}
+.rw-detail-col{width:clamp(44px,11vw,72px)}
+.rw-phase-detail{white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:480px){.rw-day-toggle{left:81px;font-size:10px}.rw-detail-col{width:46px}}
