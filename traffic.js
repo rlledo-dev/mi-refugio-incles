@@ -417,6 +417,21 @@ function renderOwnerPanel(el,lang,snapshot,initial=0) {
  buttons.forEach((b,i)=>b.addEventListener('click',()=>select(i)));
  card.append(tabs,status,links,live,incidents);const baseCard=el.querySelector('.traffic-card');if(baseCard)el.insertBefore(card,baseCard);else el.append(card);select(initial===1?1:0);
 }
+// Only rendered for the server-validated CODETEST reservation.
+function renderOwnerInclesCamera(el,lang){
+ const t=copy[lang]||copy.es,labels=pilotCopy[lang]||pilotCopy.es;
+ const url='https://imgs.mobilitat.ad/prod/Incles.gif';
+ const card=document.createElement('section');card.className='card traffic-owner-incles';
+ const title=document.createElement('h3');title.textContent=t.incles;
+ const img=document.createElement('img');img.alt=t.incles;img.referrerPolicy='no-referrer';img.loading='eager';img.decoding='async';img.width=470;img.height=320;img.style.cssText='display:block;width:100%;height:auto;max-width:680px;margin:8px auto;border-radius:12px;background:#d6e5e8;object-fit:contain';
+ const caption=document.createElement('p');caption.className='traffic-note';caption.setAttribute('role','status');caption.textContent=labels[1];
+ const link=document.createElement('a');link.className='link traffic-link';link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=t.inclesLink+' ↗';
+ img.addEventListener('load',()=>{img.hidden=false;caption.textContent=labels[1]});
+ img.addEventListener('error',()=>{img.hidden=true;img.style.display='none';caption.textContent=ui[lang][2]});
+ card.append(title,img,caption,link);
+ el.querySelector('.traffic-header').after(card);
+ img.src=url;
+}
 function render(root,lang=window.RefugeI18n.language,access=null){
   const t=copy[lang]||copy.es; lang=copy[lang]?lang:'es'; const u=ui[lang]; dispose();
   const el=document.createElement('section');el.className='refuge-traffic';el.lang=lang;el.dataset.pilotState='off';el.dataset.trafficGuest=String(access?.confirmed===true);el.dataset.ownerTraffic=String(access?.ownerTraffic===true);el.setAttribute('data-i18n-fixed','');
@@ -424,7 +439,7 @@ function render(root,lang=window.RefugeI18n.language,access=null){
   const buttons='<div class="traffic-official-links">'+link('',officialButtons[lang][0])+'</div>';
   el.innerHTML='<header class="traffic-header"><h2>🚗 '+t.heading+'</h2><label><span class="traffic-sr">'+t.language+'</span><select class="traffic-language" aria-label="'+t.language+'"><option value="es">ES</option><option value="en">EN</option><option value="fr">FR</option><option value="ca">CA</option></select></label></header>'
    +'<div class="card traffic-card"><h3>'+u[0]+'</h3><p class="traffic-note">'+u[1]+'</p><div class="traffic-andorra-map" aria-label="'+u[0]+'" style="height:clamp(240px,50vh,420px);border:1px solid #d6e5e8;border-radius:12px;overflow:hidden;margin:10px 0"></div>'+buttons+'</div>'+(access?.confirmed===true?'<div class="traffic-guest-status" hidden></div>':'');
-  if(access?.ownerTraffic===true){el.dataset.ownerSnapshot=snapshotKey(access.snapshot);renderOwnerPanel(el,lang,access.snapshot,access.selected);}
+  if(access?.ownerTraffic===true){el.dataset.ownerSnapshot=snapshotKey(access.snapshot);renderOwnerInclesCamera(el,lang);renderOwnerPanel(el,lang,access.snapshot,access.selected);}
   root.replaceChildren(el);if(access?.ownerTraffic===true){el.querySelector('.traffic-card')?.remove();mountMap(el,u);mountOwnerMarkers(access.snapshot,el.dataset.ownerSelected==='1'?1:0);}else mountMap(el,u);
   const select=el.querySelector('select');select.value=lang;select.addEventListener('change',()=>{render(root,select.value,access);root.querySelector('select').focus()});
 }
