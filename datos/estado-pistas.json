@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2027-01-01T08:21:00+01:00",
-  "retrieved_at": "2027-01-01T07:21:35.210646+00:00",
+  "source_last_updated": "2027-01-01T09:16:00+01:00",
+  "retrieved_at": "2027-01-01T08:17:12.725051+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -10,11 +10,11 @@
       "total": 140
     },
     "lifts": {
-      "open": 65,
+      "open": 63,
       "total": 73
     },
     "skiable_km": {
-      "open": 132,
+      "open": 131,
       "total": 215
     },
     "snow_depth_cm": {
@@ -67,7 +67,7 @@
       "name": "Soldeu",
       "status": "open",
       "lifts": {
-        "open": 16,
+        "open": 15,
         "total": 17
       },
       "runs": {
@@ -91,7 +91,7 @@
       "name": "Grau Roig",
       "status": "open",
       "lifts": {
-        "open": 12,
+        "open": 11,
         "total": 15
       },
       "runs": {
@@ -769,7 +769,7 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TSF4 Assaladors",
@@ -1147,7 +1147,7 @@
       "sector": "grau-roig",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TSD6 Pic Blanc",
@@ -1392,7 +1392,7 @@
       "sector": "grau-roig",
       "kind": "run",
       "category": "Pista Negra",
-      "status": "Abierto"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Riberal",
