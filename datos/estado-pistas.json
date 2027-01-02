@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2027-01-02T09:56:00+01:00",
-  "retrieved_at": "2027-01-02T09:24:46.233100+00:00",
+  "source_last_updated": "2027-01-02T10:45:00+01:00",
+  "retrieved_at": "2027-01-02T10:18:47.025894+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -10,7 +10,7 @@
       "total": 140
     },
     "lifts": {
-      "open": 64,
+      "open": 65,
       "total": 73
     },
     "skiable_km": {
@@ -67,7 +67,7 @@
       "name": "Soldeu",
       "status": "open",
       "lifts": {
-        "open": 14,
+        "open": 15,
         "total": 17
       },
       "runs": {
@@ -769,7 +769,7 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Previsión de apertura"
+      "status": "Abierto"
     },
     {
       "name": "TSF4 Assaladors",
