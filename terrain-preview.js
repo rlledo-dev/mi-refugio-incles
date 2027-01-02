@@ -81,12 +81,79 @@
     }).catch(e=>{loading=null;throw e;});
     return loading;
   }
+
+  // Reuse the already matched, officially open lifts from the 2D map. Positions
+  // are illustrative animation, not telemetry; the same Andorra clock stops them.
+  let liftTimer=null,liftPathCache=null,liftRoutes=[];
+  const emptyLifts=()=>({type:'FeatureCollection',features:[]});
+  function prepareLiftRoutes(){
+    if(liftPathCache===liftLines)return liftRoutes;
+    liftPathCache=liftLines;liftRoutes=[];
+    for(const line of liftLines){
+      const xy=line.coords.map(p=>L.latLng(p)).map(p=>[p.lng,p.lat]);if(!xy.length)continue;
+      const kind=liftMotionKind(line.aerialway)||'dot',segments=[];let total=0;
+      for(let i=1;i<xy.length;i++){
+        const a=xy[i-1],b=xy[i],dy=(b[1]-a[1])*111320,dx=(b[0]-a[0])*111320*Math.cos((a[1]+b[1])*Math.PI/360),len=Math.hypot(dx,dy);
+        if(len){segments.push({a,b,len,start:total});total+=len;}
+      }
+      liftRoutes.push({id:String(line.id),kind,xy,segments,total});
+    }
+    return liftRoutes;
+  }
+  function liftFrame(v,t,moving){
+    const routes=prepareLiftRoutes(),features=[],center=v.getCenter(),mpp=40075016.68557849*Math.cos(center.lat*Math.PI/180)/(512*2**v.getZoom());
+    const travel=moving?t*.012*mpp:0;
+    for(const line of routes){
+      const count=Math.min(4,Math.max(1,Math.floor(line.total/mpp/19)));
+      const icon=moving||line.kind==='chair'||line.kind==='cabin'?line.kind:'dot';
+      for(let i=0;i<count;i++){
+        let coordinates=line.xy[0];
+        if(line.total){
+          const d=(travel+line.total*(i+.5)/count)%line.total,seg=line.segments.find(q=>d<=q.start+q.len)||line.segments[line.segments.length-1],f=(d-seg.start)/seg.len;
+          coordinates=[seg.a[0]+(seg.b[0]-seg.a[0])*f,seg.a[1]+(seg.b[1]-seg.a[1])*f];
+        }
+        features.push({type:'Feature',geometry:{type:'Point',coordinates},properties:{icon:'lift-motion-'+icon,liftId:line.id}});
+      }
+    }
+    return {type:'FeatureCollection',features};
+  }
+  async function makeLiftImage(kind){
+    const shape=kind==='dot'?'<circle cx="8" cy="8" r="3" fill="#334155" stroke="#fff" stroke-width="1"/>':liftSymbols[kind];
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 16 16" fill="#fff" stroke="#24364b" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">'+shape+'</svg>';
+    const img=new Image(),c=document.createElement('canvas');c.width=c.height=32;
+    await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);});
+    const ctx=c.getContext('2d');ctx.drawImage(img,0,0,32,32);return ctx.getImageData(0,0,32,32);
+  }
+  function stopLiftMotion3D(){if(liftTimer!==null){clearTimeout(liftTimer);liftTimer=null;}}
+  async function initLiftMotion3D(v){
+    try{
+      const names=['chair','cabin','drag','carpet','dot'];
+      const icons=await Promise.all(names.map(makeLiftImage));if(!active||view!==v)return;
+      names.forEach((name,i)=>v.addImage('lift-motion-'+name,icons[i],{pixelRatio:2}));
+      v.addSource('live-lifts',{type:'geojson',data:emptyLifts()});
+      v.addLayer({id:'live-lifts',type:'symbol',source:'live-lifts',layout:{'icon-image':['get','icon'],'icon-size':1,'icon-allow-overlap':true,'icon-ignore-placement':true,'icon-pitch-alignment':'viewport','icon-rotation-alignment':'viewport'}});
+      let lastSignature=null;
+      function tick(){
+        if(!active||view!==v)return;
+        const moving=liftMotionAllowed()&&!document.hidden;
+        const signature=[moving,liftLines,v.getZoom()];
+        const changed=!lastSignature||signature.some((x,i)=>x!==lastSignature[i]);
+        if(!document.hidden&&(moving||changed)){
+          const data=liftFrame(v,performance.now(),moving),src=v.getSource('live-lifts');
+          if(src){src.setData(data);lastSignature=signature;}
+        }
+        liftTimer=setTimeout(tick,moving?100:750);
+      }
+      stopLiftMotion3D();tick();
+    }catch(e){console.warn('3D lift motion:',e);}
+  }
+
   function scheduleData(){
     if(!active||!view)return;clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>{if(active&&view?.getSource('ski'))view.getSource('ski').setData(skiData());},120);
   }
   map.on('layeradd layerremove',scheduleData);
   function close3D(error){
-    active=false;clearTimeout(refreshTimer);
+    active=false;clearTimeout(refreshTimer);stopLiftMotion3D();
     if(view){let c;try{c=view.getCenter();const z=view.getZoom();if(Number.isFinite(z))map.setView([c.lat,c.lng],Math.max(1,Math.min(19,z+1)),{animate:false});}catch{}view.remove();view=null;}
     if(node){node.remove();node=null;}
     map.getContainer().style.removeProperty('display');map.invalidateSize();
@@ -105,7 +172,7 @@
       view=new maplibregl.Map({container:node,center:[center.lng,center.lat],zoom:Math.max(9,map.getZoom()-1),pitch:52,bearing:-18,maxPitch:70,maxZoom:17,style:{version:8,sources:{terrain:demSource,hillshade:{...demSource},ski:{type:'geojson',data:skiData(),attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Grandvalira'},places:{type:'geojson',data:pointData()}},terrain:{source:'terrain',exaggeration:1.10},layers:[{id:'snow',type:'background',paint:{'background-color':'#edf3f7'}},{id:'shade',type:'hillshade',source:'hillshade',paint:{'hillshade-shadow-color':'#607991','hillshade-highlight-color':'#ffffff','hillshade-accent-color':'#8597a8','hillshade-exaggeration':.55}},{id:'ski-area',type:'fill',source:'ski',filter:['==',['geometry-type'],'Polygon'],paint:{'fill-color':['get','fill'],'fill-opacity':['get','fillOpacity']}},{id:'ski-solid',type:'line',source:'ski',filter:['all',['==',['geometry-type'],'LineString'],['==',['get','pattern'],'solid']],layout:{'line-cap':'round','line-join':'round'},paint:linePaint},{id:'ski-dash',type:'line',source:'ski',filter:['all',['==',['geometry-type'],'LineString'],['==',['get','pattern'],'dash']],paint:{...linePaint,'line-dasharray':[1,2]}},{id:'ski-partial',type:'line',source:'ski',filter:['all',['==',['geometry-type'],'LineString'],['==',['get','pattern'],'partial']],paint:{...linePaint,'line-dasharray':[3,1.75,.05,1.75]}},{id:'places',type:'circle',source:'places',paint:{'circle-radius':7,'circle-color':['get','color'],'circle-stroke-width':2,'circle-stroke-color':'white'}}]}});
       view.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');
       view.on('load',()=>{
-        if(!active||!view)return;view.resize();scheduleData();
+        if(!active||!view)return;view.resize();scheduleData();initLiftMotion3D(view);
         for(const layer of ['ski-solid','ski-dash','ski-partial','places'])view.on('click',layer,e=>{const f=e.features?.[0];if(f?.properties?.name)new maplibregl.Popup().setLngLat(e.lngLat).setText(f.properties.name).addTo(view);});
       });
       setTimeout(()=>{if(active&&view&&!view.isStyleLoaded())close3D(true)},15000);
