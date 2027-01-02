@@ -325,17 +325,25 @@ function personalPoints(snapshot){return ownerFresh(snapshot)&&Array.isArray(sna
 
 // Congestion notices are official geolocated points, not reconstructed road segments.
 const congestionCopy={
- es:['Tráfico lento','Tráfico denso / retenciones','avisos de tráfico','Puntos publicados por Mobilitat; no indican toda la longitud de la retención. Sin aviso no significa vía fluida.'],
- en:['Slow traffic','Heavy traffic / congestion','traffic notices','Points published by Mobilitat; they do not show the full length of a queue. No notice does not mean clear roads.'],
- fr:['Trafic lent','Trafic dense / bouchons','avis de circulation','Points publiés par Mobilitat ; ils ne représentent pas toute la longueur du bouchon. Absence d’avis ne signifie pas circulation fluide.'],
- ca:['Trànsit lent','Trànsit dens / retencions','avisos de trànsit','Punts publicats per Mobilitat; no indiquen tota la longitud de la retenció. Sense avís no vol dir trànsit fluid.']};
-const congestionColors=['#e87700','#c22222'];
+ es:['Tráfico lento','Tráfico denso','Retenciones','avisos de tráfico','Puntos publicados por Mobilitat; no indican toda la longitud de la retención. Sin aviso no significa vía fluida.'],
+ en:['Slow traffic','Heavy traffic','Congestion','traffic notices','Points published by Mobilitat; they do not show the full length of a queue. No notice does not mean clear roads.'],
+ fr:['Trafic lent','Trafic dense','Bouchons','avis de circulation','Points publiés par Mobilitat ; ils ne représentent pas toute la longueur du bouchon. Absence d’avis ne signifie pas circulation fluide.'],
+ ca:['Trànsit lent','Trànsit dens','Retencions','avisos de trànsit','Punts publicats per Mobilitat; no indiquen tota la longitud de la retenció. Sense avís no vol dir trànsit fluid.']};
+const congestionColors=['#e87700','#c22222','#861b25'];
+function congestionSymbol(count){
+ const n=Math.max(2,Math.min(4,count));
+ const rows=Array.from({length:n},(_,i)=>{const y=2+i*(28/n);return '<g transform="translate(0 '+y+') scale(1 '+(n===4?.80:1)+')"><path d="M5 3l3-3h11l4 3h4v4H4V4z"/><circle cx="9" cy="7" r="1.7"/><circle cx="22" cy="7" r="1.7"/></g>'}).join('');
+ return '<svg aria-hidden="true" focusable="false" width="29" height="29" viewBox="0 0 32 32"><g fill="currentColor">'+rows+'</g></svg>';
+}
 function congestionSeverity(p){
  const cat=normalizedTraffic(p?.category),title=normalizedTraffic(p?.title),full=cat+' '+title;
  if(/\b(?:fi de|fin de|aixecament|sense|sin|without|clear|fluid|fluido|fluide)\b/.test(title))return null;
  if(roadStatus(p)!==null)return null;
  if(/\b(?:transit lent|trafico lento|traffic lent|trafic lent|slow traffic)\b/.test(title))return 0;
- if(/\b(?:retencions?|retenciones?|bouchons?|congestion|transit dens|trafico denso|heavy traffic|trafic dense)\b/.test(full))return 1;
+ if(/\b(?:transit dens|trafico denso|heavy traffic|trafic dense)\b/.test(title))return 1;
+ if(/\b(?:retencions?|retenciones?|bouchons?|congestion|traffic jam)\b/.test(title))return 2;
+ // A generic Retencions category is also used for dense notices: do not infer the maximum severity.
+ if(/\b(?:retencions?|retenciones?|bouchons?|congestion)\b/.test(cat))return 1;
  return null;
 }
 function incidentCoordinates(p){return Number.isFinite(p?.lat)&&p.lat>=42.39&&p.lat<=42.72&&Number.isFinite(p.lng)&&p.lng>=1.37&&p.lng<=1.84;}
@@ -371,7 +379,7 @@ function mountOwnerMarkers(snapshot,selected=0){
  for(const p of congestionPoints(snapshot)){
   if(!incidentCoordinates(p))continue;
   const color=congestionColors[congestionSeverity(p)],popup=document.createElement('div');popup.textContent=p.category+': '+p.title;
-  const icon=L.divIcon({className:'traffic-congestion-pin',html:'<span aria-hidden="true" style="box-sizing:border-box;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:3px solid white;color:white;background:'+color+';box-shadow:0 2px 6px #0008"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 32 32"><g fill="currentColor"><g transform="translate(0 0)"><path d="M5 6l2-3h12l4 3h4v5H4V7z"/><circle cx="9" cy="11.5" r="2"/><circle cx="22" cy="11.5" r="2"/></g><g transform="translate(0 9)"><path d="M5 6l2-3h12l4 3h4v5H4V7z"/><circle cx="9" cy="11.5" r="2"/><circle cx="22" cy="11.5" r="2"/></g><g transform="translate(0 18)"><path d="M5 6l2-3h12l4 3h4v5H4V7z"/><circle cx="9" cy="11.5" r="2"/><circle cx="22" cy="11.5" r="2"/></g></g></svg></span>',iconSize:[38,38],iconAnchor:[19,19],popupAnchor:[0,-17]});
+  const icon=L.divIcon({className:'traffic-congestion-pin',html:'<span aria-hidden="true" style="box-sizing:border-box;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:3px solid white;color:white;background:'+color+';box-shadow:0 2px 6px #0008">'+congestionSymbol(congestionSeverity(p)+2)+'</span>',iconSize:[38,38],iconAnchor:[19,19],popupAnchor:[0,-17]});
   L.marker([p.lat,p.lng],{icon,title:p.title,alt:p.title,keyboard:true,zIndexOffset:750}).addTo(ownerLayer).bindPopup(popup);bounds.push([p.lat,p.lng]);
  }
  if(bounds.length>1){map.invalidateSize();map.fitBounds(bounds,{padding:[22,30],maxZoom:12});}
@@ -424,15 +432,15 @@ function renderOwnerPanel(el,lang,snapshot,initial=0) {
  const legend=document.createElement('p');legend.className='traffic-note';legend.textContent=pm[1];
  const keys=document.createElement('div');keys.className='traffic-official-links';for(let i=0;i<personalColors.length;i++){const label=document.createElement('span');label.style.color='#173342';label.style.background='#f0f5f6';label.style.borderRadius='8px';label.style.padding='4px 7px';const dot=document.createElement('span');dot.textContent='━ ';dot.style.color=personalColors[i];const name=document.createElement('span');name.textContent=pm[i+2];label.append(dot,name);keys.append(label);}
  const trafficLabels=congestionCopy[lang]||congestionCopy.es;
- for(let i=0;i<congestionColors.length;i++){const label=document.createElement('span');label.style.cssText='color:#173342;background:#f0f5f6;border-radius:8px;padding:4px 7px';const dot=document.createElement('span');dot.textContent='● ';dot.style.color=congestionColors[i];const name=document.createElement('span');name.textContent=trafficLabels[i];label.append(dot,name);keys.append(label);}
- const congestionNote=document.createElement('p');congestionNote.className='traffic-note';congestionNote.textContent=trafficLabels[3];
+ for(let i=0;i<congestionColors.length;i++){const label=document.createElement('span');label.style.cssText='color:#173342;background:#f0f5f6;border-radius:8px;padding:4px 7px';const dot=document.createElement('span');dot.innerHTML=congestionSymbol(i+2);dot.style.color=congestionColors[i];dot.style.verticalAlign='middle';const name=document.createElement('span');name.textContent=trafficLabels[i];label.append(dot,name);keys.append(label);}
+ const congestionNote=document.createElement('p');congestionNote.className='traffic-note';congestionNote.textContent=trafficLabels[4];
  const journeys=document.createElement('div');journeys.className='traffic-owner-journeys';
  live.append(mapHeading,target,legend,keys,congestionNote,journeys);
  const buttons=[1,2].map(n=>{const b=document.createElement('button');b.type='button';b.className='link traffic-link';b.textContent=t[n];tabs.append(b);return b;});
  const add=(path,label)=>{const a=document.createElement('a');a.className='link traffic-link';a.href=path.startsWith('https://')?path:base+path;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;links.append(a);};
  function select(n){el.dataset.ownerSelected=String(n);buttons.forEach((b,i)=>{b.setAttribute('aria-pressed',String(i===n));b.style.background=i===n?'#173342':'';b.style.color=i===n?'#fff':'';});links.replaceChildren();
   const c=ownerStatusCopy[lang]||ownerStatusCopy.es;
-  if(validOwnerSnapshot(snapshot)){const stamp=new Intl.DateTimeFormat(lang,{timeZone:'Europe/Andorra',dateStyle:'short',timeStyle:'short'}).format(new Date(snapshot.capturedAt));const summary=snapshot.incidentsAvailable===false?pm[6]:personalPoints(snapshot).length+' '+pm[5]+' · '+congestionPoints(snapshot).length+' '+trafficLabels[2];status.textContent=c[0]+': '+stamp+' · '+(ownerFresh(snapshot)?(summary||c[2]):c[1]);}
+  if(validOwnerSnapshot(snapshot)){const stamp=new Intl.DateTimeFormat(lang,{timeZone:'Europe/Andorra',dateStyle:'short',timeStyle:'short'}).format(new Date(snapshot.capturedAt));const summary=snapshot.incidentsAvailable===false?pm[6]:personalPoints(snapshot).length+' '+pm[5]+' · '+congestionPoints(snapshot).length+' '+trafficLabels[3];status.textContent=c[0]+': '+stamp+' · '+(ownerFresh(snapshot)?(summary||c[2]):c[1]);}
   else status.textContent=t[3];
   incidents.replaceChildren();for(const p of personalPoints(snapshot)){const li=document.createElement('li');li.textContent=p.category+': '+p.title+(ownerRoadShape(p)?'':' · '+pm[4]);li.style.borderLeft='5px solid '+personalColors[roadStatus(p)];li.style.paddingLeft='8px';incidents.append(li);}
   for(const p of congestionPoints(snapshot)){const li=document.createElement('li');li.textContent=p.title;li.style.borderLeft='5px solid '+congestionColors[congestionSeverity(p)];li.style.paddingLeft='8px';incidents.append(li);}
