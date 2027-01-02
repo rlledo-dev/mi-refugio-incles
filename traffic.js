@@ -371,7 +371,7 @@ function mountOwnerMarkers(snapshot,selected=0){
  for(const p of congestionPoints(snapshot)){
   if(!incidentCoordinates(p))continue;
   const color=congestionColors[congestionSeverity(p)],popup=document.createElement('div');popup.textContent=p.category+': '+p.title;
-  const icon=L.divIcon({className:'traffic-congestion-pin',html:'<span aria-hidden="true" style="box-sizing:border-box;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:3px solid white;color:white;background:'+color+';font:bold 20px sans-serif;box-shadow:0 2px 6px #0008">🚗</span>',iconSize:[34,34],iconAnchor:[17,17],popupAnchor:[0,-15]});
+  const icon=L.divIcon({className:'traffic-congestion-pin',html:'<span aria-hidden="true" style="box-sizing:border-box;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:3px solid white;color:white;background:'+color+';box-shadow:0 2px 6px #0008"><svg aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 32 32"><g fill="currentColor"><g transform="translate(0 0)"><path d="M5 6l2-3h12l4 3h4v5H4V7z"/><circle cx="9" cy="11.5" r="2"/><circle cx="22" cy="11.5" r="2"/></g><g transform="translate(0 9)"><path d="M5 6l2-3h12l4 3h4v5H4V7z"/><circle cx="9" cy="11.5" r="2"/><circle cx="22" cy="11.5" r="2"/></g><g transform="translate(0 18)"><path d="M5 6l2-3h12l4 3h4v5H4V7z"/><circle cx="9" cy="11.5" r="2"/><circle cx="22" cy="11.5" r="2"/></g></g></svg></span>',iconSize:[38,38],iconAnchor:[19,19],popupAnchor:[0,-17]});
   L.marker([p.lat,p.lng],{icon,title:p.title,alt:p.title,keyboard:true,zIndexOffset:750}).addTo(ownerLayer).bindPopup(popup);bounds.push([p.lat,p.lng]);
  }
  if(bounds.length>1){map.invalidateSize();map.fitBounds(bounds,{padding:[22,30],maxZoom:12});}
