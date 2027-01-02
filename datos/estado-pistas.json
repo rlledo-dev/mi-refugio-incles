@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2027-01-02T12:37:00+01:00",
-  "retrieved_at": "2027-01-02T12:04:48.995886+00:00",
+  "source_last_updated": "2027-01-02T14:59:00+01:00",
+  "retrieved_at": "2027-01-02T14:23:40.319244+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -22,7 +22,7 @@
       "max": 110
     },
     "links": {
-      "open": 10,
+      "open": 11,
       "total": 14
     }
   },
@@ -1649,7 +1649,7 @@
     {
       "from": "Soldeu",
       "to": "Encamp",
-      "status": "closed"
+      "status": "open"
     },
     {
       "from": "Peretol",
