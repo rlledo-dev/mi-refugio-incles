@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const params=new URLSearchParams(location.search);
-  if(params.get('relieve')!=='1'||params.get('modo')==='tv')return;
+  if(!['0','1'].includes(params.get('relieve'))||params.get('modo')==='tv')return;
   const labels=({es:['Relieve','Mapa normal','3D','Volver a 2D','Relieve no disponible; se conserva el mapa normal.','Vista 3D de prueba; las reglas de apertura son las del parte.','No se ha podido abrir el 3D.'],en:['Terrain','Standard map','3D','Back to 2D','Terrain unavailable; standard map retained.','3D preview; opening states come from the ski report.','Unable to open 3D.'],ca:['Relleu','Mapa normal','3D','Tornar a 2D','Relleu no disponible; es conserva el mapa normal.','Vista 3D de prova; estats segons el comunicat.','No s’ha pogut obrir el 3D.'],fr:['Relief','Carte normale','3D','Retour en 2D','Relief indisponible; carte normale conservée.','Aperçu 3D; états selon le bulletin.','Impossible d’ouvrir la 3D.']})[params.get('lang')]||['Relieve','Mapa normal','3D','Volver a 2D','Relieve no disponible; se conserva el mapa normal.','Vista 3D de prueba; las reglas de apertura son las del parte.','No se ha podido abrir el 3D.'];
   const dem='https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png';
   const attribution='<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Mapzen / AWS Terrain Tiles</a> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">DEM © fuentes</a>';
@@ -56,7 +56,7 @@
   relief.on('tileload',()=>good++);
   relief.on('tileerror',()=>{failed++;if(winter&&good===0&&failed>=3){setWinter(false);notice.textContent=labels[4];}});
   switch2D.onclick=()=>setWinter(!winter);
-  setWinter(true);
+  setWinter(params.get('relieve')==='1');
   let view=null,node=null,active=false,refreshTimer=null,loading=null;
   const pointData=()=>({type:'FeatureCollection',features:points.map(p=>({type:'Feature',geometry:{type:'Point',coordinates:[p.coords[1],p.coords[0]]},properties:{name:p.name,color:p.style==='locker'?'#65417e':'#235c78'}}))});
   function skiData(){
