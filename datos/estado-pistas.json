@@ -1,7 +1,7 @@
 {
   "source": "https://www.grandvalira.com/es/estacion/estado-pistas",
-  "source_last_updated": "2027-01-02T08:55:00+01:00",
-  "retrieved_at": "2027-01-02T08:17:13.147138+00:00",
+  "source_last_updated": "2027-01-02T09:56:00+01:00",
+  "retrieved_at": "2027-01-02T09:24:46.233100+00:00",
   "live": true,
   "station": "Grandvalira",
   "summary": {
@@ -10,11 +10,11 @@
       "total": 140
     },
     "lifts": {
-      "open": 65,
+      "open": 64,
       "total": 73
     },
     "skiable_km": {
-      "open": 128,
+      "open": 127,
       "total": 215
     },
     "snow_depth_cm": {
@@ -67,11 +67,11 @@
       "name": "Soldeu",
       "status": "open",
       "lifts": {
-        "open": 15,
+        "open": 14,
         "total": 17
       },
       "runs": {
-        "open": 22,
+        "open": 21,
         "total": 35
       }
     },
@@ -107,7 +107,7 @@
         "total": 11
       },
       "runs": {
-        "open": 9,
+        "open": 10,
         "total": 16
       }
     }
@@ -769,7 +769,7 @@
       "sector": "soldeu",
       "kind": "lift",
       "category": "Telesilla",
-      "status": "Abierto"
+      "status": "Previsión de apertura"
     },
     {
       "name": "TSF4 Assaladors",
@@ -881,7 +881,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Abierto"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Ós",
@@ -902,7 +902,7 @@
       "sector": "soldeu",
       "kind": "run",
       "category": "Pista Azul",
-      "status": "Parcialmente abierto"
+      "status": "Cerrado"
     },
     {
       "name": "Variant ós",
@@ -1567,7 +1567,7 @@
       "sector": "el-pas-de-la-casa",
       "kind": "run",
       "category": "Pista Roja",
-      "status": "Cerrado"
+      "status": "Parcialmente abierto"
     },
     {
       "name": "Llac",
